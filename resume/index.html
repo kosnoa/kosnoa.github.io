@@ -1,65 +1,15 @@
 ---
-layout: page
-title: "Résumé · 이력서"
+layout: null
 ---
-<nav class="resume-toolbar" aria-label="이력서 보기">
-  <a href="{{ '/resume/Current_Resume.pdf' | relative_url }}" target="_blank" rel="noopener">PDF 열기</a>
-  <a href="{{ '/resume/education/' | relative_url }}">교육용 웹 이력서</a>
-  <a href="{{ '/resume/developer/' | relative_url }}">개발자용 웹 이력서</a>
-</nav>
-
-<p id="resume-viewer-status" class="resume-viewer-status" role="status">PDF를 불러오는 중입니다. / Loading PDF…</p>
-<div id="adobe-dc-view" class="resume-viewer"></div>
-<noscript><p>위의 PDF 열기 링크에서 이력서를 볼 수 있습니다.</p></noscript>
-
-<script>
-(function () {
-  var status = document.getElementById('resume-viewer-status');
-  var viewer = document.getElementById('adobe-dc-view');
-  var started = false;
-
-  function showFallback() {
-    status.hidden = false;
-    status.textContent = 'PDF를 표시하지 못했습니다. 위의 PDF 열기 링크를 이용해 주세요. / Please use the PDF link above.';
-    viewer.hidden = true;
-  }
-
-  function showResume() {
-    if (started || !window.AdobeDC || !window.AdobeDC.View) return;
-    started = true;
-    try {
-      var adobeDCView = new window.AdobeDC.View({
-        clientId: '89da8ac65cca4acc974eccf7ecfc30f5',
-        divId: 'adobe-dc-view'
-      });
-      var preview = adobeDCView.previewFile({
-        content: { location: { url: {{ '/resume/Current_Resume.pdf' | absolute_url | jsonify }} } },
-        metaData: { fileName: 'Current_Resume.pdf' }
-      }, {
-        embedMode: 'FULL_WINDOW',
-        showAnnotationTools: false,
-        showLeftHandPanel: false,
-        dockPageControls: false,
-        showDownloadPDF: true,
-        showPrintPDF: true
-      });
-      Promise.resolve(preview).then(function () {
-        status.hidden = true;
-      }).catch(showFallback);
-    } catch (error) {
-      showFallback();
-    }
-  }
-
-  document.addEventListener('adobe_dc_view_sdk.ready', showResume);
-  if (window.AdobeDC && window.AdobeDC.View) {
-    showResume();
-  } else {
-    var sdk = document.createElement('script');
-    sdk.src = 'https://acrobatservices.adobe.com/view-sdk/viewer.js';
-    sdk.async = true;
-    sdk.onerror = showFallback;
-    document.body.appendChild(sdk);
-  }
-}());
-</script>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이력서</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ '/resume/education/' | absolute_url }}">
+  <meta http-equiv="refresh" content="0;url={{ '/resume/education/' | relative_url }}">
+</head>
+<body><a href="{{ '/resume/education/' | relative_url }}">교육용 이력서</a></body>
+</html>

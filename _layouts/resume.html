@@ -1,0 +1,68 @@
+---
+layout: layout
+---
+<div class="resume-page">
+  <nav class="resume-toolbar" aria-label="이력서 선택">
+    <a href="{{ '/resume/education/' | relative_url }}"{% if page.resume_type == 'education' %} aria-current="page"{% endif %}>교육용</a>
+    <a href="{{ '/resume/developer/' | relative_url }}"{% if page.resume_type == 'developer' %} aria-current="page"{% endif %}>개발자용</a>
+  </nav>
+  <p id="resume-viewer-status" class="resume-viewer-status" role="status">PDF를 불러오는 중입니다.</p>
+  <p id="resume-viewer-fallback" class="resume-viewer-fallback" hidden role="status">PDF를 표시하지 못했습니다. <a href="{{ page.pdf_url | relative_url }}" target="_blank" rel="noopener">PDF 열기</a></p>
+  <div id="adobe-dc-view" class="resume-viewer"></div>
+  <noscript>
+    <style>.resume-viewer, .resume-viewer-status { display: none; }</style>
+    <p><a href="{{ page.pdf_url | relative_url }}">PDF 열기</a></p>
+  </noscript>
+</div>
+<script>
+(function () {
+  var status = document.getElementById('resume-viewer-status');
+  var fallback = document.getElementById('resume-viewer-fallback');
+  var viewer = document.getElementById('adobe-dc-view');
+  var started = false;
+
+  function showFallback() {
+    status.hidden = true;
+    fallback.hidden = false;
+    viewer.hidden = true;
+  }
+
+  function showResume() {
+    if (started || !window.AdobeDC || !window.AdobeDC.View) return;
+    started = true;
+    try {
+      var adobeDCView = new window.AdobeDC.View({
+        clientId: '89da8ac65cca4acc974eccf7ecfc30f5',
+        divId: 'adobe-dc-view'
+      });
+      var preview = adobeDCView.previewFile({
+        content: { location: { url: {{ page.pdf_url | absolute_url | jsonify }} } },
+        metaData: { fileName: {{ page.pdf_file | jsonify }} }
+      }, {
+        embedMode: 'FULL_WINDOW',
+        showAnnotationTools: false,
+        showLeftHandPanel: false,
+        dockPageControls: false,
+        showDownloadPDF: true,
+        showPrintPDF: true
+      });
+      Promise.resolve(preview).then(function () {
+        status.hidden = true;
+      }).catch(showFallback);
+    } catch (error) {
+      showFallback();
+    }
+  }
+
+  document.addEventListener('adobe_dc_view_sdk.ready', showResume);
+  if (window.AdobeDC && window.AdobeDC.View) {
+    showResume();
+  } else {
+    var sdk = document.createElement('script');
+    sdk.src = 'https://acrobatservices.adobe.com/view-sdk/viewer.js';
+    sdk.async = true;
+    sdk.onerror = showFallback;
+    document.body.appendChild(sdk);
+  }
+}());
+</script>

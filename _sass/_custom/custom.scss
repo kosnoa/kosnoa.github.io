@@ -1,7 +1,8 @@
 // Profile and résumé pages.
 [data-profile-language][hidden],
 .resume-viewer[hidden],
-.resume-viewer-status[hidden] { display: none !important; }
+.resume-viewer-status[hidden],
+.resume-viewer-fallback[hidden] { display: none !important; }
 .profile-controls, .profile-language-switch {
   display: flex;
   flex-wrap: wrap;
@@ -25,7 +26,6 @@
   outline-offset: 4px;
 }
 // Keep the existing theme's navigation and typography around the PDF.
-.profile-updated { font-size: 13px; color: #666; }
 .resume-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -33,27 +33,15 @@
   margin: 0 0 20px;
   font-size: 14px;
 }
+.resume-toolbar a[aria-current="page"] {
+  font-weight: 600;
+  color: #222;
+  border-bottom: 2px solid #222;
+}
 .resume-viewer {
   width: 100%;
   height: 78vh;
   min-height: 480px;
   max-height: 1000px;
 }
-.resume-viewer-status { font-size: 14px; color: #666; }
-.resume-content { overflow-wrap: anywhere; }
-.resume-content h2 { margin-top: 30px; }
-.resume-content h3 { margin-top: 22px; margin-bottom: 8px; }
-.resume-content p, .resume-content li { line-height: 1.7; }
-@media print {
-  @page { margin: 15mm; }
-  body { background: #fff !important; color: #000; font-size: 10pt; }
-  .header, .footer, .sidebar, .sidebar-toggle, .back-to-top, .profile-controls,
-  .resume-navigation, .resume-toolbar, .local-search-popup, .site-nav, .headband { display: none !important; }
-  .container .main, .container .main-inner, .content-wrap, .content {
-    width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
-  }
-  .container .main { padding-top: 0 !important; }
-  .resume-content h2, .resume-content h3 { break-after: avoid; }
-  .resume-content li { break-inside: avoid; }
-  a { color: #000; border: 0; text-decoration: none; }
-}
+.resume-viewer-status, .resume-viewer-fallback { font-size: 14px; color: #666; }
