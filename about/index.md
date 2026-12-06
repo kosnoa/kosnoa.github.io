@@ -60,7 +60,7 @@ title: "Introduction"
 
 - Mathematics
 - 2022.09 -- 2023.04
-- 2027.01 복학 예정
+- 2027.05 복학 예정
 
 </details>
 
@@ -188,7 +188,7 @@ These days, I spend most of my time teaching, studying mathematics and programmi
 
 - Mathematics
 - Sep. 2022 -- Apr. 2023
-- Studies to resume Jan. 2027
+- Studies to resume May 2027
 
 </details>
 
