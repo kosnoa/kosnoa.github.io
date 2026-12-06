@@ -2,11 +2,64 @@
 layout: page
 title: "Résumé · 이력서"
 ---
-<p>고승우 · Seungwoo Ko</p>
-<p>교육 경력과 개발 프로젝트를 목적에 맞게 정리했습니다. 각 이력서에서 한국어·영어를 선택하고 인쇄하거나 PDF로 저장할 수 있습니다.</p>
-<p>Choose a teaching or developer résumé, switch between Korean and English, and print or save it as a PDF.</p>
-<div class="resume-options">
-  <a href="{{ '/resume/education/' | relative_url }}"><strong>교육용 · Teaching</strong><span>수학·과학·컴퓨터과학 수업, 교육 경력과 수업 도구</span></a>
-  <a href="{{ '/resume/developer/' | relative_url }}"><strong>개발자용 · Developer</strong><span>개인 웹 프로젝트, 서버 구현과 문제 해결 경험</span></a>
-</div>
-<p class="profile-updated">최종 업데이트 / Updated: 2026-12-06</p>
+<nav class="resume-toolbar" aria-label="이력서 보기">
+  <a href="{{ '/resume/Current_Resume.pdf' | relative_url }}" target="_blank" rel="noopener">PDF 열기</a>
+  <a href="{{ '/resume/education/' | relative_url }}">교육용 웹 이력서</a>
+  <a href="{{ '/resume/developer/' | relative_url }}">개발자용 웹 이력서</a>
+</nav>
+
+<p id="resume-viewer-status" class="resume-viewer-status" role="status">PDF를 불러오는 중입니다. / Loading PDF…</p>
+<div id="adobe-dc-view" class="resume-viewer"></div>
+<noscript><p>위의 PDF 열기 링크에서 이력서를 볼 수 있습니다.</p></noscript>
+
+<script>
+(function () {
+  var status = document.getElementById('resume-viewer-status');
+  var viewer = document.getElementById('adobe-dc-view');
+  var started = false;
+
+  function showFallback() {
+    status.hidden = false;
+    status.textContent = 'PDF를 표시하지 못했습니다. 위의 PDF 열기 링크를 이용해 주세요. / Please use the PDF link above.';
+    viewer.hidden = true;
+  }
+
+  function showResume() {
+    if (started || !window.AdobeDC || !window.AdobeDC.View) return;
+    started = true;
+    try {
+      var adobeDCView = new window.AdobeDC.View({
+        clientId: '89da8ac65cca4acc974eccf7ecfc30f5',
+        divId: 'adobe-dc-view'
+      });
+      var preview = adobeDCView.previewFile({
+        content: { location: { url: {{ '/resume/Current_Resume.pdf' | absolute_url | jsonify }} } },
+        metaData: { fileName: 'Current_Resume.pdf' }
+      }, {
+        embedMode: 'FULL_WINDOW',
+        showAnnotationTools: false,
+        showLeftHandPanel: false,
+        dockPageControls: false,
+        showDownloadPDF: true,
+        showPrintPDF: true
+      });
+      Promise.resolve(preview).then(function () {
+        status.hidden = true;
+      }).catch(showFallback);
+    } catch (error) {
+      showFallback();
+    }
+  }
+
+  document.addEventListener('adobe_dc_view_sdk.ready', showResume);
+  if (window.AdobeDC && window.AdobeDC.View) {
+    showResume();
+  } else {
+    var sdk = document.createElement('script');
+    sdk.src = 'https://acrobatservices.adobe.com/view-sdk/viewer.js';
+    sdk.async = true;
+    sdk.onerror = showFallback;
+    document.body.appendChild(sdk);
+  }
+}());
+</script>

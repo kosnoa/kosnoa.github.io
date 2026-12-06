@@ -1,6 +1,8 @@
 // Profile and résumé pages.
-[hidden] { display: none !important; }
-.profile-controls, .profile-language-switch, .profile-links {
+[data-profile-language][hidden],
+.resume-viewer[hidden],
+.resume-viewer-status[hidden] { display: none !important; }
+.profile-controls, .profile-language-switch {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -18,32 +20,35 @@
   cursor: pointer;
 }
 .profile-controls button[aria-pressed="true"] { background: #333; color: #fff; border-color: #333; }
-.profile-controls button:focus-visible, .profile-links a:focus-visible, .resume-options a:focus-visible {
+.profile-controls button:focus-visible, .resume-toolbar a:focus-visible {
   outline: 2px solid #2879bb;
   outline-offset: 4px;
 }
-.home-intro { margin-bottom: 56px; padding-bottom: 32px; border-bottom: 1px solid #eee; }
-.home-intro h1 { font-size: 26px; line-height: 1.4; }
-.home-intro p { line-height: 1.9; }
-.profile-eyebrow, .profile-updated { font-size: 13px; color: #666; }
-.profile-links { margin-top: 24px; gap: 12px 20px; }
-.resume-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0; }
-.resume-options a { display: block; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
-.resume-options strong, .resume-options span { display: block; }
-.resume-options span { font-size: 14px; margin-top: 8px; }
+// Keep the existing theme's navigation and typography around the PDF.
+.profile-updated { font-size: 13px; color: #666; }
+.resume-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+.resume-viewer {
+  width: 100%;
+  height: 78vh;
+  min-height: 480px;
+  max-height: 1000px;
+}
+.resume-viewer-status { font-size: 14px; color: #666; }
 .resume-content { overflow-wrap: anywhere; }
 .resume-content h2 { margin-top: 30px; }
 .resume-content h3 { margin-top: 22px; margin-bottom: 8px; }
 .resume-content p, .resume-content li { line-height: 1.7; }
-@media (max-width: 600px) {
-  .resume-options { grid-template-columns: 1fr; }
-  .home-intro h1 { font-size: 23px; }
-}
 @media print {
   @page { margin: 15mm; }
   body { background: #fff !important; color: #000; font-size: 10pt; }
   .header, .footer, .sidebar, .sidebar-toggle, .back-to-top, .profile-controls,
-  .resume-navigation, .local-search-popup, .site-nav, .headband { display: none !important; }
+  .resume-navigation, .resume-toolbar, .local-search-popup, .site-nav, .headband { display: none !important; }
   .container .main, .container .main-inner, .content-wrap, .content {
     width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
   }

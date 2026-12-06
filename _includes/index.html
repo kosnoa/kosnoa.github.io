@@ -1,32 +1,3 @@
-<section class="home-intro" aria-label="소개 / About">
-  {% include profile-controls.html %}
-  <div data-profile-language="ko" lang="ko">
-    <p class="profile-eyebrow">가르치고, 만들고, 기록합니다.</p>
-    <h1>안녕하세요, 고승우입니다.</h1>
-    <p>수학·과학을 가르치며, 수업과 일상에서 발견한 문제를 웹앱으로 만듭니다. 교사용 시험지 점검 도구부터 J-pop 게임과 공연 지도까지, 직접 쓰고 싶은 것들을 만들고 있습니다.</p>
-    <p>이곳에는 개발 과정과 배운 것, 여행과 공연에서 남겨 두고 싶은 순간을 기록합니다.</p>
-    <nav class="profile-links" aria-label="프로필 링크">
-      <a href="{{ '/about/' | relative_url }}">자기소개</a>
-      <a href="{{ '/resume/education/' | relative_url }}">교육용 이력서</a>
-      <a href="{{ '/resume/developer/' | relative_url }}">개발자용 이력서</a>
-      <a href="https://github.com/kosnoa">GitHub</a>
-    </nav>
-  </div>
-  <div data-profile-language="en" lang="en">
-    <p class="profile-eyebrow">Teaching, building, and keeping a record.</p>
-    <h1>Hi, I'm Seungwoo Ko.</h1>
-    <p>I teach mathematics and science and build web applications around problems I find in teaching and everyday life: an exam review tool, a J-pop guessing game, and a concert map.</p>
-    <p>This blog is where I record what I build and learn, alongside moments from travel and live music.</p>
-    <nav class="profile-links" aria-label="Profile links">
-      <a href="{{ '/about/' | relative_url }}">About me</a>
-      <a href="{{ '/resume/education/' | relative_url }}">Teaching résumé</a>
-      <a href="{{ '/resume/developer/' | relative_url }}">Developer résumé</a>
-      <a href="https://github.com/kosnoa">GitHub</a>
-    </nav>
-  </div>
-</section>
-{% include profile-script.html %}
-
 {% assign posts = site.posts %}
 {% if site.paginate > 0 %}{% assign posts = paginator.posts %}{% endif %}
 
