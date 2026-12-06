@@ -1,0 +1,7 @@
+<div class="profile-controls" aria-label="언어 선택 / Language">
+  <div class="profile-language-switch">
+    <button type="button" data-profile-lang="ko" aria-pressed="true">한국어</button>
+    <button type="button" data-profile-lang="en" aria-pressed="false">English</button>
+  </div>
+  {% if include.print %}<button type="button" onclick="window.print()">인쇄 / PDF 저장</button>{% endif %}
+</div>

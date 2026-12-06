@@ -1,0 +1,22 @@
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-profile-lang]');
+  var sections = document.querySelectorAll('[data-profile-language]');
+  function showLanguage(language) {
+    language = language === 'en' ? 'en' : 'ko';
+    sections.forEach(function (section) {
+      section.hidden = section.getAttribute('data-profile-language') !== language;
+    });
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-profile-lang') === language));
+    });
+    try { localStorage.setItem('about-language', language); } catch (error) {}
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () { showLanguage(button.getAttribute('data-profile-lang')); });
+  });
+  var language = 'ko';
+  try { language = localStorage.getItem('about-language') || 'ko'; } catch (error) {}
+  showLanguage(language);
+}());
+</script>

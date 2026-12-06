@@ -1,1 +1,54 @@
-// Custom styles.
+// Profile and résumé pages.
+[hidden] { display: none !important; }
+.profile-controls, .profile-language-switch, .profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.profile-controls { justify-content: space-between; margin: 0 0 24px; }
+.profile-controls button {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 6px 12px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+}
+.profile-controls button[aria-pressed="true"] { background: #333; color: #fff; border-color: #333; }
+.profile-controls button:focus-visible, .profile-links a:focus-visible, .resume-options a:focus-visible {
+  outline: 2px solid #2879bb;
+  outline-offset: 4px;
+}
+.home-intro { margin-bottom: 56px; padding-bottom: 32px; border-bottom: 1px solid #eee; }
+.home-intro h1 { font-size: 26px; line-height: 1.4; }
+.home-intro p { line-height: 1.9; }
+.profile-eyebrow, .profile-updated { font-size: 13px; color: #666; }
+.profile-links { margin-top: 24px; gap: 12px 20px; }
+.resume-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0; }
+.resume-options a { display: block; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+.resume-options strong, .resume-options span { display: block; }
+.resume-options span { font-size: 14px; margin-top: 8px; }
+.resume-content { overflow-wrap: anywhere; }
+.resume-content h2 { margin-top: 30px; }
+.resume-content h3 { margin-top: 22px; margin-bottom: 8px; }
+.resume-content p, .resume-content li { line-height: 1.7; }
+@media (max-width: 600px) {
+  .resume-options { grid-template-columns: 1fr; }
+  .home-intro h1 { font-size: 23px; }
+}
+@media print {
+  @page { margin: 15mm; }
+  body { background: #fff !important; color: #000; font-size: 10pt; }
+  .header, .footer, .sidebar, .sidebar-toggle, .back-to-top, .profile-controls,
+  .resume-navigation, .local-search-popup, .site-nav, .headband { display: none !important; }
+  .container .main, .container .main-inner, .content-wrap, .content {
+    width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+  }
+  .container .main { padding-top: 0 !important; }
+  .resume-content h2, .resume-content h3 { break-after: avoid; }
+  .resume-content li { break-inside: avoid; }
+  a { color: #000; border: 0; text-decoration: none; }
+}

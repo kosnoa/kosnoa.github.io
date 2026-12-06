@@ -1,53 +1,24 @@
 ---
 layout: page
 type: about
-title: "Introduction"
+title: "About · 고승우"
 ---
 
-<style>
-.language-switch {
-  display: flex;
-  justify-content: flex-end;
-  gap: 6px;
-  margin-bottom: 24px;
-}
+{% include profile-controls.html %}
 
-.language-switch button {
-  padding: 5px 12px;
-  border: 1px solid #aaa;
-  border-radius: 6px;
-  background: transparent;
-  cursor: pointer;
-  font-size: 0.9rem;
-}
-
-.language-switch button:hover {
-  background: rgba(128, 128, 128, 0.12);
-}
-
-.language-switch button.active {
-  font-weight: 600;
-  border-color: currentColor;
-}
-</style>
-
-<div class="language-switch">
-  <button id="ko-btn" onclick="showLang('ko')">한국어</button>
-  <button id="en-btn" onclick="showLang('en')">English</button>
-</div>
-
-
-<div id="lang-ko" markdown="1">
+<div data-profile-language="ko" lang="ko" markdown="1">
 
 ## 소개
 
-안녕하세요, **고승우**입니다.
+안녕하세요, **고승우(Seungwoo Ko)**입니다. 수학·과학과 컴퓨터과학을 가르치고, 수업과 일상에서 발견한 문제를 웹앱으로 만들고 있습니다.
 
-새로운 것을 배우고 경험하는 것을 좋아합니다.  
-여행과 음악을 좋아하고, 수학이나 프로그래밍처럼 생각하면서 문제를 해결하는 일도 즐깁니다.
+이음학교에서 AP Calculus AB와 고등학교 수학·과학을 가르치며, 이전에는 Scratch와 Python으로 컴퓨터과학 수업을 진행했습니다. 한국어와 영어로 개념을 설명하고, 문제지와 수업 자료를 직접 구성합니다.
 
-한국, 캐나다, 브라질에서 생활하고 공부하면서 다양한 문화와 사람들을 경험했습니다.  
-요즘은 학생들을 가르치면서 수학과 프로그래밍을 공부하고, 관심이 생기는 여러 가지를 조금씩 만들어 보고 있습니다.
+개발에서는 교사용 **Exam Check**, 일본 아티스트 추측 게임 **DARE?**, 공연 기록 지도 **Encore**를 만들고 있습니다. 필요한 기능을 정리하고 화면과 서버를 연결하며, 실제 사용 과정에서 드러나는 문제를 고쳐 나갑니다.
+
+University of Waterloo에서 수학을 공부했으며, 군 복무를 마치고 학업을 이어 갈 준비를 하고 있습니다. 여행·J-pop·공연·스포츠를 좋아하고, 이 블로그에는 만들고 배우는 과정과 남겨 두고 싶은 경험을 기록합니다.
+
+[교육용 이력서]({{ '/resume/education/' | relative_url }}) · [개발자용 이력서]({{ '/resume/developer/' | relative_url }}) · [GitHub](https://github.com/kosnoa)
 
 ---
 
@@ -60,7 +31,7 @@ title: "Introduction"
 
 - Mathematics
 - 2022.09 -- 2023.04
-- 2027.05 복학 예정
+- 2027년 5월 복학 목표 (신청·승인 전)
 
 </details>
 
@@ -166,16 +137,19 @@ Toronto, Canada
 </div>
 
 
-<div id="lang-en" markdown="1" style="display:none;">
+<div data-profile-language="en" lang="en" markdown="1">
 
 ## About Me
 
-Hi, I'm **Tommy**.
+Hi, I'm **Seungwoo Ko (Tommy)**. I teach mathematics, science, and computer science, and build web applications around problems I encounter in teaching and everyday life.
 
-I enjoy learning new things, traveling, listening to music, and solving problems.  
-I've lived and studied in Korea, Canada, and Brazil, which has given me opportunities to experience different cultures and perspectives.
+At EMCS, I teach AP Calculus AB and high school mathematics and science. I previously taught computer science using Scratch and Python. I deliver lessons in Korean and English and prepare practice questions and teaching materials.
 
-These days, I spend most of my time teaching, studying mathematics and programming, and exploring whatever catches my interest.
+My projects include **Exam Check**, a tool for reviewing exams before printing; **DARE?**, a Japanese artist guessing game; and **Encore**, a map of concert memories. I work through requirements, interfaces, and server behavior, then improve the applications as I use them.
+
+I studied mathematics at the University of Waterloo and am preparing to resume my studies after completing military service. Outside teaching and development, I enjoy travel, J-pop, concerts, and sports. This blog records what I build, what I learn, and experiences I want to remember.
+
+[Teaching résumé]({{ '/resume/education/' | relative_url }}) · [Developer résumé]({{ '/resume/developer/' | relative_url }}) · [GitHub](https://github.com/kosnoa)
 
 ---
 
@@ -188,7 +162,7 @@ These days, I spend most of my time teaching, studying mathematics and programmi
 
 - Mathematics
 - Sep. 2022 -- Apr. 2023
-- Studies to resume May 2027
+- Planning to return in May 2027; application and approval pending
 
 </details>
 
@@ -296,24 +270,4 @@ Sep. 2023 -- Mar. 2025
 </div>
 
 
-<script>
-function showLang(lang) {
-  const ko = document.getElementById('lang-ko');
-  const en = document.getElementById('lang-en');
-  const koBtn = document.getElementById('ko-btn');
-  const enBtn = document.getElementById('en-btn');
-
-  ko.style.display = lang === 'ko' ? 'block' : 'none';
-  en.style.display = lang === 'en' ? 'block' : 'none';
-
-  koBtn.classList.toggle('active', lang === 'ko');
-  enBtn.classList.toggle('active', lang === 'en');
-
-  localStorage.setItem('about-language', lang);
-}
-
-document.addEventListener('DOMContentLoaded', function () {
-  const savedLang = localStorage.getItem('about-language') || 'ko';
-  showLang(savedLang);
-});
-</script>
+{% include profile-script.html %}
