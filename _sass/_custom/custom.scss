@@ -1,30 +1,49 @@
-// Profile and résumé pages.
-[data-profile-language][hidden],
+// Keep the theme's toggle geometry when using a native button.
+button.sidebar-toggle { box-sizing: content-box; border: 0; }
+.sidebar-toggle-line-wrap { display: block; }
+.container .sidebar :focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.local-search-popup button.popup-btn-close {
+  box-sizing: content-box;
+  padding: 0 10px;
+  color: #555;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid #ddd;
+}
+
+// The Muse index layout is shared by the home and latest posts pages.
+.home-skip {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translate(-50%, -160%);
+  z-index: 2;
+  background: white;
+}
+.home-skip:focus { transform: translateX(-50%); }
+.page-home .pagination .page-number.current { color: #222; }
+
+@media (max-width: 767px) {
+  .page-home #posts {
+    .post-title-link, .post-body {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .post-title-link { text-wrap: balance; }
+  }
+}
+
+.page-home, .profile-page {
+  .site-subtitle, .post-meta, .footer { color: #707070; }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid #00674f;
+    outline-offset: 3px;
+  }
+}
+
 .resume-viewer[hidden],
 .resume-viewer-status[hidden],
-.resume-viewer-fallback[hidden] { display: none !important; }
-.profile-controls, .profile-language-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.profile-controls { justify-content: space-between; margin: 0 0 24px; }
-.profile-controls button {
-  font: inherit;
-  font-size: 14px;
-  line-height: 1.5;
-  padding: 6px 12px;
-  border: 1px solid #bbb;
-  border-radius: 5px;
-  background: #fff;
-  color: #333;
-  cursor: pointer;
-}
-.profile-controls button[aria-pressed="true"] { background: #333; color: #fff; border-color: #333; }
-.profile-controls button:focus-visible, .resume-toolbar a:focus-visible {
-  outline: 2px solid #2879bb;
-  outline-offset: 4px;
-}
+.resume-summary[hidden] { display: none !important; }
 // Keep the existing theme's navigation and typography around the PDF.
 .resume-toolbar {
   display: flex;
@@ -39,9 +58,45 @@
   border-bottom: 2px solid #222;
 }
 .resume-viewer {
+  display: block;
+  box-sizing: border-box;
+  border: 0;
   width: 100%;
   height: 78vh;
   min-height: 480px;
   max-height: 1000px;
 }
-.resume-viewer-status, .resume-viewer-fallback { font-size: 14px; color: #666; }
+iframe.resume-viewer { height: auto; aspect-ratio: 17 / 22; }
+.resume-preview { display: block; border: none; }
+.resume-preview img { display: block; width: 100%; height: auto; }
+.resume-viewer-status, .resume-summary time { font-size: 14px; color: #666; }
+.resume-summary { max-width: 32em; margin: 48px auto; text-align: center; word-break: keep-all; }
+.resume-summary p { margin: 24px 0; text-wrap: balance; }
+@media (max-width: 767px) {
+  .resume-page { margin: 0 20px; }
+  .resume-toolbar { justify-content: center; }
+}
+
+.feed-subscription { word-break: keep-all; text-wrap: balance; }
+.feed-address {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.feed-address input {
+  width: 19em;
+  min-height: 40px;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+  padding: 4px 10px;
+  border: 1px solid #999;
+  border-radius: 0;
+  color: #333;
+  text-align: center;
+  background: white;
+}
+.feed-address .btn { min-height: 40px; }
+.feed-address [hidden] { display: none; }
+.feed-subscription [role="status"] { min-height: 2em; margin: 8px 0 20px; color: #166448; }

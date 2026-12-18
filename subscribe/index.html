@@ -1,0 +1,35 @@
+---
+layout: page
+type: subscribe
+title: RSS 구독
+language: ko
+description: 블로그에 새 글이 올라오면 RSS 리더에서 읽을 수 있습니다.
+---
+<div class="feed-subscription text-center">
+  <p>RSS 리더에서 <strong>구독 추가</strong>를 선택하고 아래 주소를 붙여 넣으세요.</p>
+  <div class="feed-address">
+    <input id="feed-address" type="url" aria-label="RSS 피드 주소" readonly value="{{ site.rss | absolute_url | escape }}">
+    <button id="copy-feed" class="btn" type="button" hidden>주소 복사</button>
+  </div>
+  <p role="status" id="copy-status"></p>
+  <a href="{{ site.menu.archives | relative_url }}">지난 글 둘러보기</a>
+</div>
+<script>
+(function () {
+  const address = document.getElementById('feed-address');
+  const button = document.getElementById('copy-feed');
+  const status = document.getElementById('copy-status');
+  address.addEventListener('click', () => address.select());
+  button.hidden = false;
+  button.addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(address.value);
+      status.textContent = '구독 주소를 복사했습니다.';
+    } catch {
+      address.focus();
+      address.select();
+      status.textContent = '선택한 주소를 직접 복사해 주세요.';
+    }
+  });
+}());
+</script>

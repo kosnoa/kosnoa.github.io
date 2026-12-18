@@ -19,6 +19,10 @@ baseurl: '/'
 permalink: pretty
 timezone: GMT-5
 
+# Adobe PDF Embed client IDs are registered per hostname.
+adobe_pdf_clients:
+  kosnoa.github.io: '89da8ac65cca4acc974eccf7ecfc30f5'
+
 # Pagination
 paginate: 10
 #paginate_path: "/page:num/"
@@ -76,8 +80,8 @@ plugins:
 # Site Information Settings
 # ---------------------------------------------------------------
 
-# Put your favicon.ico into `assets/` directory.
-favicon: /assets/favicon.ico
+# The theme uses the profile image unless a separate icon is configured.
+# favicon: /assets/favicon.ico
 
 # Set default keywords (Use a comma to separate)
 keywords: "Jekyll, NexT"
@@ -124,7 +128,7 @@ menu:
   #categories: /categories/
   tags: /tags/
   categories: /navigator/
-  resume: /resume/education/
+  resume: /resume/developer/
   #sitemap: /menual/
   #commonweal: /404.html
 

@@ -4,26 +4,31 @@
 {% include _blocks/sidebar.html %}
 {% include _blocks/script_extra.html %}
 
+{% if page.type == 'about' or page.layout == 'resume' or page.type == 'subscribe' %}
+  {% assign page_class = page_class | append: ' profile-page' %}
+{% endif %}
+
 {% assign html_class = 'theme-next ' | append: site.scheme %}
 {% if site.use_motion %}
   {% assign html_class = html_class | append: ' use-motion' %}
 {% endif %}
 
-<html class="{{ html_class | downcase }}" lang="{{ site.language }}">
+<html class="{{ html_class | downcase }}" lang="{{ page.lang | default: page.language | default: site.language }}">
 <head>
   {% include _partials/head.html %}
   <title>{{ title }}</title>
+  <meta name="naver-site-verification" content="af1596b423335cc1c74e5827ff80d4b012f2313c" />
+  {% if jekyll.environment == 'production' %}
   {% include _third-party/analytics/index.html %}
-
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK032PQHK0"></script>
-  <meta name="naver-site-verification" content="af1596b423335cc1c74e5827ff80d4b012f2313c" />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date()); 
+    gtag('js', new Date());
     gtag('config', 'G-HK032PQHK0');
   </script>
+  {% endif %}
   <!-- mathjax -->
   <script type="text/x-mathjax-config">
       MathJax.Hub.Config({
@@ -60,13 +65,14 @@
   {% endif %}
 
   <div class="{{ container_class }} {{ page_class }} ">
+    {% if page.layout == 'index' %}<a class="home-skip" href="#main">본문으로 이동</a>{% endif %}
     <div class="headband"></div>
 
-    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+    <header id="header" class="header" lang="{{ site.language }}" itemscope itemtype="http://schema.org/WPHeader">
       <div class="header-inner"> {% include _partials/header.html %} </div>
     </header>
 
-    <main id="main" class="main">
+    <main id="main" class="main" tabindex="-1">
       <div class="main-inner">
         <div class="content-wrap">
           <div id="content" class="content">

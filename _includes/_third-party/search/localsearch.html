@@ -10,7 +10,7 @@
     } else if (/json$/i.test(search_path)) {
       isXml = false;
     }
-    var path = "{{ site.baseurl }}/" + search_path;
+    var path = "{{ '/' | relative_url }}" + search_path;
     // monitor main search box;
 
     var onPopupClose = function (e) {
@@ -20,6 +20,7 @@
       $('#no-result').remove();
       $(".local-search-pop-overlay").remove();
       $('body').css('overflow', '');
+      $('.popup-trigger').focus();
     }
 
     function proceedsearch() {
@@ -304,6 +305,19 @@
     });
 
     $('.popup-btn-close').click(onPopupClose);
+    $('.local-search-popup').on('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      var controls = $(this).find('button, input, a[href]');
+      var first = controls.first()[0];
+      var last = controls.last()[0];
+      if (event.shiftKey && event.target === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && event.target === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
     $('.popup').click(function(e){
       e.stopPropagation();
     });

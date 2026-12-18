@@ -1,8 +1,8 @@
-{% if paginator.previous_page or paginator.next_page %}
-  <nav class="pagination">
-    {% assign prev_text = '<i class="fa fa-angle-left"></i>' %}
-    {% assign next_text = '<i class="fa fa-angle-right"></i>' %}
+{% if total_pages > 1 %}
+  <nav class="pagination" aria-label="글 목록 페이지">
+    {% assign prev_text = '<i class="fa fa-angle-left" aria-hidden="true"></i>' %}
+    {% assign next_text = '<i class="fa fa-angle-right" aria-hidden="true"></i>' %}
     {% include _helper/paginator.html %}
-    {{ paginator }}
+    {{ pagination_links }}
   </nav>
 {% endif %}

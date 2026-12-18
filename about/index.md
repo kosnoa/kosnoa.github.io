@@ -1,21 +1,33 @@
 ---
 layout: page
 type: about
-title: "About · 고승우"
+language: ko
+title: 안녕하세요, 고승우입니다.
+excerpt: 이음학교에서 미적분과 물리를 가르치고 있어요. 백준에서 문제 푸는 걸 좋아하고, 일본 음악을 좋아해서 공연도 보러 다녀요.
 ---
 
-{% include profile-controls.html %}
-
-<div data-profile-language="ko" lang="ko" markdown="1">
-
-안녕하세요, **고승우(Seungwoo Ko)**입니다. University of Waterloo에서 수학을 공부했고, 한국어와 영어로 수학·과학·컴퓨터과학을 가르치며 복잡한 개념을 이해하기 쉽게 설명하는 역량을 쌓았습니다. 수업 현장의 필요에서 출발한 시험지 점검 도구 **Exam Check**, 일본 아티스트 추측 게임 **DARE?**, 일본 공연 여행 가이드 **Japan Concert Guide**를 직접 기획·개발하며 화면부터 서버, 데이터, 인증과 배포까지 연결하고 있습니다. 교육에서 익힌 관찰과 소통을 개발에 적용해, 사용자의 상황을 이해하고 필요한 기능을 실제로 사용할 수 있는 서비스로 완성하는 것이 제 강점입니다.
-
+<div class="about-me" markdown="1">
+<div class="about-intro">
+  <img src="{{ site.avatar }}" width="84" height="84" alt="고승우의 깃허브 프로필 그림">
+  <div>
+    <p>캐나다 워털루 대학교에서 수학을 공부했고, 지금은 이음학교에서 고등학생들에게 미적분과 물리를 가르치고 있어요.</p>
+    <p>일본 음악을 좋아해서 공연도 보러 다녀요.</p>
+    <nav aria-label="이력서와 깃허브">
+      <a href="{{ site.menu.resume | relative_url }}">개발자 이력서</a>
+      <a href="{{ '/resume/education/' | relative_url }}">교육 이력서</a>
+      <a href="https://github.com/kosnoa">깃허브</a>
+    </nav>
+  </div>
 </div>
 
-<div data-profile-language="en" lang="en" markdown="1">
+지금 학교에 오기 전에는 컴퓨터를 가르쳤어요. 초등학생들과는 스크래치로 블록을 맞추고, 중고등학생들과는 파이썬으로 코드를 짰고요.
 
-I'm **Seungwoo Ko**, an educator and developer who turns practical needs into working web applications. I studied mathematics at the University of Waterloo and developed my ability to explain complex ideas through teaching mathematics, science, and computer science in Korean and English. My projects include **Exam Check**, an exam review tool shaped by classroom needs; **DARE?**, a Japanese artist guessing game; and **Japan Concert Guide**, a guide to concert travel in Japan. I work across interfaces, servers, data, authentication, and deployment, bringing the observation and communication skills I developed in teaching to the task of understanding users and building services they can use.
+제가 백준 문제를 풀 때는 주로 C++을 써요. 정수론 문제도 꽤 좋아하는데, [예전 글]({{ site.menu.archives | relative_url }})을 쭉 보니 온통 DFS랑 BFS 얘기네요. 블로그에 안 올린 풀이도 [깃허브](https://github.com/kosnoa/Baekjoon)에 모아 뒀어요.
+
+[백준 19606번 풀이]({% post_url 2023-01-27-BOJ_19606 %})를 올리고 거의 4년 만에 다시 쓴 글은 [시험지 이야기]({% post_url 2026-12-06-exam-check-rules %})였어요.
+
+학교에서 다른 선생님이 내신 영어 시험지를 검토할 일이 있었어요. 지문을 한참 읽다 보니 눈도 아프고 오타도 잘 안 보이더라고요. 오타만이라도 좀 찾아 주면 좋겠다 싶어서 [Exam Check]({% post_url 2026-12-07-exam-check-development-experience %})를 만들기 시작했어요.
+
+제가 놓친 오타까지 찾아 주는 건 좋았는데, API를 이렇게 많이 쓰게 될 줄은 몰랐어요. 비용을 어떻게 줄일지는 아직 고민 중이에요.
 
 </div>
-
-{% include profile-script.html %}

@@ -1,7 +1,20 @@
-{% assign posts = site.posts %}
-{% if site.paginate > 0 %}{% assign posts = paginator.posts %}{% endif %}
+{% comment %}
+  Jekyll paginates the root index to preserve /page2, /page3, etc.
+  The first list lives at /blog/ and needs the same post filter and page size.
+{% endcomment %}
+{% if paginator %}
+  {% assign posts = paginator.posts %}
+  {% assign total_pages = paginator.total_pages %}
+{% else %}
+  {% assign posts = site.posts | where_exp: "entry", "entry.hidden != true" %}
+  {% assign total_pages = 1 %}
+  {% if site.paginate > 0 %}
+    {% assign total_pages = posts.size | times: 1.0 | divided_by: site.paginate | ceil %}
+    {% assign posts = posts | slice: 0, site.paginate %}
+  {% endif %}
+{% endif %}
 
-<section id="posts" class="posts-expand">
+<section id="posts" class="posts-expand" aria-label="최신 글">
   {% if posts == empty or posts == nil %}
     <p>아직 공개된 글이 없습니다.</p>
   {% endif %}
@@ -12,7 +25,3 @@
 </section>
 
 {% include _partials/pagination.html %}
-
-<section>
-  <img src = "https://ghchart.rshah.org/kosnoa" alt = "github chart">
-</section>

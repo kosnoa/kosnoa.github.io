@@ -265,7 +265,7 @@
       </header>
     {% endunless %}
 
-    <div class="post-body{% if site.han %} han-init-context{% endif %}" itemprop="articleBody">
+    <div class="post-body{% if site.han %} han-init-context{% endif %}" itemprop="articleBody"{% if page.layout == 'post' and site.scroll_to_more %} id="{{ __.post.more }}"{% endif %}>
       {% if site.toc.enable %}
       {% else %}
         {% if is_index %}

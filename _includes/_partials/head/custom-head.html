@@ -1,3 +1,16 @@
-{% comment %}
-Custom head.
-{% endcomment %}
+{% if page.url == '/' %}
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+{% elsif page.type == 'about' %}
+  <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
+{% endif %}
+
+{% if page.layout == 'index' or page_class contains 'profile-page' %}
+  <noscript>
+    <style>
+      .use-motion .brand, .use-motion .site-title, .use-motion .site-subtitle,
+      .use-motion .menu-item, .use-motion .post { opacity: 1; top: 0; }
+      .site-nav { display: block; }
+      .site-nav-toggle, .sidebar-toggle, .menu .menu-item-search { display: none; }
+    </style>
+  </noscript>
+{% endif %}

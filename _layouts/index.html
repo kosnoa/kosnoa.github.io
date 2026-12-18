@@ -3,4 +3,8 @@ layout: layout
 ---
 
 {% assign __ = site.data.languages[site.language] %}
-{% include index.html %}
+{% if page.url == '/' %}
+  {% include home.html %}
+{% else %}
+  {% include index.html %}
+{% endif %}

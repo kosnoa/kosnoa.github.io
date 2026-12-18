@@ -118,6 +118,8 @@ $(document).ready(function () {
     showSidebar: function () {
       var self = this;
 
+      this.toggleEl.attr('aria-expanded', 'true');
+      this.sidebarEl.removeAttr('inert');
       sidebarToggleLines.close();
 
       this.sidebarEl.velocity('stop').velocity({
@@ -147,6 +149,8 @@ $(document).ready(function () {
       this.sidebarEl.trigger('sidebar.isShowing');
     },
     hideSidebar: function () {
+      this.toggleEl.attr('aria-expanded', 'false');
+      this.sidebarEl.attr('inert', '');
       NexT.utils.isDesktop() && $('body').velocity('stop').velocity({paddingRight: 0});
       this.sidebarEl.find('.motion-element').velocity('stop').css('display', 'none');
       this.sidebarEl.velocity('stop').velocity({width: 0}, {display: 'none'});

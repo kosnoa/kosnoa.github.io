@@ -1,7 +1,10 @@
+{% comment %}Keep repeated section headings unique when excerpts share the same page.{% endcomment %}
+{% assign excerpt_id = ' id="excerpt-' | append: post.slug | append: '-' %}
+{% assign excerpt_html = post.excerpt | replace: ' id="', excerpt_id %}
 {% if site.highlight.line_number %}
-  {% assign source = post.excerpt %}
+  {% assign source = excerpt_html %}
   {% include _helper/lineno.html %}
   {{ lineno }}
 {% else %}
-  {{ post.excerpt }}
+  {{ excerpt_html }}
 {% endif %}

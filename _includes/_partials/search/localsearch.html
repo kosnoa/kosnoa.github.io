@@ -1,15 +1,15 @@
-<div class="popup search-popup local-search-popup">
+<div class="popup search-popup local-search-popup" role="dialog" aria-label="글 검색 / Search" aria-modal="true">
   <div class="local-search-header clearfix">
     <span class="search-icon">
       <i class="fa fa-search"></i>
     </span>
-    <span class="popup-btn-close">
-      <i class="fa fa-times-circle"></i>
-    </span>
+    <button type="button" class="popup-btn-close" aria-label="닫기 / Close">
+      <i class="fa fa-times-circle" aria-hidden="true"></i>
+    </button>
     <div class="local-search-input-wrapper">
       <input autocomplete="off"
              placeholder="{{ __.search.placeholder }}" spellcheck="false"
-             type="text" id="local-search-input">
+             type="text" aria-label="검색어 / Query" id="local-search-input">
     </div>
   </div>
   <div id="local-search-result"></div>

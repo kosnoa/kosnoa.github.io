@@ -1,0 +1,64 @@
+.home-intro {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.home-intro .post-meta,
+.home-blog {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-intro a:not(.btn):hover { color: #00674f; }
+.home-intro .post-title, .home-intro p.text-center { text-wrap: balance; }
+.home-intro section { scroll-margin-top: 40px; }
+
+.home-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
+}
+
+.home-projects article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-projects .post-title { margin-top: 0; }
+.home-projects a { margin-top: auto; }
+.home-projects p, .home-reading p { text-wrap: pretty; }
+
+.home-reading {
+  max-width: 39em;
+  margin: 40px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-reading a { font-size: 16px; }
+.home-reading small { color: #707070; margin-left: 6px; }
+.home-reading p { margin: 4px 0 25px; }
+
+.home-blog {
+  gap: 8px 22px;
+  font-size: 13px;
+}
+
+.home-blog .fa { margin-right: 3px; }
+
+@media (max-width: 767px) {
+  .home-projects { grid-template-columns: 1fr; }
+  .home-intro .post-meta a, .home-blog a { line-height: 32px; }
+  .home-intro .post-button .btn { padding: 2px 14px; }
+  .home-reading small { display: block; margin-left: 0; }
+  .home-blog { column-gap: 14px; }
+}
+
+@media (max-height: 650px) {
+  .page-home .header-inner { padding: 58px 0 32px; }
+  .home-intro .post-meta { margin-bottom: 32px; }
+  .home-intro .post-button { margin-top: 28px; }
+}
