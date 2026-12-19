@@ -62,10 +62,7 @@
           <ul>
             {% for entry in shelf.items %}
               <li>
-                <a class="story{% if entry.problem %} is-problem{% endif %}" href="{{ entry.url | relative_url | escape }}">
-                  {% if entry.problem %}<span class="problem">{{ entry.problem | escape }}</span>{% endif %}
-                  <span class="story-name">{{ entry.title | escape }}</span>
-                </a>
+                {% include _partials/story-link.html entry=entry %}
               </li>
             {% endfor %}
           </ul>

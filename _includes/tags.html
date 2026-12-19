@@ -41,10 +41,7 @@
           <ul>
             {% for entry in day.items %}
               <li data-tags="{{ entry.tags | jsonify | escape }}">
-                <a class="story{% if entry.problem %} is-problem{% endif %}" href="{{ entry.url | relative_url | escape }}">
-                  {% if entry.problem %}<span class="problem">{{ entry.problem | escape }}</span>{% endif %}
-                  <span class="story-name">{{ entry.title | escape }}</span>
-                </a>
+                {% include _partials/story-link.html entry=entry %}
                 <noscript><small>{{ entry.tags | join: ' · ' | escape }}</small></noscript>
               </li>
             {% endfor %}

@@ -1,3 +1,58 @@
 ---
-layout: archive
+layout: page
+type: reading
+language: ko
+title: 연도별 글
+excerpt: 고승우가 쓴 글을 연도별로 모았습니다. 연도를 고르면 그해의 글로 이동합니다.
 ---
+{% assign entries = site.posts | where_exp: 'entry', 'entry.hidden != true' %}
+{% assign years = entries | group_by_exp: 'entry', 'entry.date | date: "%Y"' %}
+{% assign per_page = site.archive.paginate | default: site.paginate %}
+{% assign page_path = site.archive.paginate_path | default: site.paginate_path %}
+{% assign position = 0 %}
+
+<div class="contents-index archive-index" id="/">
+  {% if years.size > 0 %}
+    <nav class="topics" aria-label="연도 바로가기">
+      <span>전체 {{ entries.size }}편</span>
+      {% for year in years %}
+        <a href="#archive-year-{{ year.name }}">{{ year.name }}년</a>
+      {% endfor %}
+    </nav>
+    {% for year in years %}
+      <section id="archive-year-{{ year.name }}" tabindex="-1" aria-labelledby="year-{{ year.name }}">
+        <h3 id="year-{{ year.name }}">{{ year.name }}년 <span>{{ year.items.size }}편</span></h3>
+        {% assign days = year.items | group_by_exp: 'entry', 'entry.date | date: "%Y-%m-%d"' %}
+        {% for day in days %}
+          <div class="shelf">
+            <h4><time datetime="{{ day.name }}">{{ day.items.first.date | date: "%-m월 %-d일" }}</time></h4>
+            <ul>
+              {% for entry in day.items %}
+                {% comment %}Keep old /archives/#/page2 bookmarks at the first post of each former page.{% endcomment %}
+                {% assign anchor = nil %}
+                {% if per_page > 0 and position > 0 %}
+                  {% assign offset = position | modulo: per_page %}
+                  {% if offset == 0 %}
+                    {% assign number = position | divided_by: per_page | plus: 1 %}
+                    {% assign anchor = page_path | replace: ':num', number %}
+                  {% endif %}
+                {% endif %}
+                <li{% if anchor %} id="{{ anchor | escape }}"{% endif %}>
+                  {% include _partials/story-link.html entry=entry %}
+                </li>
+                {% assign position = position | plus: 1 %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
+  {% else %}
+    <p>아직 공개된 글이 없습니다.</p>
+  {% endif %}
+  <nav class="browse" aria-label="다른 방법으로 찾아보기">
+    <a href="{{ '/blog/' | relative_url }}">최신 글</a>
+    <a href="{{ site.menu.categories | relative_url }}">주제별 글</a>
+    <a href="{{ site.menu.tags | relative_url }}">태그별 글</a>
+  </nav>
+</div>
