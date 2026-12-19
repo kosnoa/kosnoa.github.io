@@ -129,6 +129,7 @@ menu:
   tags: /tags/
   categories: /navigator/
   resume: /resume/developer/
+  search: /search/
   #sitemap: /menual/
   #commonweal: /404.html
 
@@ -150,6 +151,7 @@ menu_icons:
   sitemap: sitemap
   commonweal: heartbeat
   resume: users
+  search: search
 
 # ---------------------------------------------------------------
 # Scheme Settings
@@ -589,14 +591,10 @@ algolia_search:
     hits_stats: "${hits} results found in ${time} ms"
 
 
-# Local search
+# The Search menu opens /search/ and uses search.xml directly.
+# Leave NexT's site-wide search popup disabled.
 local_search:
-  enable: true
-  # if auto, trigger search by changing input
-  # if manual, trigger search by pressing enter key or search button
-  trigger: auto
-  # show top n results per article, show all results by setting to -1
-  top_n_per_article: 1
+  enable: false
 
 # External URL with BASE64 encrypt & decrypt
 # Usage: {% exturl text url "title" %}

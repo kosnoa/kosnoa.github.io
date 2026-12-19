@@ -5,10 +5,13 @@ sitemap: false
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   {% for post in site.posts %}
+    {% if post.hidden == true %}{% continue %}{% endif %}
     <entry>
-      <title><![CDATA[{{ post.title | strip_html }}]]></title>
-      <url>{{ post.url | relative_url }}</url>
-      <content type="text"><![CDATA[{{ post.content | strip_html | strip_newlines }}]]></content>
+      <title>{{ post.title | strip_html | xml_escape }}</title>
+      <url>{{ post.url | relative_url | xml_escape }}</url>
+      {% if post.project %}<project>{{ post.project | xml_escape }}</project>{% endif %}
+      {% assign text = post.content | strip_html | strip %}
+      <content type="text">{{ text | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' | xml_escape }}</content>
       <categories>
         {% for category in post.categories %}
           <category> {{ category | strip_html | xml_escape }} </category>
@@ -19,7 +22,6 @@ sitemap: false
           <tag> {{ tag | strip_html | xml_escape }} </tag>
         {% endfor %}
       </tags>
-      <tags></tags>
     </entry>
   {% endfor %}
 </search>
