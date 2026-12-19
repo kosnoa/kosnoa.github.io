@@ -1,6 +1,8 @@
 ---
 title: "시험지 점검 도구를 만들며 정한 규칙들"
 date: 2026-12-06 09:00:00 +0900
+project: Exam Check
+reading_order: 2
 categories:
   - 개발
 tags:

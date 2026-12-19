@@ -1,9 +1,18 @@
 ---
 layout: page
+type: reading
+language: ko
+title: 주제별 글
+topics:
+  - { key: projects, name: 개발기, icon: code }
+  - { key: problems, name: 백준 풀이, icon: pencil }
+  - { key: notes, name: 알고리즘 개념, icon: book }
+algorithms:
+  BFS: 너비 우선 탐색
+  DFS: 깊이 우선 탐색
+  # Skip category and language tags when looking for an algorithm.
+  BOJ: false
+  Algorithm: false
+  C++: false
 ---
-
-<ul>
-  <li><a href="/about">It's Me</a></li>
-  <li><a href="https://github.com/kosnoa">Github</a></li>
-  <li><a href="/archives">Archives</a></li>
-</ul>
+{% include reading.html %}

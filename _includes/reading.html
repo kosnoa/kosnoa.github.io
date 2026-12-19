@@ -1,0 +1,90 @@
+{% comment %}Keep one entry per post even when language and difficulty are also categories.{% endcomment %}
+{% assign projects = "" | split: "," %}
+{% assign problems = "" | split: "," %}
+{% assign notes = "" | split: "," %}
+{% assign others = "" | split: "," %}
+{% for entry in site.posts %}
+  {% if entry.hidden %}{% continue %}{% endif %}
+  {% assign category = entry.categories.first | downcase %}
+  {% comment %}Some older BOJ solutions use Algorithm in their permalink.{% endcomment %}
+  {% if entry.categories contains 'BOJ' or entry.tags contains 'BOJ' or entry.problem %}
+    {% assign category = 'boj' %}
+  {% endif %}
+  {% case category %}
+    {% when '개발', '개발기' %}
+      {% assign projects = projects | push: entry %}
+    {% when 'boj', '백준', '백준 풀이' %}
+      {% assign problems = problems | push: entry %}
+    {% when 'algorithm', '알고리즘', '알고리즘 개념' %}
+      {% assign notes = notes | push: entry %}
+    {% else %}
+      {% assign others = others | push: entry %}
+  {% endcase %}
+{% endfor %}
+
+{% assign extra_topics = others | group_by_exp: 'entry', 'entry.categories.first | default: "미분류"' %}
+{% assign topics = page.topics | concat: extra_topics %}
+{% assign links = '' %}
+{% capture sections %}
+  {% for topic in topics %}
+    {% assign key = topic.key %}
+    {% case key %}
+      {% when 'projects' %}
+        {% comment %}Sort only numbered posts so unnumbered ones keep Jekyll's newest-first order.{% endcomment %}
+        {% assign ordered = projects | where_exp: 'entry', 'entry.reading_order != nil' | sort: 'reading_order' %}
+        {% assign recent = projects | where_exp: 'entry', 'entry.reading_order == nil' %}
+        {% assign entries = ordered | concat: recent %}
+        {% assign shelves = entries | group_by_exp: 'entry', 'entry.project | default: entry.categories[1]' %}
+      {% when 'problems', 'notes' %}
+        {% assign entries = problems %}
+        {% if key == 'notes' %}{% assign entries = notes %}{% endif %}
+        {% assign shelves = entries | group_by_exp: 'entry', 'entry.tags | where_exp: "tag", "page.algorithms[tag] != false" | first' %}
+      {% else %}
+        {% assign key = topic.name | url_encode | replace: '_', '__' | replace: '%', '_' | replace: '+', '_20' | prepend: 'topic-' %}
+        {% assign entries = topic.items %}
+        {% assign shelves = entries | group_by_exp: 'entry', 'entry.categories[1] | default: entry.tags.first' %}
+    {% endcase %}
+    {% if entries.size == 0 %}{% continue %}{% endif %}
+    {% capture links %}{{ links }}
+      <a href="#{{ key }}" id="jump-{{ key }}"><i class="fa fa-{{ topic.icon | default: 'folder-open-o' }}" aria-hidden="true"></i>{{ topic.name | escape }}</a>
+    {% endcapture %}
+    <section id="{{ key }}" tabindex="-1" aria-labelledby="title-{{ key }}">
+      <h3 id="title-{{ key }}">{{ topic.name | escape }} <span>{{ entries.size }}편</span></h3>
+      {% for shelf in shelves %}
+        <div class="shelf">
+          {% assign label = shelf.name %}
+          {% if key == 'problems' or key == 'notes' %}
+            {% assign label = page.algorithms[shelf.name] | default: shelf.name %}
+          {% endif %}
+          {% if label and label != '' %}
+            <h4>{{ label | escape }}</h4>
+          {% endif %}
+          <ul>
+            {% for entry in shelf.items %}
+              <li>
+                <a class="story{% if entry.problem %} is-problem{% endif %}" href="{{ entry.url | relative_url | escape }}">
+                  {% if entry.problem %}<span class="problem">{{ entry.problem | escape }}</span>{% endif %}
+                  <span class="story-name">{{ entry.title | escape }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+{% endcapture %}
+
+<div class="contents-index">
+  {% if links != '' %}
+    <nav class="topics" aria-label="글 주제">{{ links }}</nav>
+    {{ sections }}
+  {% else %}
+    <p>아직 공개된 글이 없습니다.</p>
+  {% endif %}
+  <nav class="browse" aria-label="다른 방법으로 찾아보기">
+    <a href="{{ '/blog/' | relative_url }}">최신 글</a>
+    <a href="{{ '/categories/' | relative_url }}">전체 카테고리</a>
+    <a href="{{ '/tags/' | relative_url }}">태그</a>
+  </nav>
+</div>

@@ -1,6 +1,8 @@
 ---
 title: "시험지를 검토하다 만들기 시작한 Exam Check"
 date: "2026-12-07 23:17:44 +0900"
+project: Exam Check
+reading_order: 1
 categories:
   - 개발
 tags:
