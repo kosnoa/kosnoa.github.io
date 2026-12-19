@@ -1,7 +1,7 @@
-/* Only loaded for the topic index. */
+/* Shared by the topic and tag indexes. */
 .header-inner { padding-bottom: 86px; }
 .site-subtitle, .footer { color: #707070; }
-.menu .menu-item-categories a { border-bottom-color: #555; }
+.menu .menu-item-active a { border-bottom-color: #555; }
 #posts .post-title { color: #333; }
 
 .contents-index {
