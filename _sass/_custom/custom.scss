@@ -41,42 +41,6 @@ button.sidebar-toggle { box-sizing: content-box; border: 0; }
   }
 }
 
-.resume-viewer[hidden],
-.resume-viewer-status[hidden],
-.resume-summary[hidden] { display: none !important; }
-// Keep the existing theme's navigation and typography around the PDF.
-.resume-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 0 0 20px;
-  font-size: 14px;
-}
-.resume-toolbar a[aria-current="page"] {
-  font-weight: 600;
-  color: #222;
-  border-bottom: 2px solid #222;
-}
-.resume-viewer {
-  display: block;
-  box-sizing: border-box;
-  border: 0;
-  width: 100%;
-  height: 78vh;
-  min-height: 480px;
-  max-height: 1000px;
-}
-iframe.resume-viewer { height: auto; aspect-ratio: 17 / 22; }
-.resume-preview { display: block; border: none; }
-.resume-preview img { display: block; width: 100%; height: auto; }
-.resume-viewer-status, .resume-summary time { font-size: 14px; color: #666; }
-.resume-summary { max-width: 32em; margin: 48px auto; text-align: center; word-break: keep-all; }
-.resume-summary p { margin: 24px 0; text-wrap: balance; }
-@media (max-width: 767px) {
-  .resume-page { margin: 0 20px; }
-  .resume-toolbar { justify-content: center; }
-}
-
 .feed-subscription { word-break: keep-all; text-wrap: balance; }
 .feed-address {
   display: flex;

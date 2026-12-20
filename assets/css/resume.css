@@ -1,0 +1,53 @@
+.resume-page .post-header { text-align: center; text-wrap: balance; }
+.resume-page .post-title { word-break: inherit; }
+.resume-page .post-header p {
+  max-width: 35em;
+  margin: 0 auto;
+  line-height: 1.85;
+}
+.resume-page .topics a[aria-current] {
+  color: #17614d;
+  font-weight: 600;
+  border-color: currentColor;
+  box-shadow: inset 0 -1px currentColor;
+}
+
+.resume-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  color: #686868;
+  font-size: 13px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #3a3a3a;
+}
+.resume-meta strong { color: #17614d; font-size: 14px; }
+.resume-meta time { font-variant-numeric: tabular-nums; }
+.resume-meta a { margin-left: auto; padding: 5px 0; color: #333; }
+.resume-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.resume-page .fa-external-link { margin-left: 3px; font-size: 11px; color: #17614d; }
+
+/* The inline Adobe viewer sets its own height. */
+.resume-viewer[hidden], .resume-viewer-status[hidden] { display: none !important; }
+.resume-viewer, .resume-preview { display: block; width: 100%; border: 0; }
+iframe.resume-viewer { aspect-ratio: 17 / 22; }
+.resume-preview img { display: block; width: 100%; height: auto; }
+.resume-viewer-status {
+  margin: 24px 0;
+  color: #595959;
+  font-size: 14px;
+  text-align: center;
+  text-wrap: balance;
+}
+.resume-page .browse { border-top: 1px solid #e6e6e4; margin-top: 0; padding-top: 32px; }
+
+@media (max-width: 767px) {
+  /* Keep the title accessible when the menu stays open without JavaScript. */
+  .site-nav { position: static; margin-top: 20px; }
+}
+@media (max-width: 639px) {
+  .resume-meta { column-gap: 8px; padding-bottom: 6px; }
+  .resume-meta strong { font-size: 13px; }
+  .resume-page .browse { column-gap: 16px; padding-top: 24px; }
+}

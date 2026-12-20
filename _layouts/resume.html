@@ -1,46 +1,66 @@
 ---
 layout: layout
 ---
-<div class="resume-page">
-  <nav class="resume-toolbar" aria-label="이력서 선택">
-    <a href="{{ '/resume/developer/' | relative_url }}"{% if page.resume_type == 'developer' %} aria-current="page"{% endif %}>개발자용</a>
-    <a href="{{ '/resume/education/' | relative_url }}"{% if page.resume_type == 'education' %} aria-current="page"{% endif %}>교육용</a>
-    <a id="resume-pdf" href="{{ page.pdf_url | relative_url }}" target="_blank" rel="noopener">PDF 새 창에서 열기</a>
-    {% unless jekyll.environment == 'production' %}
-      <a href="https://kosnoa.github.io{{ page.url | relative_url }}" target="_blank" rel="noopener">공개본 Adobe로 보기</a>
-    {% endunless %}
-  </nav>
-  <div id="resume-summary" class="resume-summary">
-    <h2>{{ page.title }}</h2>
-    <time datetime="{{ page.updated | date: '%F' }}">{{ page.updated | date: '%Y. %m. %d.' }}</time>
-    <p>{{ page.description }}</p>
-    <a href="{{ page.pdf_url | relative_url }}" class="btn">{{ page.title }} PDF 열기 &raquo;</a>
+<div id="posts" class="posts-expand">
+  <div class="contents-index resume-page">
+    <header class="post-header">
+      <h2 class="post-title">{{ page.title | escape }}</h2>
+      <p>{{ page.description | escape }}</p>
+    </header>
+    <nav class="topics" aria-label="이력서 선택">
+      <a href="{{ site.menu.resume | relative_url }}"{% if page.resume_type == 'developer' %} aria-current="page"{% endif %}><i class="fa fa-code" aria-hidden="true"></i>개발자용</a>
+      <a href="{{ '/resume/education/' | relative_url }}"{% if page.resume_type == 'education' %} aria-current="page"{% endif %}><i class="fa fa-graduation-cap" aria-hidden="true"></i>교육용</a>
+    </nav>
+
+    <section aria-label="{{ page.title | escape }} 미리보기">
+      <div class="resume-meta">
+        <strong>영문 PDF</strong>
+        <time datetime="{{ page.updated | date: '%F' }}">{{ page.updated | date: '%Y. %m. %d.' }} 수정</time>
+        <a id="resume-pdf" href="{{ page.pdf_url | relative_url }}" target="_blank" rel="noopener"
+           aria-label="{{ page.title | escape }} 영문 PDF 원본 열기 (새 창)">원본 열기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
+      </div>
+      <p id="resume-viewer-status" class="resume-viewer-status" role="status" hidden>PDF를 불러오는 중입니다.</p>
+      <div id="adobe-dc-view" class="resume-viewer" hidden></div>
+    </section>
+
+    <nav class="browse" aria-label="관련 페이지">
+      <a href="{{ site.menu.about | relative_url }}">자기소개</a>
+      <a href="{{ '/' | relative_url }}#projects">프로젝트 보기</a>
+      {% unless jekyll.environment == 'production' %}
+        <a href="https://kosnoa.github.io{{ page.url | relative_url }}" target="_blank" rel="noopener">공개본 Adobe로 보기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
+      {% endunless %}
+    </nav>
   </div>
-  <p id="resume-viewer-status" class="resume-viewer-status" role="status" hidden>PDF를 불러오는 중입니다.</p>
-  <div id="adobe-dc-view" class="resume-viewer" hidden></div>
 </div>
 <script>
 (function () {
-  const summary = document.getElementById('resume-summary');
   const status = document.getElementById('resume-viewer-status');
   const viewer = document.getElementById('adobe-dc-view');
   const pdf = document.getElementById('resume-pdf');
   const clientId = {{ site.adobe_pdf_clients | jsonify }}[location.hostname];
+  let timeout;
+
+  function showFallback() {
+    clearTimeout(timeout);
+    viewer.hidden = true;
+    status.textContent = '미리보기를 불러오지 못했습니다. ‘원본 열기’를 눌러 PDF를 확인해 주세요.';
+    status.hidden = false;
+  }
 
   // Adobe validates the hostname after drawing the first page.
   if (!clientId) {
     {% if jekyll.environment != 'production' and site.local_resume_images %}
     // The local preview can render the single-page PDFs without a browser plug-in.
     const image = new Image();
-    image.alt = {{ page.title | append: ' 미리보기. PDF를 새 창에서 열기' | jsonify }};
+    image.alt = {{ page.title | append: ' 미리보기' | jsonify }};
     image.onload = function () {
       const link = pdf.cloneNode(false);
       link.removeAttribute('id');
       link.className = 'resume-preview';
       link.appendChild(image);
       viewer.replaceWith(link);
-      summary.hidden = true;
     };
+    image.onerror = showFallback;
     image.src = pdf.href + '.png';
     {% else %}
     if (navigator.pdfViewerEnabled && window.matchMedia('(hover: hover)').matches) {
@@ -49,23 +69,14 @@ layout: layout
       frame.title = {{ page.title | jsonify }};
       frame.src = pdf.href + '#toolbar=0&navpanes=0&view=FitH';
       viewer.replaceWith(frame);
-      summary.hidden = true;
     }
     {% endif %}
     return;
   }
 
-  summary.hidden = true;
   status.hidden = false;
   viewer.hidden = false;
-  const timeout = window.setTimeout(showFallback, 20000);
-
-  function showFallback() {
-    clearTimeout(timeout);
-    status.textContent = '이력서를 표시하지 못했습니다. PDF를 직접 열어 주세요.';
-    summary.hidden = false;
-    viewer.hidden = true;
-  }
+  timeout = window.setTimeout(showFallback, 20000);
 
   async function showResume() {
     if (viewer.hidden) return;
@@ -82,17 +93,16 @@ layout: layout
         status.hidden = true;
       }, { listenOn: [events.APP_RENDERING_DONE, events.APP_RENDERING_FAILED] });
 
-      // Use the PDF served alongside this page, including during local preview.
+      // The viewer and the direct link always use the same PDF.
       const response = await fetch(pdf.href);
+      if (viewer.hidden) return;
       if (!response.ok) return showFallback();
       await adobeDCView.previewFile({
         content: { promise: response.arrayBuffer() },
         metaData: { fileName: {{ page.pdf_file | jsonify }} }
       }, {
-        embedMode: 'FULL_WINDOW',
-        showAnnotationTools: false,
-        showLeftHandPanel: false,
-        dockPageControls: false,
+        embedMode: 'IN_LINE',
+        focusOnRendering: false,
         showDownloadPDF: true,
         showPrintPDF: true
       });
