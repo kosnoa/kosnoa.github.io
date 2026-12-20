@@ -3,32 +3,64 @@ layout: page
 type: subscribe
 title: RSS 구독
 language: ko
-description: 블로그에 새 글이 올라오면 RSS 리더에서 읽을 수 있습니다.
+excerpt: 새 글을 RSS 리더에서 받아보세요.
 ---
-<div class="feed-subscription text-center">
-  <p>RSS 리더에서 <strong>구독 추가</strong>를 선택하고 아래 주소를 붙여 넣으세요.</p>
-  <div class="feed-address">
-    <input id="feed-address" type="url" aria-label="RSS 피드 주소" readonly value="{{ site.rss | absolute_url | escape }}">
-    <button id="copy-feed" class="btn" type="button" hidden>주소 복사</button>
+<div class="contents-index subscribe-index">
+  <p class="feed-intro">{{ page.excerpt | escape }}</p>
+  <div class="feed-controls">
+    <label class="feed-address">
+      <i class="fa fa-rss" aria-hidden="true"></i>
+      <textarea id="feed-address" rows="1" aria-label="RSS 피드 주소" readonly spellcheck="false">{{ site.rss | absolute_url | escape }}</textarea>
+    </label>
+    <button id="copy-feed" type="button" hidden><i class="fa fa-copy" aria-hidden="true"></i>주소 복사</button>
+    <p role="status" id="copy-status">리더에서 ‘구독 추가’를 누르고 위 주소를 붙여 넣으세요.</p>
   </div>
-  <p role="status" id="copy-status"></p>
-  <a href="{{ site.menu.archives | relative_url }}">지난 글 둘러보기</a>
+
+  {% assign recent = site.posts | where_exp: 'entry', 'entry.hidden != true' | slice: 0, 3 %}
+  {% if recent.size > 0 %}
+    <section aria-labelledby="feed-preview">
+      <h3 id="feed-preview">피드 미리보기 <span>최근 {{ recent.size }}편</span></h3>
+      {% assign days = recent | group_by_exp: 'entry', 'entry.date | date: "%Y-%m-%d"' %}
+      {% for day in days %}
+        <div class="shelf">
+          <h4><time datetime="{{ day.name }}">{{ day.name | replace: '-', '.' }}</time></h4>
+          <ul>
+            {% for entry in day.items %}
+              <li>{% include _partials/story-link.html entry=entry %}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <nav class="browse" aria-label="글 둘러보기">
+    <a href="{{ '/blog/' | relative_url }}">최신 글</a>
+    <a href="{{ site.menu.archives | relative_url }}">전체 아카이브</a>
+    <a href="{{ site.menu.search | relative_url }}">글 검색</a>
+  </nav>
 </div>
 <script>
 (function () {
   const address = document.getElementById('feed-address');
   const button = document.getElementById('copy-feed');
   const status = document.getElementById('copy-status');
-  address.addEventListener('click', () => address.select());
+  address.addEventListener('focus', () => address.select());
+  // Mobile WebKit places the caret after the tap handler finishes.
+  address.addEventListener('click', () => requestAnimationFrame(() => {
+    if (document.activeElement === address) address.select();
+  }));
   button.hidden = false;
   button.addEventListener('click', async function () {
     try {
       await navigator.clipboard.writeText(address.value);
-      status.textContent = '구독 주소를 복사했습니다.';
+      status.textContent = '복사했어요. 리더에서 ‘구독 추가’를 누르고 붙여 넣으세요.';
+      status.classList.add('copied');
     } catch {
       address.focus();
       address.select();
-      status.textContent = '선택한 주소를 직접 복사해 주세요.';
+      status.textContent = '주소를 선택했어요. 직접 복사해 주세요.';
+      status.classList.remove('copied');
     }
   });
 }());
