@@ -1,59 +1,86 @@
-<div class="posts-expand home-intro">
-  <section class="post" aria-labelledby="name">
-    <h2 class="post-title" id="name"><span lang="ko">고승우</span> <span lang="en">(Seungwoo Ko)</span></h2>
-    <div class="post-meta">
-      <a href="{{ site.menu.about | relative_url }}"><i class="fa fa-user" aria-hidden="true"></i> 자기소개</a>
-      <span class="post-meta-divider" aria-hidden="true">|</span>
-      <a href="https://github.com/kosnoa" lang="en"><i class="fa fa-github" aria-hidden="true"></i> GitHub</a>
-    </div>
-    <p class="text-center">{{ page.description | escape }}</p>
-    <div class="post-button text-center">
-      <a href="#projects" class="btn">프로젝트 보기 &raquo;</a>
-      <a href="{{ '/blog/' | relative_url }}" class="btn">글 둘러보기 &raquo;</a>
-    </div>
-    <div class="post-eof"></div>
-  </section>
+<div id="posts" class="posts-expand">
+  <div class="contents-index home-index">
+    <header class="post-header">
+      <h2 class="post-title" id="name">고승우 <span lang="en">Seungwoo Ko</span></h2>
+      <p>{{ page.description | escape }}</p>
+      <nav class="topics" aria-label="바로가기">
+        <span>
+          <a href="#projects"><i class="fa fa-code" aria-hidden="true"></i>프로젝트 보기</a>
+          <a href="{{ '/blog/' | relative_url }}"><i class="fa fa-book" aria-hidden="true"></i>글 둘러보기</a>
+        </span>
+        <span>
+          <a href="{{ site.menu.about | relative_url }}"><i class="fa fa-user" aria-hidden="true"></i>자기소개</a>
+          <a href="https://github.com/kosnoa" lang="en"><i class="fa fa-github" aria-hidden="true"></i>GitHub</a>
+        </span>
+      </nav>
+    </header>
 
-  <section class="post" id="projects" aria-label="대표 작업" tabindex="-1">
-    <div class="home-projects">
-      <article>
-        <h2 class="post-title" lang="en">Exam Check</h2>
-        <p>문제 하나만 고쳐도 인쇄 전에 시험지 배점을 다시 더하게 됩니다. 그래서 문항별 점수를 더해 목표 총점과 나란히 보여 주는 점검 도구를 만들었습니다.</p>
-        {% capture rules_url %}{% post_url 2026-12-06-exam-check-rules %}{% endcapture %}
-        <a href="{{ rules_url | relative_url }}">점검 규칙을 정한 과정</a>
-      </article>
-      <article>
-        <h2 class="post-title" lang="en">Japan Concert Guide</h2>
-        <p>일본 전화번호가 꼭 필요할까? 한국 카드로 결제할 수 있을까? 공연을 예매할 때마다 여러 공지를 뒤지다 해외 구매 조건을 예매처별로 모아 검색할 수 있게 했습니다.</p>
-        <a href="https://jpconcert.vercel.app/">공연 가이드 보기</a>
-      </article>
-    </div>
-    <div class="post-eof"></div>
-  </section>
+    <section id="projects" aria-labelledby="projects-title" tabindex="-1">
+      <header>
+        <h3 id="projects-title">프로젝트</h3>
+        <a href="{{ site.menu.categories | relative_url }}#projects">개발기 모아보기 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+      </header>
+      <div class="home-projects">
+        <article>
+          <h4 lang="en">Exam Check</h4>
+          <p>문제 하나만 고쳐도 인쇄 전에 시험지 배점을 다시 더하게 됩니다. 제가 만든 점검 도구는 문항별 점수의 합과 목표 총점을 나란히 보여 줍니다.</p>
+          {% capture rules_url %}{% post_url 2026-12-06-exam-check-rules %}{% endcapture %}
+          <footer>
+            <a href="{{ rules_url | relative_url }}">점검 규칙을 정한 과정</a>
+          </footer>
+        </article>
+        <article>
+          <h4 lang="en">Japan Concert Guide</h4>
+          <p>일본 전화번호가 꼭 필요할까? 한국 카드로 결제할 수 있을까? 공연을 예매할 때마다 여러 공지를 뒤지다 해외 구매 조건을 예매처별로 모아 검색할 수 있게 했습니다.</p>
+          {% capture guide_url %}{% post_url 2026-12-19-japan-concert-guide %}{% endcapture %}
+          <footer>
+            <a href="{{ guide_url | relative_url }}">17편을 5편으로 줄인 이유</a>
+            <a href="https://jpconcert.vercel.app/">공연 가이드 보기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          </footer>
+        </article>
+      </div>
+    </section>
 
-  <section class="post" id="writing" aria-labelledby="writing-title" tabindex="-1">
-    <h2 class="post-title" id="writing-title">추천 글</h2>
-    <ul class="home-reading">
+    {% capture recommendations %}
       {% for item in page.reading limit:3 %}
         {% assign entry = item %}
         {% if item.post %}
           {% assign entry = site.posts | where: "path", item.post | first %}
         {% endif %}
-        {% if entry.url %}
-          <li>
-            <a href="{{ entry.url | relative_url }}" lang="{{ item.lang | default: 'ko' }}">{{ entry.title | escape }}</a>
-            {% if item.source %}<small lang="en">{{ item.source | escape }}</small>{% endif %}
-            <p>{{ item.reason | escape }}</p>
+        {% if entry.url and entry.hidden != true %}
+          <li class="shelf">
+            <div class="reading-topic">
+              <strong>{{ item.topic | escape }}</strong>
+              {% if item.source %}<small lang="en">{{ item.source | escape }}</small>{% endif %}
+            </div>
+            <div>
+              <h4>
+                <a class="story" href="{{ entry.url | relative_url | escape }}" lang="{{ item.lang | default: 'ko' }}">
+                  <span class="story-name">{{ entry.title | escape }}</span>
+                  {% if item.source %}<i class="fa fa-external-link" aria-hidden="true"></i>{% endif %}
+                </a>
+              </h4>
+              <p>{{ item.reason | escape }}</p>
+            </div>
           </li>
         {% endif %}
       {% endfor %}
-    </ul>
-    <div class="post-eof"></div>
-  </section>
+    {% endcapture %}
+    {% assign recommendations = recommendations | strip %}
+    {% if recommendations != '' %}
+      <section id="writing" aria-labelledby="writing-title" tabindex="-1">
+        <header>
+          <h3 id="writing-title">추천 글</h3>
+          <a href="{{ '/blog/' | relative_url }}">최신 글 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+        </header>
+        <ul class="home-reading">{{ recommendations }}</ul>
+      </section>
+    {% endif %}
 
-  <nav class="home-blog" aria-label="블로그">
-    <a href="{{ '/blog/' | relative_url }}"><i class="fa fa-clock-o" aria-hidden="true"></i> 최신 글</a>
-    <a href="{{ site.menu.archives | relative_url }}"><i class="fa fa-archive" aria-hidden="true"></i> 전체 아카이브</a>
-    <a href="{{ '/subscribe/' | relative_url }}"><i class="fa fa-rss" aria-hidden="true"></i> RSS 구독</a>
-  </nav>
+    <nav class="browse" aria-label="글 찾기와 구독">
+      <a href="{{ site.menu.search | relative_url }}">글 검색</a>
+      <a href="{{ site.menu.archives | relative_url }}">전체 아카이브</a>
+      <a href="{{ '/subscribe/' | relative_url }}">RSS 구독</a>
+    </nav>
+  </div>
 </div>
