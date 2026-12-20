@@ -31,15 +31,15 @@ bundle exec jekyll serve
 
 ## 이력서 수정일
 
-개발자용이나 교육용 PDF를 교체하고 커밋하면 해당 `index.md`의 `updated`가 한국 시간 기준 커밋 당일로 바뀝니다. 두 PDF를 함께 교체하면 두 날짜가 모두 갱신됩니다. PDF 내용이 그대로면 날짜도 유지됩니다.
+개발자용이나 교육용 이력서 PDF를 기존 위치에 같은 이름으로 올리면 해당 페이지에 PDF를 커밋한 날이 한국 시간 기준으로 표시됩니다. 두 이력서의 수정일은 각각 관리하며 PDF 내용이 그대로면 날짜도 유지됩니다.
 
-새로 복제한 저장소에서는 Python 3이 설치된 환경에서 아래 명령을 한 번 실행합니다. 기존 Git 훅을 쓰고 있다면 먼저 설정을 확인합니다.
+GitHub 웹에서 교체한 PDF가 `master`에 반영되면 [GitHub Actions](.github/workflows/resume-dates.yml)가 수정일을 확인합니다. 날짜가 다를 때만 봇이 해당 `index.md`의 `updated`를 수정해 커밋하고 GitHub Pages에 다시 빌드를 요청합니다. 웹에서 작업한 뒤에는 로컬에서 `git pull --ff-only`로 변경 사항을 가져올 수 있습니다.
+
+로컬에서 PDF와 수정일을 한 커밋에 담으려면 Python 3이 설치된 환경에서 저장소를 복제한 뒤 아래 명령을 한 번 실행합니다. 기존 Git 훅을 쓰고 있다면 먼저 설정을 확인합니다.
 
 ```sh
 git config --local core.hooksPath .githooks
 ```
-
-GitHub 웹에서 직접 올리거나 `git commit --no-verify`를 쓰면 수정일이 자동으로 바뀌지 않습니다.
 
 ## 테마 출처
 

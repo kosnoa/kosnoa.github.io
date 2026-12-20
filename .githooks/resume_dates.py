@@ -1,4 +1,4 @@
-"""Commit each resume's updated date with its PDF, without staging other edits."""
+"""Keep resume dates in sync in both local Git hooks and GitHub Actions."""
 
 import re
 import subprocess
@@ -15,14 +15,31 @@ def git(*args, data=None):
     return subprocess.check_output(["git", *args], input=data)
 
 
-def changed_pdfs(before):
-    diff = ("diff", "--cached") if before else ("diff-tree", "-r", "--no-commit-id", "HEAD")
-    raw = git(*diff, "--raw", "-z", "--no-renames", "--diff-filter=AM", "--", "resume/*/*.pdf")
+def changed_pdfs(*diff):
+    raw = git(*diff, "--raw", "-z", "--no-abbrev", "--no-renames",
+              "--diff-filter=AM", "--", "resume/*/*.pdf")
     fields = raw.split(b"\0")
     for info, path in zip(fields[::2], fields[1::2]):
         _, _, old, new, _ = info.split()
         if old != new:  # Ignore permission-only changes.
-            yield path
+            yield path, new
+
+
+def push_dates(before, after):
+    for path, blob in changed_pdfs("diff", before, after):
+        # With a single path, each record is a timestamp, raw diff header and path.
+        history = git("log", "--format=%ct", "--raw", "-z", "--no-abbrev",
+                      "--no-renames", "--diff-merges=first-parent", "HEAD", "--", path)
+        fields = history.split(b"\0")
+        for timestamp, info in zip(fields[::3], fields[1::3]):
+            _, _, old, new, _ = info.split()
+            if old == new:
+                continue
+            # A newer push may have replaced or deleted this PDF in the meantime.
+            if new == blob:
+                date = datetime.fromtimestamp(int(timestamp), KST).date()
+                yield path, date.isoformat().encode()
+            break
 
 
 def date_in(content):
@@ -63,27 +80,37 @@ def sync_after_commit(page, committed):
             page.write_bytes(with_date(working, new))
 
 
-def main(before):
-    urls = {b"pdf_url: /" + path for path in changed_pdfs(before)}
+def main(phase, *refs):
+    if phase == "github":
+        dates = push_dates(*refs)
+    else:
+        diff = {
+            "pre-commit": ("diff", "--cached"),
+            "post-commit": ("diff-tree", "-r", "--no-commit-id", "HEAD"),
+        }[phase]
+        today = datetime.now(KST).date().isoformat().encode()
+        dates = ((path, today) for path, _ in changed_pdfs(*diff))
+
+    urls = {b"pdf_url: /" + path: date for path, date in dates}
     if not urls:
         return
-    today = datetime.now(KST).date().isoformat().encode()
-    ref = "" if before else "HEAD"
+    ref = "HEAD" if phase == "post-commit" else ""
     changes = {}
     for page in PAGES:
         if not git("ls-files", "--", page):
             continue
         content = git("show", f"{ref}:{page}")
-        if urls.isdisjoint(content.splitlines()):
+        date = next((urls[line] for line in content.splitlines() if line in urls), None)
+        if not date:
             continue
-        if not before:
+        if phase == "post-commit":
             sync_after_commit(page, content)
             continue
         old = date_in(content)
         if not old:
             sys.exit(f"{page}에서 updated: YYYY-MM-DD 형식을 확인해 주세요.")
-        if old != today:
-            changes[page] = with_date(content, today)
+        if old != date:
+            changes[page] = with_date(content, date)
 
     # Validate both pages before changing the index.
     for page, content in changes.items():
@@ -91,4 +118,4 @@ def main(before):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] == "pre-commit")
+    main(*sys.argv[1:])
