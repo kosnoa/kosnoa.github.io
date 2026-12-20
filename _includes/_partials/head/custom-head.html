@@ -1,4 +1,4 @@
-{% if page.layout == 'index' or page.layout == 'post' or page.type == 'reading' or page.type == 'tags' or page.type == 'search' %}
+{% if page.layout == 'index' or page.layout == 'post' or page.type == 'reading' or page.type == 'tags' or page.type == 'search' or page.type == 'about' %}
   <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">
   {%- if page.url == '/' %}
     <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
@@ -10,9 +10,9 @@
     <link rel="stylesheet" href="{{ '/assets/css/tags.css' | relative_url }}">
   {% elsif page.type == 'search' %}
     <link rel="stylesheet" href="{{ '/assets/css/search.css' | relative_url }}">
+  {% elsif page.type == 'about' %}
+    <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
   {% endif %}
-{% elsif page.type == 'about' %}
-  <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
 {% endif %}
 
 {% if page.layout == 'index' or page.layout == 'post' or page_class contains 'profile-page' or page.type == 'reading' or page.type == 'tags' or page.type == 'search' %}
