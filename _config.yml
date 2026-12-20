@@ -238,9 +238,8 @@ social_icons:
   Weibo: weibo
 
 
-# Sidebar Avatar
-# in directory: /assets/images/avatar.gif
-avatar: https://avatars3.githubusercontent.com/u/20872857?s=460&u=5f07ac108384e9a63e14269828aaa7a27fa84647&v=4
+# Use the current GitHub profile image for About, the sidebar and the favicon.
+avatar: https://avatars.githubusercontent.com/kosnoa
 
 
 # Table Of Contents in the Sidebar
