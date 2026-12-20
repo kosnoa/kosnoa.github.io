@@ -16,7 +16,7 @@
         <span class="logo-line-after"><i></i></span>
       </a>
     </div>
-      {% if site.seo %}
+      {% if site.seo and page.layout != 'post' %}
         <h1 class="site-subtitle" itemprop="description">{{ site.subtitle }}</h1>
       {% else %}
         <p class="site-subtitle">{{ site.subtitle }}</p>

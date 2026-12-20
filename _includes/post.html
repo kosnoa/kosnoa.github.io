@@ -1,5 +1,5 @@
 
-<div id="posts" class="posts-expand">
+<div id="posts" class="posts-expand article-page" lang="{{ page.lang | default: page.language | default: 'ko' | escape }}">
   {% assign post = page %}
   {% include _macro/post.html %}
   <div class="post-spread">

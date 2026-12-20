@@ -22,7 +22,14 @@
       {% assign lineno = lineno | append: '<br/>' | append: no %}
     {% endif %}
   {% endfor %}
-  {% capture code_content_with_lineno %}{{ div_tag_begin }}<table style="margin: 0px"><tbody><tr><td class="gutter"><pre>{{ lineno }}</pre></td><td class="code">{{ code_content }}</td></tr></tbody></table>{{ div_tag_end }}{% endcapture %}
+  {% capture code_content_with_lineno -%}
+    {{ div_tag_begin }}<div class="code-scroll" tabindex="0" role="region" aria-label="코드 블록 {{ forloop.index }}">
+      <table role="presentation"><tbody><tr>
+        <td class="gutter" aria-hidden="true"><pre>{{ lineno }}</pre></td>
+        <td class="code">{{ code_content }}</td>
+      </tr></tbody></table>
+    </div>{{ div_tag_end }}
+  {%- endcapture %}
   {% assign source = source | replace: code_content, code_content_with_lineno %}
 {% endfor %}
 

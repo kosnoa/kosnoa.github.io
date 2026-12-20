@@ -1,9 +1,11 @@
 {% if page.url == '/' %}
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
-{% elsif page.layout == 'index' or page.type == 'reading' or page.type == 'tags' or page.type == 'search' %}
+{% elsif page.layout == 'index' or page.layout == 'post' or page.type == 'reading' or page.type == 'tags' or page.type == 'search' %}
   <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">
   {%- if page.layout == 'index' %}
     <link rel="stylesheet" href="{{ '/assets/css/latest.css' | relative_url }}">
+  {% elsif page.layout == 'post' %}
+    <link rel="stylesheet" href="{{ '/assets/css/article.css' | relative_url }}">
   {% elsif page.type == 'tags' %}
     <link rel="stylesheet" href="{{ '/assets/css/tags.css' | relative_url }}">
   {% elsif page.type == 'search' %}
@@ -13,7 +15,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
 {% endif %}
 
-{% if page.layout == 'index' or page_class contains 'profile-page' or page.type == 'reading' or page.type == 'tags' or page.type == 'search' %}
+{% if page.layout == 'index' or page.layout == 'post' or page_class contains 'profile-page' or page.type == 'reading' or page.type == 'tags' or page.type == 'search' %}
   <noscript>
     <style>
       .use-motion .brand, .use-motion .site-title, .use-motion .site-subtitle,

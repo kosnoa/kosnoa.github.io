@@ -1,4 +1,4 @@
-<a class="story{% if include.entry.problem %} is-problem{% endif %}" href="{{ include.entry.url | relative_url | escape }}">
+<a class="story{% if include.entry.problem %} is-problem{% endif %}" href="{{ include.entry.url | relative_url | escape }}"{% if include.rel %} rel="{{ include.rel }}"{% endif %}>
   {% if include.entry.problem %}<span class="problem">{{ include.entry.problem | escape }}</span>{% endif %}
   <span class="story-name">{{ include.entry.title | escape }}</span>
 </a>
