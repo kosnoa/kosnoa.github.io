@@ -1,0 +1,3 @@
+#!/bin/sh
+git diff --cached --quiet -- 'resume/*/*.pdf' && exit 0
+exec python3 .githooks/resume_dates.py pre-commit

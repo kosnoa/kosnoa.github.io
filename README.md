@@ -29,6 +29,18 @@ bundle exec jekyll serve
 
 기존 글의 날짜·카테고리는 URL에 영향을 주므로 일괄 변경하지 않습니다. 시간대·테마·의존성 변경과 commit/push/배포는 글 작성이나 로컬 확인과 별도로 다룹니다.
 
+## 이력서 수정일
+
+개발자용이나 교육용 PDF를 교체하고 커밋하면 해당 `index.md`의 `updated`가 한국 시간 기준 커밋 당일로 바뀝니다. 두 PDF를 함께 교체하면 두 날짜가 모두 갱신됩니다. PDF 내용이 그대로면 날짜도 유지됩니다.
+
+새로 복제한 저장소에서는 Python 3이 설치된 환경에서 아래 명령을 한 번 실행합니다. 기존 Git 훅을 쓰고 있다면 먼저 설정을 확인합니다.
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+GitHub 웹에서 직접 올리거나 `git commit --no-verify`를 쓰면 수정일이 자동으로 바뀌지 않습니다.
+
 ## 테마 출처
 
 [NexT](https://github.com/simpleyyt/jekyll-theme-next) 기반이며, 기존 JusticeHui 포크 안내는 아래 주석에 남겨 두었습니다. 현재 운영 절차는 위 안내와 `posting.md`를 따릅니다.

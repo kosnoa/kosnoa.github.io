@@ -1,0 +1,3 @@
+#!/bin/sh
+git diff --quiet -- 'resume/*/index.md' && git diff --cached --quiet -- 'resume/*/index.md' && exit 0
+exec python3 .githooks/resume_dates.py post-commit
