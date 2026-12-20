@@ -1,0 +1,17 @@
+{% assign summary = include.entry.description | strip_html | strip %}
+{% if summary == '' %}
+  {% comment %}Older solutions start with a heading and a link to the problem.{% endcomment %}
+  {% assign body = include.entry.content %}
+  {% if include.entry.problem %}{% assign body = body | split: '접근 방법</h3>' | last %}{% endif %}
+  {% assign paragraphs = body | split: '<p>' | shift %}
+  {% for paragraph in paragraphs %}
+    {% assign summary = paragraph | split: '</p>' | first | strip_html | normalize_whitespace | strip %}
+    {% if summary != '' %}{% break %}{% endif %}
+  {% endfor %}
+{% endif %}
+{% assign limit = 110 %}
+{% if summary.size > limit %}
+  {% assign opening = summary | split: '. ' | first %}
+  {% if opening.size < limit %}{% assign summary = opening | append: '.' %}{% endif %}
+{% endif %}
+{% if summary != '' %}<p>{{ summary | truncate: limit, '…' | escape_once }}</p>{% endif %}

@@ -16,6 +16,12 @@
 
   {% assign url = page.url | absolute_url %}
   {% assign og_title = page.title | default: site.title %}
+  {% if page.layout == 'index' and paginator.page > 1 %}
+    {% comment %}Later pages inherit the home front matter from jekyll-paginate.{% endcomment %}
+    {% assign blog = site.pages | where: 'url', '/blog/' | first %}
+    {% capture og_title %}{{ blog.title }} ({{ paginator.page }}){% endcapture %}
+    {% assign description = blog.description %}
+  {% endif %}
   {% assign site_name = site.title %}
   {% assign language = page.language | default: site.language %}
   {% assign updated = page.updated %}

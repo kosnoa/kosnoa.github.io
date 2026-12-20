@@ -1,0 +1,72 @@
+.latest-index a { overflow-wrap: anywhere; }
+.latest-index .topics span, .latest-meta {
+  color: #686868;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.latest-index .latest-stories {
+  margin-top: 44px;
+  border-top: 1px solid #3a3a3a;
+}
+.latest-index .shelf { padding: 21px 0 23px; }
+.latest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-content: flex-start;
+  align-items: baseline;
+  padding-top: 2px;
+}
+.latest-meta strong, .latest-categories:first-child {
+  flex-basis: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: #17614d;
+}
+.latest-categories { display: flex; flex-wrap: wrap; column-gap: 10px; }
+.latest-categories a { min-width: 24px; min-height: 24px; }
+.latest-categories a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.latest-index h3 {
+  display: block;
+  padding: 0;
+  border: 0;
+  font-size: 17px;
+  letter-spacing: normal;
+}
+.latest-index .story { padding: 0; }
+.latest-index .story span { flex: initial; font: inherit; color: inherit; letter-spacing: -.02em; }
+.latest-index .is-problem .story-name { font-weight: 400; }
+.latest-index p { margin: 6px 0 0; color: #555; font-size: 14px; }
+
+.latest-index .pagination { margin: 34px 0 0; gap: 4px; border: none; }
+.latest-index .pagination > * {
+  top: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 40px;
+  line-height: 40px;
+  border: none;
+}
+.latest-index .pagination .page-number.current {
+  color: #17614d;
+  background: none;
+  box-shadow: inset 0 -2px currentColor;
+  font-weight: 600;
+}
+.latest-index .pagination .space { min-width: 16px; }
+.latest-index .pagination .extend { font-size: 18px; }
+.latest-index .pagination + .browse { margin-top: 32px; }
+@media (max-width: 767px) {
+  .latest-index .latest-stories { margin-top: 34px; }
+  .latest-index h3 { font-size: 16px; }
+}
+@media (max-width: 639px) {
+  .latest-meta { margin-bottom: 6px; padding-top: 0; }
+  .latest-meta strong, .latest-categories:first-child { flex-basis: auto; font-size: 13px; }
+  .latest-meta time { margin-left: auto; }
+  .latest-index .pagination { margin-top: 24px; }
+  .latest-index .pagination > * { min-width: 34px; }
+}
+@media (max-width: 359px) {
+  .latest-index .pagination { column-gap: 0; }
+}

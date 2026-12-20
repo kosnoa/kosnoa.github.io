@@ -4,9 +4,11 @@
 {% endcomment %}
 {% if paginator %}
   {% assign posts = paginator.posts %}
+  {% assign total_posts = paginator.total_posts %}
   {% assign total_pages = paginator.total_pages %}
 {% else %}
   {% assign posts = site.posts | where_exp: "entry", "entry.hidden != true" %}
+  {% assign total_posts = posts.size %}
   {% assign total_pages = 1 %}
   {% if site.paginate > 0 %}
     {% assign total_pages = posts.size | times: 1.0 | divided_by: site.paginate | ceil %}
@@ -14,14 +16,48 @@
   {% endif %}
 {% endif %}
 
-<section id="posts" class="posts-expand" aria-label="최신 글">
-  {% if posts == empty or posts == nil %}
-    <p>아직 공개된 글이 없습니다.</p>
-  {% endif %}
-  {% for post in posts %}
-    {% assign is_index = true %}
-    {% include _macro/post.html %}
-  {% endfor %}
-</section>
+<div id="posts" class="posts-expand">
+  <header class="post-header">
+    <h2 class="post-title" id="latest-title">최신 글</h2>
+  </header>
+  <div class="contents-index latest-index">
+    <nav class="topics" aria-label="글 찾기와 구독">
+      <span>전체 {{ total_posts }}편{% if paginator.page > 1 %} · {{ paginator.page }}페이지{% endif %}</span>
+      <a href="{{ site.menu.search | relative_url }}"><i class="fa fa-search" aria-hidden="true"></i>글 검색</a>
+      <a href="{{ '/subscribe/' | relative_url }}"><i class="fa fa-rss" aria-hidden="true"></i>RSS 구독</a>
+    </nav>
 
-{% include _partials/pagination.html %}
+    {% if posts.size > 0 %}
+      <ul class="latest-stories" aria-labelledby="latest-title">
+        {% for entry in posts %}
+          <li class="shelf">
+            <div class="latest-meta">
+              {% if entry.project %}<strong>{{ entry.project | escape }}</strong>{% endif %}
+              {% if entry.categories.size > 0 %}
+                <span class="latest-categories">
+                  {% for category in entry.categories %}
+                    {% assign slug = category | url_encode | replace: '+', '%20' %}
+                    <a href="{{ '/category/#/' | relative_url }}{{ slug }}">{{ category | escape }}</a>
+                  {% endfor %}
+                </span>
+              {% endif %}
+              <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y.%m.%d" }}</time>
+            </div>
+            <div>
+              <h3>{% include _partials/story-link.html entry=entry %}</h3>
+              {% include _partials/story-summary.html entry=entry %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      {% include _partials/pagination.html %}
+    {% else %}
+      <p>아직 공개된 글이 없습니다.</p>
+    {% endif %}
+    <nav class="browse" aria-label="다른 방법으로 찾아보기">
+      <a href="{{ site.menu.categories | relative_url }}">주제별 글</a>
+      <a href="{{ site.menu.tags | relative_url }}">태그별 글</a>
+      <a href="{{ site.menu.archives | relative_url }}">연도별 글</a>
+    </nav>
+  </div>
+</div>

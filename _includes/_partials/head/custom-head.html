@@ -1,8 +1,10 @@
 {% if page.url == '/' %}
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
-{% elsif page.type == 'reading' or page.type == 'tags' or page.type == 'search' %}
+{% elsif page.layout == 'index' or page.type == 'reading' or page.type == 'tags' or page.type == 'search' %}
   <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">
-  {%- if page.type == 'tags' %}
+  {%- if page.layout == 'index' %}
+    <link rel="stylesheet" href="{{ '/assets/css/latest.css' | relative_url }}">
+  {% elsif page.type == 'tags' %}
     <link rel="stylesheet" href="{{ '/assets/css/tags.css' | relative_url }}">
   {% elsif page.type == 'search' %}
     <link rel="stylesheet" href="{{ '/assets/css/search.css' | relative_url }}">
