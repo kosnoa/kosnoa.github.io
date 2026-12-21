@@ -22,20 +22,21 @@
       </header>
       <div class="home-projects">
         <article>
-          <h4 lang="en">Exam Check</h4>
-          <p>문제 하나만 고쳐도 인쇄 전에 시험지 배점을 다시 더하게 됩니다. 제가 만든 점검 도구는 문항별 점수의 합과 목표 총점을 나란히 보여 줍니다.</p>
-          {% capture rules_url %}{% post_url 2026-12-06-exam-check-rules %}{% endcapture %}
+          <h4 lang="en">DARE?</h4>
+          <p>한국에서 공연한 일본 아티스트를 다섯 번 안에 맞히는 게임입니다. 한 팀을 고르면 멤버 수와 내한 횟수가 정답과 어떻게 다른지 알려 줍니다.</p>
+          {% capture dare_url %}{% post_url 2026-12-19-dare-jpop %}{% endcapture %}
           <footer>
-            <a href="{{ rules_url | relative_url }}">점검 규칙을 정한 과정</a>
+            <a href="{{ dare_url | relative_url }}">후보를 어디까지 줄일까?</a>
+            <a href="https://dare-jpop.vercel.app/">한 판 해 보기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
           </footer>
         </article>
         <article>
-          <h4 lang="en">Japan Concert Guide</h4>
-          <p>일본 전화번호가 꼭 필요할까? 한국 카드로 결제할 수 있을까? 공연을 예매할 때마다 여러 공지를 뒤지다 해외 구매 조건을 예매처별로 모아 검색할 수 있게 했습니다.</p>
-          {% capture guide_url %}{% post_url 2026-12-19-japan-concert-guide %}{% endcapture %}
+          <h4 lang="en">Encore</h4>
+          <p>같은 공연장에 몇 번이나 갔는지 궁금해서 공연 지도를 만들었습니다. 지도에서 공연장을 누르면 언제 누구를 보러 갔는지 다시 볼 수 있습니다.</p>
+          {% capture encore_url %}{% post_url 2026-12-19-encore %}{% endcapture %}
           <footer>
-            <a href="{{ guide_url | relative_url }}">17편을 5편으로 줄인 이유</a>
-            <a href="https://jpconcert.vercel.app/">공연 가이드 보기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
+            <a href="{{ encore_url | relative_url }}">페스티벌을 두 번 센 이유</a>
+            <a href="https://encore.kosnoa.workers.dev/">공연 지도 열기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
           </footer>
         </article>
       </div>
