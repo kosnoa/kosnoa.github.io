@@ -3,7 +3,7 @@ layout: page
 type: about
 language: ko
 title: 안녕하세요, 고승우입니다.
-excerpt: 이음학교에서 미적분과 물리를 가르치고 있어요. 백준에서 문제 푸는 걸 좋아하고, 일본 음악을 좋아해서 공연도 보러 다녀요.
+excerpt: 이음학교에서 미적분과 물리를 가르치고 있어요. 일본 음악을 좋아해서 공연도 보러 다녀요. 요즘은 DARE?랑 Encore를 만들고 있어요.
 ---
 
 <div class="contents-index about-index">
@@ -22,6 +22,16 @@ excerpt: 이음학교에서 미적분과 물리를 가르치고 있어요. 백�
     <a href="https://github.com/kosnoa" aria-label="깃허브 프로필"><i class="fa fa-github" aria-hidden="true"></i>깃허브</a>
   </nav>
 
+<section class="shelf" aria-labelledby="projects" markdown="1">
+
+### 요즘 만드는 것들 {#projects}
+
+[DARE?](https://dare-jpop.vercel.app/)는 한국에서 공연한 일본 아티스트를 다섯 번 안에 맞히는 게임이에요. 만들면서 [후보를 어디까지 줄일지]({% post_url 2026-12-19-dare-jpop %}) 꽤 고민했어요. 힌트를 보고 직접 한 팀씩 지워 가는 재미는 남겨 두고 싶었거든요.
+
+다녀온 공연을 지도에 모아 보고 싶어서 [Encore](https://encore.kosnoa.workers.dev/)도 만들었어요. 같은 공연장에 몇 번이나 갔는지 궁금하더라고요. [페스티벌 기록]({% post_url 2026-12-19-encore %})을 펼치면 날짜별로 누구를 봤는지, 그날 메모에 뭐라고 적어 뒀는지도 다시 볼 수 있어요.
+
+</section>
+
 <section class="shelf" aria-labelledby="teaching" markdown="1">
 
 ### 컴퓨터 수업 {#teaching}
@@ -35,18 +45,6 @@ excerpt: 이음학교에서 미적분과 물리를 가르치고 있어요. 백�
 ### 백준 풀이 {#baekjoon}
 
 제가 백준 문제를 풀 때는 주로 C++을 써요. 정수론 문제도 꽤 좋아하는데, [예전 글]({{ site.menu.archives | relative_url }})을 쭉 보니 온통 DFS랑 BFS 얘기네요. 블로그에 안 올린 풀이도 [깃허브](https://github.com/kosnoa/Baekjoon){:aria-label="깃허브 백준 풀이 저장소"}에 모아 뒀어요.
-
-</section>
-
-<section class="shelf" aria-labelledby="exam-check" markdown="1">
-
-### 시험지를 검토하다가 {#exam-check}
-
-[백준 19606번 풀이]({% post_url 2023-01-27-BOJ_19606 %})를 올리고 거의 4년 만에 다시 쓴 글은 [시험지 이야기]({% post_url 2026-12-06-exam-check-rules %})였어요.
-
-학교에서 다른 선생님이 내신 영어 시험지를 검토할 일이 있었어요. 지문을 한참 읽다 보니 눈도 아프고 오타도 잘 안 보이더라고요. 오타만이라도 좀 찾아 주면 좋겠다 싶어서 [Exam Check]({% post_url 2026-12-07-exam-check-development-experience %})를 만들기 시작했어요.
-
-제가 놓친 오타까지 찾아 주는 건 좋았는데, API를 이렇게 많이 쓰게 될 줄은 몰랐어요. 비용을 어떻게 줄일지는 아직 고민 중이에요.
 
 </section>
 
