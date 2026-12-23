@@ -31,6 +31,8 @@ bundle exec jekyll serve
 
 ## 이력서 수정일
 
+이력서 미리보기는 저장소에 포함한 PDF.js로 PDF 전체 페이지를 화면 너비에 맞춰 표시합니다. 모바일에서도 별도 PDF 플러그인이나 도메인별 API 키 없이 동작하며, PDF를 교체하면 미리보기에도 반영됩니다. 라이브러리 버전과 교체 방법은 [PDF.js 안내](assets/lib/pdfjs/README.md)를 참고합니다.
+
 개발자용이나 교육용 이력서 PDF를 기존 위치에 같은 이름으로 올리면 해당 페이지에 PDF를 커밋한 날이 한국 시간 기준으로 표시됩니다. 두 이력서의 수정일은 각각 관리하며 PDF 내용이 그대로면 날짜도 유지됩니다.
 
 GitHub 웹에서 교체한 PDF가 `master`에 반영되면 [GitHub Actions](.github/workflows/resume-dates.yml)가 수정일을 확인합니다. 날짜가 다를 때만 봇이 해당 `index.md`의 `updated`를 수정해 커밋하고 GitHub Pages에 다시 빌드를 요청합니다. 웹에서 작업한 뒤에는 로컬에서 `git pull --ff-only`로 변경 사항을 가져올 수 있습니다.

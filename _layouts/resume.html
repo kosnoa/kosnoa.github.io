@@ -21,7 +21,8 @@ layout: layout
         <a href="{{ page.pdf_url | relative_url }}" download="{{ page.pdf_file | escape }}">PDF 다운로드</a>
       </div>
       <p id="resume-viewer-status" class="resume-viewer-status" role="status" hidden>PDF를 불러오는 중입니다.</p>
-      <div id="adobe-dc-view" class="resume-viewer" hidden></div>
+      <div id="resume-viewer" class="resume-viewer" data-title="{{ page.title | escape }}" hidden></div>
+      <noscript><p class="resume-viewer-status">‘원본 열기’를 눌러 PDF를 확인해 주세요.</p></noscript>
     </section>
 
     <nav class="browse" aria-label="관련 페이지">
@@ -33,96 +34,4 @@ layout: layout
     </nav>
   </div>
 </div>
-<script>
-(function () {
-  const status = document.getElementById('resume-viewer-status');
-  const viewer = document.getElementById('adobe-dc-view');
-  const pdf = document.getElementById('resume-pdf');
-  const clientId = {{ site.adobe_pdf_clients | jsonify }}[location.hostname];
-  let timeout;
-
-  function showFallback() {
-    clearTimeout(timeout);
-    viewer.hidden = true;
-    status.textContent = '미리보기를 불러오지 못했습니다. ‘원본 열기’를 눌러 PDF를 확인해 주세요.';
-    status.hidden = false;
-  }
-
-  // Adobe validates the hostname after drawing the first page.
-  if (!clientId) {
-    {% if jekyll.environment != 'production' and site.local_resume_images %}
-    // The local preview can render the single-page PDFs without a browser plug-in.
-    const image = new Image();
-    image.alt = {{ page.title | append: ' 미리보기' | jsonify }};
-    image.onload = function () {
-      const link = pdf.cloneNode(false);
-      link.removeAttribute('id');
-      link.className = 'resume-preview';
-      link.appendChild(image);
-      viewer.replaceWith(link);
-    };
-    image.onerror = showFallback;
-    image.src = pdf.href + '.png';
-    {% else %}
-    if (navigator.pdfViewerEnabled && window.matchMedia('(hover: hover)').matches) {
-      const frame = document.createElement('iframe');
-      frame.className = 'resume-viewer';
-      frame.title = {{ page.title | jsonify }};
-      frame.src = pdf.href + '#toolbar=0&navpanes=0&view=FitH';
-      viewer.replaceWith(frame);
-    } else {
-      showFallback();
-    }
-    {% endif %}
-    return;
-  }
-
-  status.hidden = false;
-  viewer.hidden = false;
-  timeout = window.setTimeout(showFallback, 20000);
-
-  async function showResume() {
-    if (viewer.hidden) return;
-    try {
-      const adobeDCView = new AdobeDC.View({
-        clientId: clientId,
-        divId: viewer.id
-      });
-      const events = AdobeDC.View.Enum.Events;
-      adobeDCView.registerCallback(AdobeDC.View.Enum.CallbackType.EVENT_LISTENER, function (event) {
-        if (viewer.hidden) return;
-        if (event.type === events.APP_RENDERING_FAILED) return showFallback();
-        clearTimeout(timeout);
-        status.hidden = true;
-      }, { listenOn: [events.APP_RENDERING_DONE, events.APP_RENDERING_FAILED] });
-
-      // The viewer and the direct link always use the same PDF.
-      const response = await fetch(pdf.href);
-      if (viewer.hidden) return;
-      if (!response.ok) return showFallback();
-      await adobeDCView.previewFile({
-        content: { promise: response.arrayBuffer() },
-        metaData: { fileName: {{ page.pdf_file | jsonify }} }
-      }, {
-        embedMode: 'IN_LINE',
-        focusOnRendering: false,
-        showDownloadPDF: true,
-        showPrintPDF: true
-      });
-    } catch (error) {
-      showFallback();
-    }
-  }
-
-  if (window.AdobeDC && window.AdobeDC.View) {
-    showResume();
-  } else {
-    document.addEventListener('adobe_dc_view_sdk.ready', showResume, { once: true });
-    const sdk = document.createElement('script');
-    sdk.src = 'https://acrobatservices.adobe.com/view-sdk/viewer.js';
-    sdk.async = true;
-    sdk.onerror = showFallback;
-    document.body.appendChild(sdk);
-  }
-}());
-</script>
+<script type="module" src="{{ '/assets/js/src/resume.js' | relative_url }}"></script>

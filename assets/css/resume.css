@@ -28,11 +28,10 @@
 .resume-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .resume-page .fa-external-link { margin-left: 3px; font-size: 11px; color: #17614d; }
 
-/* The inline Adobe viewer sets its own height. */
 .resume-viewer[hidden], .resume-viewer-status[hidden] { display: none !important; }
-.resume-viewer, .resume-preview { display: block; width: 100%; border: 0; }
-iframe.resume-viewer { aspect-ratio: 17 / 22; }
-.resume-preview img { display: block; width: 100%; height: auto; }
+.resume-viewer { width: 100%; }
+.resume-viewer canvas { display: block; width: 100%; height: auto; }
+.resume-viewer canvas + canvas { margin-top: 16px; }
 .resume-viewer-status {
   margin: 24px 0;
   color: #595959;
