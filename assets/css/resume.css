@@ -28,8 +28,36 @@
 .resume-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .resume-page .fa-external-link { margin-left: 3px; font-size: 11px; color: #17614d; }
 
-.resume-viewer[hidden], .resume-viewer-status[hidden] { display: none !important; }
-.resume-viewer { width: 100%; }
+.resume-viewer[hidden], .resume-viewer-status[hidden],
+.resume-zoom[hidden], .resume-viewer-help[hidden] { display: none !important; }
+.resume-zoom { display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; }
+.resume-zoom button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d3d3d0;
+  border-radius: 4px;
+  background: #fff;
+  color: #17614d;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+.resume-zoom button:disabled { opacity: .4; cursor: default; }
+.resume-zoom button:focus-visible, .resume-viewer:focus-visible { outline: 2px solid #17614d; outline-offset: 3px; }
+.resume-zoom output { min-width: 4.5ch; font-size: 14px; font-variant-numeric: tabular-nums; text-align: center; }
+.resume-zoom #resume-zoom-fit { margin-left: auto; font-size: 13px; }
+.resume-page .resume-viewer-help { margin: 0 0 12px; color: #686868; font-size: 13px; line-height: 1.6; }
+.resume-viewer {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 75vh;
+  max-height: 75svh;
+  overflow: auto;
+  border: 1px solid #e6e6e4;
+  overscroll-behavior-x: contain;
+}
+.resume-pages { width: 100%; }
 .resume-viewer canvas { display: block; width: 100%; height: auto; }
 .resume-viewer canvas + canvas { margin-top: 16px; }
 .resume-viewer-status {
