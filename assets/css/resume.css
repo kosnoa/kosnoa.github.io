@@ -1,80 +1,171 @@
-.resume-page .post-header { text-align: center; text-wrap: balance; }
-.resume-page .post-title { word-break: inherit; }
-.resume-page .post-header p {
-  max-width: 35em;
-  margin: 0 auto;
-  line-height: 1.85;
-}
-.resume-page .topics a[aria-current] {
-  color: #17614d;
-  font-weight: 600;
-  border-color: currentColor;
-  box-shadow: inset 0 -1px currentColor;
+/* Resume Pages — Segmented Switcher + Framed PDF.js Viewer */
+
+.resume-page section {
+  padding: 28px var(--content-pad-x) 36px;
 }
 
 .resume-meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  color: #686868;
-  font-size: 13px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #3a3a3a;
+  align-items: center;
+  gap: 8px 14px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
 }
-.resume-meta strong { color: #17614d; font-size: 14px; }
-.resume-meta time { font-variant-numeric: tabular-nums; }
-.resume-meta a { margin-left: auto; padding: 5px 0; color: #333; }
-.resume-meta a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.resume-page .fa-external-link { margin-left: 3px; font-size: 11px; color: #17614d; }
 
-.resume-viewer[hidden], .resume-viewer-status[hidden],
-.resume-zoom[hidden], .resume-viewer-help[hidden] { display: none !important; }
-.resume-zoom { display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; }
+.resume-meta strong {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.resume-meta time {
+  font-variant-numeric: tabular-nums;
+}
+
+.resume-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.resume-meta a:first-of-type {
+  margin-left: auto;
+}
+
+.resume-meta a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.resume-page .fa-external-link {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.resume-viewer[hidden],
+.resume-viewer-status[hidden],
+.resume-zoom[hidden],
+.resume-viewer-help[hidden] {
+  display: none !important;
+}
+
+.resume-zoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
 .resume-zoom button {
   min-width: 44px;
   min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid #d3d3d0;
-  border-radius: 4px;
-  background: #fff;
-  color: #17614d;
+  padding: 8px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--ink);
   font: inherit;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
 }
-.resume-zoom button:disabled { opacity: .4; cursor: default; }
-.resume-zoom button:focus-visible, .resume-viewer:focus-visible { outline: 2px solid #17614d; outline-offset: 3px; }
-.resume-zoom output { min-width: 4.5ch; font-size: 14px; font-variant-numeric: tabular-nums; text-align: center; }
-.resume-zoom #resume-zoom-fit { margin-left: auto; font-size: 13px; }
-.resume-page .resume-viewer-help { margin: 0 0 12px; color: #686868; font-size: 13px; line-height: 1.6; }
+
+.resume-zoom button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.resume-zoom button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.resume-zoom output {
+  min-width: 5ch;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.resume-zoom #resume-zoom-fit {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.resume-page .resume-viewer-help {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* 8px Concrete Frame around PDF Viewer (keeps PDF canvas crisp white in Dark Mode) */
+.resume-viewer-frame {
+  padding: 8px;
+  background: var(--frame);
+}
+
+.resume-viewer-frame:has(#resume-viewer[hidden]) {
+  display: none;
+}
+
 .resume-viewer {
-  box-sizing: border-box;
   width: 100%;
   max-height: 75vh;
   max-height: 75svh;
   overflow: auto;
-  border: 1px solid #e6e6e4;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
   overscroll-behavior-x: contain;
 }
-.resume-pages { width: 100%; }
-.resume-viewer canvas { display: block; width: 100%; height: auto; }
-.resume-viewer canvas + canvas { margin-top: 16px; }
-.resume-viewer-status {
-  margin: 24px 0;
-  color: #595959;
-  font-size: 14px;
-  text-align: center;
-  text-wrap: balance;
-}
-.resume-page .browse { border-top: 1px solid #e6e6e4; margin-top: 0; padding-top: 32px; }
 
-@media (max-width: 767px) {
-  /* Keep the title accessible when the menu stays open without JavaScript. */
-  .site-nav { position: static; margin-top: 20px; }
+.resume-pages {
+  width: 100%;
 }
+
+.resume-viewer canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.resume-viewer canvas + canvas {
+  margin-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.resume-viewer-status {
+  margin: 28px 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
 @media (max-width: 639px) {
-  .resume-meta { column-gap: 8px; padding-bottom: 6px; }
-  .resume-meta strong { font-size: 13px; }
-  .resume-page .browse { column-gap: 16px; padding-top: 24px; }
+  .resume-meta a:first-of-type {
+    margin-left: 0;
+  }
 }

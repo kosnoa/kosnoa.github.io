@@ -1,44 +1,64 @@
 <div id="posts" class="posts-expand">
   <div class="contents-index home-index">
-    <header class="post-header">
-      <h2 class="post-title" id="name">고승우 <span lang="en">Seungwoo Ko</span></h2>
-      <p>{{ page.description | escape }}</p>
-      <nav class="topics" aria-label="바로가기">
-        <span>
-          <a href="#projects"><i class="fa fa-code" aria-hidden="true"></i>프로젝트 보기</a>
+    <header class="home-hero">
+      <div class="draft-ghost">// math-teacher · indie-maker · algorithm-notes</div>
+      <h1 class="home-hero-title" id="name">고승우 <span lang="en">Seungwoo Ko</span></h1>
+      <p class="home-hero-lead">{{ page.description | escape }}</p>
+      <div class="home-hero-actions">
+        <a href="#projects" class="draft-pill-primary">프로젝트 보기</a>
+        <a href="{{ site.menu.search | relative_url }}" class="draft-pill-secondary">
+          <i class="fa fa-search" aria-hidden="true"></i>
+          <span>글 검색</span>
+          <span class="font-mono" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);">⌘K</span>
+        </a>
+        <nav class="home-hero-links" aria-label="바로가기">
           <a href="{{ '/blog/' | relative_url }}"><i class="fa fa-book" aria-hidden="true"></i>글 둘러보기</a>
-        </span>
-        <span>
           <a href="{{ site.menu.about | relative_url }}"><i class="fa fa-user" aria-hidden="true"></i>자기소개</a>
-          <a href="https://github.com/kosnoa" lang="en"><i class="fa fa-github" aria-hidden="true"></i>GitHub</a>
-        </span>
-      </nav>
+          <a href="https://github.com/kosnoa" lang="en" target="_blank" rel="noopener"><i class="fa fa-github" aria-hidden="true"></i>GitHub</a>
+        </nav>
+      </div>
     </header>
 
     <section id="projects" aria-labelledby="projects-title" tabindex="-1">
-      <header>
-        <h3 id="projects-title">프로젝트</h3>
-        <a href="{{ site.menu.categories | relative_url }}#projects">개발기 모아보기 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
-      </header>
-      <div class="home-projects">
-        <article>
-          <h4 lang="en">DARE?</h4>
-          <p>한국에서 공연한 일본 아티스트를 다섯 번 안에 맞히는 게임입니다. 한 팀을 고르면 멤버 수와 내한 횟수가 정답과 어떻게 다른지 알려 줍니다.</p>
-          {% capture dare_url %}{% post_url 2026-12-19-dare-jpop %}{% endcapture %}
-          <footer>
-            <a href="{{ dare_url | relative_url }}">후보를 어디까지 줄일까?</a>
-            <a href="https://dare-jpop.vercel.app/">한 판 해 보기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
-          </footer>
-        </article>
-        <article>
-          <h4 lang="en">Encore</h4>
-          <p>같은 공연장에 몇 번이나 갔는지 궁금해서 공연 지도를 만들었습니다. 지도에서 공연장을 누르면 언제 누구를 보러 갔는지 다시 볼 수 있습니다.</p>
-          {% capture encore_url %}{% post_url 2026-12-19-encore %}{% endcapture %}
-          <footer>
-            <a href="{{ encore_url | relative_url }}">페스티벌을 두 번 센 이유</a>
-            <a href="https://encore.kosnoa.workers.dev/">공연 지도 열기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
-          </footer>
-        </article>
+      <span class="draft-eyebrow">01 / PROJECTS</span>
+      <div class="home-section-head">
+        <h3 id="projects-title">프로젝트.</h3>
+        <a class="home-section-more" href="{{ site.menu.categories | relative_url }}#projects">개발기 모아보기 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="home-projects-frame">
+        <div class="home-projects">
+          <article class="project-card">
+            <div class="project-stage">
+              <div>
+                <h4 class="project-stage-title" lang="en">DARE?</h4>
+                <div class="project-stage-hint">3명 ↑ · 6명 ↓ → 4–5인조</div>
+              </div>
+              <span class="draft-badge draft-badge--accent" lang="en">Game</span>
+            </div>
+            <p>한국에서 공연한 일본 아티스트를 다섯 번 안에 맞히는 게임입니다. 한 팀을 고르면 멤버 수와 내한 횟수가 정답과 어떻게 다른지 알려 줍니다.</p>
+            {% capture dare_url %}{% post_url 2026-12-19-dare-jpop %}{% endcapture %}
+            <footer>
+              <a class="project-link-live" href="https://dare-jpop.vercel.app/" target="_blank" rel="noopener">한 판 해 보기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
+              <a class="project-link-post" href="{{ dare_url | relative_url }}">후보를 어디까지 줄일까?</a>
+            </footer>
+          </article>
+
+          <article class="project-card">
+            <div class="project-stage">
+              <div>
+                <h4 class="project-stage-title" lang="en">Encore</h4>
+                <div class="project-stage-hint">공연장 지도 · 연도별 결산</div>
+              </div>
+              <span class="draft-badge draft-badge--secondary" lang="en">Map</span>
+            </div>
+            <p>같은 공연장에 몇 번이나 갔는지 궁금해서 공연 지도를 만들었습니다. 지도에서 공연장을 누르면 언제 누구를 보러 갔는지 다시 볼 수 있습니다.</p>
+            {% capture encore_url %}{% post_url 2026-12-19-encore %}{% endcapture %}
+            <footer>
+              <a class="project-link-live" href="https://encore.kosnoa.workers.dev/" target="_blank" rel="noopener">공연 지도 열기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
+              <a class="project-link-post" href="{{ encore_url | relative_url }}">페스티벌을 두 번 센 이유</a>
+            </footer>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -49,10 +69,14 @@
           {% assign entry = site.posts | where: "path", item.post | first %}
         {% endif %}
         {% if entry.url and entry.hidden != true %}
-          <li class="shelf">
-            <div class="reading-topic">
-              <strong>{{ item.topic | escape }}</strong>
-              {% if item.source %}<small lang="en">{{ item.source | escape }}</small>{% endif %}
+          <li class="reading-row">
+            <div class="reading-meta">
+              <span class="draft-badge{% if item.topic == '개발기' %} draft-badge--accent{% endif %}">{{ item.topic | escape }}</span>
+              {% if entry.date %}
+                <time class="reading-date" datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y.%m.%d" }}</time>
+              {% elsif item.source %}
+                <small class="reading-date" lang="en">{{ item.source | escape }}</small>
+              {% endif %}
             </div>
             <div>
               <h4>
@@ -70,16 +94,18 @@
     {% assign recommendations = recommendations | strip %}
     {% if recommendations != '' %}
       <section id="writing" aria-labelledby="writing-title" tabindex="-1">
-        <header>
-          <h3 id="writing-title">추천 글</h3>
-          <a href="{{ '/blog/' | relative_url }}">최신 글 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
-        </header>
+        <span class="draft-eyebrow draft-eyebrow--secondary">02 / SELECTED WRITING</span>
+        <div class="home-section-head">
+          <h3 id="writing-title">추천 글.</h3>
+          <a class="home-section-more" href="{{ '/blog/' | relative_url }}">최신 글 전체 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+        </div>
         <ul class="home-reading">{{ recommendations }}</ul>
       </section>
     {% endif %}
 
     <nav class="browse" aria-label="글 찾기와 구독">
       <a href="{{ site.menu.search | relative_url }}">글 검색</a>
+      <a href="{{ site.menu.categories | relative_url }}">주제별 글</a>
       <a href="{{ site.menu.archives | relative_url }}">전체 아카이브</a>
       <a href="{{ '/subscribe/' | relative_url }}">RSS 구독</a>
     </nav>

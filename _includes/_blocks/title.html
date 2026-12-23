@@ -27,6 +27,8 @@
   {% capture title %}{{ __.title.tag }} | {{ site.title }}{% endcapture %}
 {% when 'schedule' %}
   {% capture title %}{{ __.title.schedule }} | {{ site.title }}{% endcapture %}
+{% else %}
+  {% capture title %}{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}{% endcapture %}
 {% endcase %}
 
 {% assign title = title | strip_newlines %}

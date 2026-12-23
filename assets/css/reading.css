@@ -1,115 +1,19 @@
-/* Shared by the topic, tag and archive indexes. */
-.header-inner { padding-bottom: 86px; }
-.site-subtitle, .footer { color: #707070; }
-.menu .menu-item-active a { border-bottom-color: #555; }
-#posts .post-title { color: #333; }
-
-.contents-index {
-  max-width: 672px;
-  margin: 0 auto;
-  color: #333;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  font-size: 15px;
-  line-height: 1.7;
-}
-.contents-index a { color: inherit; border: none; }
-.contents-index a:hover, .contents-index a:focus-visible { color: #12654e; }
-.contents-index a:focus-visible, .menu a:focus-visible {
-  outline: 2px solid #11634c;
-  outline-offset: 4px;
-}
-.contents-index nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 32px;
-  margin: 21px auto 0;
-  font-size: 14px;
-}
-.contents-index .topics a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 6px 0;
-  border-bottom: 1px solid #b4bfba;
-}
-.contents-index .topics i { color: #17614d; }
-.contents-index nav a:hover { border-color: #17614d; }
-.contents-index .browse {
-  font-size: 13px;
-  color: #595959;
-  column-gap: 24px;
-  margin-top: 68px;
-}
-.contents-index .browse a { padding: 7px 0 3px; border-bottom: 1px solid #aaa; }
-
-.contents-index section { margin-top: 72px; scroll-margin-top: 35px; }
-.contents-index section:first-of-type { margin-top: 44px; }
-.contents-index section:focus { outline: 0; }
-.contents-index section:focus-visible h3,
-.archive-index section:target h3 { color: #176b53; border-color: currentColor; }
-.contents-index h3, .contents-index h4 { border: 0; padding: 0; margin: 0; line-height: 1.7; }
-.contents-index h3 {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1em;
-  color: #252525;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -.03em;
-  border-bottom: 1px solid #3a3a3a;
-  padding-bottom: 10px;
-}
-.contents-index h3 span { flex: none; font-size: 13px; color: #686868; font-weight: 400; letter-spacing: 0; }
-.contents-index .shelf {
-  display: grid;
-  grid-template-columns: 164px minmax(0, 1fr);
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid #e6e6e4;
-}
-.contents-index h4 { padding: 9px 0; font-size: 14px; font-weight: 600; color: #17614d; }
-.contents-index ul, .contents-index li { list-style: none; padding: 0; margin: 0; }
-.contents-index ul:only-child { grid-column: 1 / -1; }
-.contents-index .story { display: block; padding: 8px 0; }
-.contents-index .story-name { letter-spacing: -.01em; }
-.contents-index .is-problem {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 2px 12px;
-}
-.contents-index .is-problem .story-name { font-size: 14px; color: #686868; }
-.contents-index .story:hover span:first-child {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  text-decoration-thickness: 1px;
+/* Reading index nuances layered on top of drafting.css */
+.contents-index .topics {
+  justify-content: flex-start;
 }
 
-.archive-index .topics span { font-size: 13px; color: #686868; }
-.archive-index time { font-variant-numeric: tabular-nums; }
-.archive-index li[id] { scroll-margin-top: 112px; }
-.archive-index li:target .story { color: #12654e; }
+.archive-index .topics span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
 
-@media (max-width: 767px) {
-  .header-inner { padding: 64px 0 70px; }
-  .contents-index .topics { column-gap: 22px; font-size: 13px; margin-top: 18px; }
-  .contents-index .topics a { gap: 4px; padding: 7px 0; }
-  .contents-index h3 { font-size: 18px; padding-bottom: 8px; }
-  .contents-index section { margin-top: 54px; }
-  .contents-index section:first-of-type { margin-top: 34px; }
-  .contents-index .shelf { grid-template-columns: 147px minmax(0, 1fr); }
+.contents-index .is-problem .problem {
+  color: var(--ink);
+  font-weight: 500;
 }
-@media (max-width: 639px) {
-  .contents-index .shelf { display: block; padding: 16px 0 9px; }
-  .contents-index h4 { padding: 0; margin-bottom: 2px; font-size: 13px; }
-  .contents-index .story { text-wrap: balance; padding: 10px 0; }
-  .contents-index .browse { margin-top: 48px; }
-}
-@media (max-width: 359px) {
-  .contents-index .topics { column-gap: 12px; }
+
+.contents-index .story:hover .problem {
+  color: var(--accent);
 }

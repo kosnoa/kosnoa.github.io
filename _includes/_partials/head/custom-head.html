@@ -1,29 +1,27 @@
+{% assign asset_v = site.time | date: '%s' %}
 {% if page.layout == 'index' or page.layout == 'post' or page_class contains 'profile-page' or page.type == 'reading' or page.type == 'tags' or page.type == 'search' %}
-  <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v={{ asset_v }}">
   {%- if page.url == '/' %}
-    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ asset_v }}">
   {% elsif page.layout == 'index' %}
-    <link rel="stylesheet" href="{{ '/assets/css/latest.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/latest.css' | relative_url }}?v={{ asset_v }}">
   {% elsif page.layout == 'post' %}
-    <link rel="stylesheet" href="{{ '/assets/css/article.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/article.css' | relative_url }}?v={{ asset_v }}">
   {% elsif page.layout == 'resume' %}
-    <link rel="stylesheet" href="{{ '/assets/css/resume.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="{{ '/assets/css/resume.css' | relative_url }}?v={{ asset_v }}">
   {% elsif page.type == 'tags' %}
-    <link rel="stylesheet" href="{{ '/assets/css/tags.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/tags.css' | relative_url }}?v={{ asset_v }}">
   {% elsif page.type == 'search' %}
-    <link rel="stylesheet" href="{{ '/assets/css/search.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/search.css' | relative_url }}?v={{ asset_v }}">
   {% elsif page.type == 'about' %}
-    <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}?v={{ asset_v }}">
   {% elsif page.type == 'subscribe' %}
-    <link rel="stylesheet" href="{{ '/assets/css/subscribe.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/subscribe.css' | relative_url }}?v={{ asset_v }}">
   {% endif %}
-
-  <noscript>
-    <style>
-      .use-motion .brand, .use-motion .site-title, .use-motion .site-subtitle,
-      .use-motion .menu-item, .use-motion .post { opacity: 1; top: 0; }
-      .site-nav { display: block; }
-      .site-nav-toggle, .sidebar-toggle, .menu .popup-trigger { display: none; }
-    </style>
-  </noscript>
 {% endif %}
+<noscript>
+  <style>
+    .site-mobile-menu[hidden] { display: block; }
+    #mobile-menu-toggle, .theme-switch, .back-to-top { display: none; }
+  </style>
+</noscript>

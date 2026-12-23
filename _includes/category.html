@@ -1,9 +1,10 @@
 <section id="posts" class="posts-collapse" hidden>
   <div class="collection-title">
-    <{% if site.seo %}h2{% else %}h1{% endif %}>
+    <span class="draft-eyebrow">INDEX / CATEGORY</span>
+    <h1>
     {{ page.title }}
-    <small>{{  __.title.category  }}</small>
-    </{% if site.seo %}h2{% else %}h1{% endif %}>
+    <small>카테고리</small>
+    </h1>
   </div>
 
   {% assign paginate = site.category.paginate | default: site.paginate  %}

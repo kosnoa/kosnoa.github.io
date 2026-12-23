@@ -1,80 +1,73 @@
-<div class="site-brand-wrapper">
-  <div class="site-meta {% if site.custom_logo.enabled %}custom-logo{% endif %}">
-    {% if site.custom_logo.image and site.scheme == 'Muse' %}
-      <div class="site-meta-headline">
-        <a>
-          <img class="custom-logo-image" src="{{ site.custom_logo.image }}"
-               alt="{{ site.title }}"/>
-        </a>
-      </div>
-    {% endif %}
+{% assign current_url = page.url | default: '/' %}
+{% assign is_blog = false %}
+{% if current_url == '/blog/' or current_url contains '/page' or page.layout == 'post' %}
+  {% assign is_blog = true %}
+{% endif %}
+{% assign is_topics = false %}
+{% if current_url == '/navigator/' or current_url == '/categories/' or page.layout == 'category' %}
+  {% assign is_topics = true %}
+{% endif %}
+{% assign is_about = false %}
+{% if page.type == 'about' %}
+  {% assign is_about = true %}
+{% endif %}
+{% assign is_resume = false %}
+{% if page.layout == 'resume' %}
+  {% assign is_resume = true %}
+{% endif %}
+{% assign is_search = false %}
+{% if page.type == 'search' %}
+  {% assign is_search = true %}
+{% endif %}
 
-    <div class="custom-logo-site-title">
-      <a href="{{ '/' | relative_url}}"  class="brand" rel="start">
-        <span class="logo-line-before"><i></i></span>
-        <span class="site-title">{{ site.title }}</span>
-        <span class="logo-line-after"><i></i></span>
-      </a>
-    </div>
-      {% if site.seo and page.layout != 'post' %}
-        <h1 class="site-subtitle" itemprop="description">{{ site.subtitle }}</h1>
-      {% else %}
-        <p class="site-subtitle">{{ site.subtitle }}</p>
-      {% endif %}
-  </div>
+<div class="site-header-inner">
+  <a href="{{ '/' | relative_url }}" class="site-brand" rel="start"{% if current_url == '/' %} aria-current="page"{% endif %}>
+    <span class="site-brand-wordmark">kosnoa</span>
+    <span class="site-brand-badge">고승우</span>
+  </a>
 
-  <div class="site-nav-toggle">
-    <button type="button" aria-controls="menu" aria-label="메뉴 / Menu" aria-expanded="false">
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
+  <nav class="site-nav-desktop" aria-label="주요 메뉴">
+    <a href="{{ '/blog/' | relative_url }}"{% if is_blog %} aria-current="page"{% endif %}>글</a>
+    <a href="{{ '/navigator/' | relative_url }}"{% if is_topics %} aria-current="page"{% endif %}>주제</a>
+    <a href="{{ '/about/' | relative_url }}"{% if is_about %} aria-current="page"{% endif %}>소개</a>
+    <a href="{{ '/resume/developer/' | relative_url }}"{% if is_resume %} aria-current="page"{% endif %}>이력서</a>
+    <a href="{{ '/#projects' | relative_url }}" class="nav-projects-chip">프로젝트</a>
+    <a href="{{ '/search/' | relative_url }}" class="nav-search-pill" data-search-shortcut aria-label="글 검색 (단축키 Command+K)"{% if is_search %} aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <span>⌘K</span>
+    </a>
+  </nav>
+
+  <div class="site-header-mobile-actions">
+    <a href="{{ '/search/' | relative_url }}" class="mobile-icon-btn" aria-label="글 검색"{% if is_search %} aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+    </a>
+    <button type="button" id="mobile-menu-toggle" class="mobile-icon-btn" aria-controls="site-mobile-menu" aria-expanded="false" aria-label="메뉴 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
     </button>
   </div>
 </div>
 
-<nav class="site-nav">
-  {% if site.swiftype_key or site.algolia_search.enable or site.tinysou_Key or site.local_search.enable %}
-    {% assign hasSearch = true %}
-  {% endif %}
-
-  {% if site.menu %}
-    <ul id="menu" class="menu">
-      {% for name_path in site.menu %}
-        {% assign name = name_path[0] %}
-        {% assign path = name_path[1] %}
-        {% assign itemName = name | downcase %}
-        <li class="menu-item menu-item-{{ itemName }}{% if page.layout == 'resume' and itemName == 'resume' %} menu-item-active{% endif %}">
-          <a href="{{ path | relative_url }}" rel="section">
-            {% if site.menu_icons.enable %}
-              <i class="menu-item-icon fa fa-fw fa-{{site.menu_icons[itemName] | default: 'question-circle' | downcase }}"></i> <br />
-            {% endif %}
-            {{ __.menu[name] }}
-          </a>
-        </li>
-      {% endfor %}
-
-      {% if hasSearch %}
-        <li class="menu-item menu-item-search">
-          {% if site.swiftype_key %}
-            <a href="javascript:;" class="st-search-show-outputs">
-          {% elsif site.local_search.enable or site.algolia_search.enable %}
-            <a href="javascript:;" class="popup-trigger">
-          {% endif %}
-            {% if site.menu_icons.enable %}
-              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
-            {% endif %}
-            {{ __.menu.search }}
-          </a>
-        </li>
-      {% endif %}
-    </ul>
-  {% endif %}
-
-  {% if hasSearch %}
-    <div class="site-search">
-      {% include _partials/search.html %}
-    </div>
-  {% endif %}
+<nav id="site-mobile-menu" class="site-mobile-menu" aria-label="모바일 메뉴" hidden>
+  <ul class="site-mobile-menu-list">
+    <li><a href="{{ '/' | relative_url }}"{% if current_url == '/' %} aria-current="page"{% endif %}><span>홈</span><span class="mobile-meta">/</span></a></li>
+    <li><a href="{{ '/#projects' | relative_url }}"><span>프로젝트</span><span class="mobile-meta">DARE? · Encore</span></a></li>
+    <li><a href="{{ '/blog/' | relative_url }}"{% if is_blog %} aria-current="page"{% endif %}><span>글</span><span class="mobile-meta">최신순</span></a></li>
+    <li><a href="{{ '/navigator/' | relative_url }}"{% if is_topics %} aria-current="page"{% endif %}><span>주제</span><span class="mobile-meta">개발기 · 알고리즘</span></a></li>
+    <li><a href="{{ '/about/' | relative_url }}"{% if is_about %} aria-current="page"{% endif %}><span>소개</span><span class="mobile-meta">고승우</span></a></li>
+    <li><a href="{{ '/resume/developer/' | relative_url }}"{% if is_resume %} aria-current="page"{% endif %}><span>이력서</span><span class="mobile-meta">개발자 · 교육</span></a></li>
+    <li><a href="{{ '/archives/' | relative_url }}"{% if current_url == '/archives/' %} aria-current="page"{% endif %}><span>아카이브</span><span class="mobile-meta">연도별</span></a></li>
+    <li><a href="{{ '/tags/' | relative_url }}"{% if page.type == 'tags' %} aria-current="page"{% endif %}><span>태그</span><span class="mobile-meta">#</span></a></li>
+    <li><a href="{{ '/subscribe/' | relative_url }}"{% if page.type == 'subscribe' %} aria-current="page"{% endif %}><span>RSS 구독</span><span class="mobile-meta">feed.xml</span></a></li>
+  </ul>
 </nav>
-
-{% include _custom/header.html %}

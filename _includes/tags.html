@@ -4,29 +4,33 @@
 
 <div class="contents-index tag-index">
   {% if names.size > 0 %}
-    <nav class="tag-directory" aria-label="태그 선택" id="tag-directory">
-      {% for group in page.tag_groups %}
-        {% assign labels = group.labels | default: names %}
-        {% capture links %}
-          {% for label in labels %}
-            {% if group.labels == nil and grouped contains label %}{% continue %}{% endif %}
-            {% assign matches = entries | where: 'tags', label %}
-            {% if matches.size == 0 %}{% continue %}{% endif %}
-            {% assign encoded = label | url_encode | replace: '+', '%20' %}
-            <a href="{{ '/tag/#/' | relative_url }}{{ encoded }}" data-tag="{{ label | escape }}" aria-controls="tag-results">
-              {{ label | escape }}&nbsp;<small>{{ matches.size }}<span class="tag-unit">편</span></small>
-            </a>
+    <div class="tag-directory-band">
+      <nav class="tag-directory" aria-label="태그 선택" id="tag-directory">
+        <div class="tag-directory-inner">
+          {% for group in page.tag_groups %}
+            {% assign labels = group.labels | default: names %}
+            {% capture links %}
+              {% for label in labels %}
+                {% if group.labels == nil and grouped contains label %}{% continue %}{% endif %}
+                {% assign matches = entries | where: 'tags', label %}
+                {% if matches.size == 0 %}{% continue %}{% endif %}
+                {% assign encoded = label | url_encode | replace: '+', '%20' %}
+                <a href="{{ '/tag/#/' | relative_url }}{{ encoded }}" data-tag="{{ label | escape }}" aria-controls="tag-results">
+                  {{ label | escape }}&nbsp;<small>{{ matches.size }}<span class="tag-unit">편</span></small>
+                </a>
+              {% endfor %}
+            {% endcapture %}
+            {% assign links = links | strip %}
+            {% if links != '' %}
+              <div class="shelf">
+                <h3>{{ group.name | escape }}</h3>
+                <div class="tag-links">{{ links }}</div>
+              </div>
+            {% endif %}
           {% endfor %}
-        {% endcapture %}
-        {% assign links = links | strip %}
-        {% if links != '' %}
-          <div class="shelf">
-            <h3>{{ group.name | escape }}</h3>
-            <div class="tag-links">{{ links }}</div>
-          </div>
-        {% endif %}
-      {% endfor %}
-    </nav>
+        </div>
+      </nav>
+    </div>
 
     <section id="tag-results" aria-labelledby="tag-heading" tabindex="-1">
       <h3 id="tag-heading" aria-live="polite" aria-atomic="true">
@@ -49,10 +53,10 @@
         </div>
       {% endfor %}
     </section>
-    <noscript><style>.tag-index .tag-directory { display: none; }</style></noscript>
+    <noscript><style>.tag-index .tag-directory-band { display: none; }</style></noscript>
     <script src="{{ '/assets/js/src/tag-index.js' | relative_url }}"></script>
   {% else %}
-    <p>아직 태그가 달린 글이 없습니다.</p>
+    <div class="draft-band"><p>아직 태그가 달린 글이 없습니다.</p></div>
   {% endif %}
   <nav class="browse" aria-label="다른 방법으로 찾아보기">
     <a href="{{ '/blog/' | relative_url }}">최신 글</a>

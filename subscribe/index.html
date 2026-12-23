@@ -6,14 +6,17 @@ language: ko
 excerpt: 새 글을 RSS 리더에서 받아보세요.
 ---
 <div class="contents-index subscribe-index">
-  <p class="feed-intro">{{ page.excerpt | escape }}</p>
-  <div class="feed-controls">
-    <label class="feed-address">
-      <i class="fa fa-rss" aria-hidden="true"></i>
-      <textarea id="feed-address" rows="1" aria-label="RSS 피드 주소" readonly spellcheck="false">{{ site.rss | absolute_url | escape }}</textarea>
-    </label>
-    <button id="copy-feed" type="button" hidden><i class="fa fa-copy" aria-hidden="true"></i>주소 복사</button>
-    <p role="status" id="copy-status">리더에서 ‘구독 추가’를 누르고 위 주소를 붙여 넣으세요.</p>
+  <div class="subscribe-controls-band">
+    <div class="subscribe-frame">
+      <div class="feed-controls">
+        <label class="feed-address">
+          <i class="fa fa-rss" aria-hidden="true"></i>
+          <textarea id="feed-address" rows="1" aria-label="RSS 피드 주소" readonly spellcheck="false">{{ site.rss | absolute_url | escape }}</textarea>
+        </label>
+        <button id="copy-feed" type="button" hidden><i class="fa fa-copy" aria-hidden="true"></i>주소 복사</button>
+        <p role="status" id="copy-status">리더에서 ‘구독 추가’를 누르고 위 주소를 붙여 넣으세요.</p>
+      </div>
+    </div>
   </div>
 
   {% assign recent = site.posts | where_exp: 'entry', 'entry.hidden != true' | slice: 0, 3 %}

@@ -9,32 +9,34 @@ examples: [Exam Check, 공연, BFS, C++]
 {% assign entries = site.posts | where_exp: 'entry', 'entry.hidden != true' %}
 <div class="contents-index search-index">
   {% if entries.size > 0 %}
-    <div id="search-controls" hidden>
-      <form role="search" class="search-line" data-index="{{ '/search.xml' | relative_url }}">
-        <button type="submit" aria-label="검색"><i class="fa fa-search" aria-hidden="true"></i></button>
-        <input id="local-search-input" type="search" aria-label="검색어" placeholder="제목, 본문, 태그, 문제 번호"
-               autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="160">
-        <button type="button" id="search-clear" aria-label="검색어 지우기" hidden><i class="fa fa-times" aria-hidden="true"></i></button>
-      </form>
-      {% assign tags = entries | map: 'tags' | uniq %}
-      {% assign projects = entries | map: 'project' | uniq %}
-      {% capture examples %}
-        {% for term in page.examples %}
-          {% if projects contains term or tags contains term %}
-            <a href="#q={{ term | url_encode | replace: '+', '%20' }}">{{ term | escape }}</a>
-          {% endif %}
-        {% endfor %}
-      {% endcapture %}
-      {% assign examples = examples | strip %}
-      {% if examples != '' %}
-        <nav class="topics" aria-label="검색 예시"><span>예시</span>{{ examples }}</nav>
-      {% endif %}
-      <p id="search-error" role="status" hidden>
-        본문을 불러오지 못해 제목과 문제명만 검색합니다.
-        <button type="button">다시 시도</button>
-      </p>
+    <div class="search-controls-band">
+      <div id="search-controls" hidden>
+        <form role="search" class="search-line" data-index="{{ '/search.xml' | relative_url }}">
+          <button type="submit" aria-label="검색"><i class="fa fa-search" aria-hidden="true"></i></button>
+          <input id="local-search-input" type="search" aria-label="검색어" placeholder="제목, 본문, 태그, 문제 번호"
+                 autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="160">
+          <button type="button" id="search-clear" aria-label="검색어 지우기" hidden><i class="fa fa-times" aria-hidden="true"></i></button>
+        </form>
+        {% assign tags = entries | map: 'tags' | uniq %}
+        {% assign projects = entries | map: 'project' | uniq %}
+        {% capture examples %}
+          {% for term in page.examples %}
+            {% if projects contains term or tags contains term %}
+              <a href="#q={{ term | url_encode | replace: '+', '%20' }}">{{ term | escape }}</a>
+            {% endif %}
+          {% endfor %}
+        {% endcapture %}
+        {% assign examples = examples | strip %}
+        {% if examples != '' %}
+          <nav class="topics" aria-label="검색 예시"><span>예시</span>{{ examples }}</nav>
+        {% endif %}
+        <p id="search-error" role="status" hidden>
+          본문을 불러오지 못해 제목과 문제명만 검색합니다.
+          <button type="button">다시 시도</button>
+        </p>
+      </div>
+      <noscript><p>브라우저의 ‘페이지에서 찾기’로 글 제목을 검색할 수 있습니다.</p></noscript>
     </div>
-    <noscript><p>브라우저의 ‘페이지에서 찾기’로 글 제목을 검색할 수 있습니다.</p></noscript>
     <section aria-labelledby="search-heading">
       <h3 id="search-heading" aria-live="polite" aria-atomic="true" tabindex="-1">
         <strong>전체 글</strong><span>{{ entries.size }}편</span>
@@ -56,7 +58,7 @@ examples: [Exam Check, 공연, BFS, C++]
     </section>
     <script src="{{ '/assets/js/src/search.js' | relative_url }}" defer></script>
   {% else %}
-    <p>아직 공개된 글이 없습니다.</p>
+    <div class="draft-band"><p>아직 공개된 글이 없습니다.</p></div>
   {% endif %}
   <nav class="browse" aria-label="다른 방법으로 찾아보기">
     <a href="{{ site.menu.categories | relative_url }}">주제별 글</a>

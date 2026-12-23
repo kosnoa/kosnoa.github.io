@@ -1,23 +1,37 @@
-<div class="copyright" >
-  {% assign current = site.time | date: '%Y' %}
-  {% assign since = site.since | downcase %}
-  &copy; {% if site.since and since != current %} {{ since }} - {% endif %}
-  <span itemprop="copyrightYear">{{ current }}</span>
-  <span class="with-love">
-    <i class="fa fa-{{ site.authoricon }}"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">{{ site.author }}</span>
-</div>
+<div class="site-footer-inner">
+  <div class="theme-switch" role="group" aria-label="화면 테마 선택">
+    <button type="button" class="theme-switch-btn" data-theme-option="light" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+      <span>라이트</span>
+    </button>
+    <button type="button" class="theme-switch-btn" data-theme-option="dark" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
+      <span>다크</span>
+    </button>
+    <button type="button" class="theme-switch-btn" data-theme-option="system" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="20" height="14" x="2" y="3" rx="2" />
+        <line x1="8" x2="16" y1="21" y2="21" />
+        <line x1="12" x2="12" y1="17" y2="21" />
+      </svg>
+      <span>시스템</span>
+    </button>
+  </div>
 
-{% if site.copyright %}
-<div class="powered-by">
-  {{ __.footer.powered | replace: '%s', '<a class="theme-link" href="https://jekyllrb.com">Jekyll</a>') }}
-</div>
+  <nav class="footer-links" aria-label="보조 메뉴">
+    <a href="{{ '/archives/' | relative_url }}">아카이브</a>
+    <a href="{{ '/tags/' | relative_url }}">태그</a>
+    <a href="{{ '/subscribe/' | relative_url }}">RSS 구독</a>
+    <a href="https://github.com/kosnoa" target="_blank" rel="noopener">GitHub</a>
+  </nav>
 
-<div class="theme-info">
-  {{ __.footer.theme }} -
-  <a class="theme-link" href="https://github.com/simpleyyt/jekyll-theme-next">
-    NexT.{{ site.scheme }}
-  </a>
+  <div class="footer-copy">
+    {% assign current = site.time | date: '%Y' %}
+    &copy; <span itemprop="copyrightYear">{{ current }}</span> <span itemprop="copyrightHolder">고승우 · Seungwoo Ko</span>
+  </div>
 </div>
-{% endif %}

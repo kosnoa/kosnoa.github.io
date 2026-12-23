@@ -1,26 +1,38 @@
-<header class="post-header">
-{% case page.layout %}
-{% when 'page' %}
-  {% capture post_title %}
-    {% if page.type == "categories" and page.title == nil %}
-      {{ __.title.categories }}
-    {% elsif page.type == "tags" and page.title == nil %}
-      {{ __.title.tags }}
-    {% elsif page.type == "about" and page.title == nil %}
-      {{ __.title.about }}
-    {% else %}
-      {{ page.title }}
-    {% endif %}
-  {% endcapture %}
-{% when 'schedule' %}
-  {% capture post_title %}{{ __.title.schedule }}{% endcapture %}
-{% endcase %}
-	<{% if site.seo %}h2{% else %}h1{% endif %} class="post-title" itemprop="name headline">{{ post_title }}</{% if site.seo %}h2{% else %}h1{% endif %}>
-
-{% if page.description %}
-	<div class="post-meta">
-		<div class="post-description">{{ page.description }}</div>
-	</div>
+{% assign eyebrow = 'PAGE' %}
+{% if page.type == 'about' %}
+  {% assign eyebrow = 'PROFILE / ABOUT' %}
+{% elsif page.type == 'tags' %}
+  {% assign eyebrow = 'INDEX / TAGS' %}
+{% elsif page.type == 'search' %}
+  {% assign eyebrow = 'SEARCH / INDEX' %}
+{% elsif page.type == 'subscribe' %}
+  {% assign eyebrow = 'FEED / RSS' %}
+{% elsif page.type == 'categories' %}
+  {% assign eyebrow = 'INDEX / CATEGORIES' %}
+{% elsif page.url == '/navigator/' %}
+  {% assign eyebrow = 'INDEX / TOPICS' %}
+{% elsif page.url == '/archives/' %}
+  {% assign eyebrow = 'INDEX / ARCHIVES' %}
 {% endif %}
 
+{% capture post_title %}
+  {% if page.type == "categories" and page.title == nil %}
+    카테고리
+  {% elsif page.type == "tags" and page.title == nil %}
+    태그별 글
+  {% elsif page.type == "about" and page.title == nil %}
+    소개
+  {% else %}
+    {{ page.title }}
+  {% endif %}
+{% endcapture %}
+
+<header class="page-shell-head">
+  <span class="draft-eyebrow">{{ eyebrow }}</span>
+  <h1 class="post-title" itemprop="name headline">{{ post_title | strip }}</h1>
+  {% if page.description %}
+    <p class="page-lead">{{ page.description | escape }}</p>
+  {% elsif page.excerpt and page.type != 'about' %}
+    <p class="page-lead">{{ page.excerpt | escape }}</p>
+  {% endif %}
 </header>

@@ -1,62 +1,315 @@
-.home-index .post-header { text-align: center; text-wrap: balance; }
-.home-index .post-title { word-break: inherit; }
-.home-index .post-title span { margin-left: 6px; color: #686868; font-size: .72em; }
-.home-index .post-header p { margin: 0; font-size: 16px; line-height: 1.85; }
-.home-index .topics span {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: inherit;
+/* Homepage — Architectural Drafting Grid + Vermilion Mark */
+
+.home-hero {
+  padding: 48px var(--content-pad-x) 42px;
+  border-bottom: 1px solid var(--rule);
 }
 
-.home-index section > header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #3a3a3a;
+.home-hero-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
 }
-.home-index h3 { padding: 0; border: none; }
-.home-index section > header a { padding: 4px 0; color: #595959; font-size: 13px; }
-.home-index .fa-angle-right { margin-left: 4px; color: #17614d; }
-.home-index .fa-external-link { margin-left: 3px; font-size: 11px; color: #17614d; }
+
+.home-hero-title span {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 0.54em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+}
+
+.home-hero-lead {
+  margin-top: 16px;
+  max-width: 40em;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.home-hero-lead code {
+  color: var(--accent);
+  font-size: 0.92em;
+  font-weight: 500;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 26px;
+}
+
+.home-hero-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-left: 6px;
+  font-size: 14px;
+}
+
+.home-hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom: 2px solid var(--accent-line);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.home-hero-links a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.home-hero-links i {
+  font-size: 13px;
+  color: var(--accent);
+}
+
+/* Home Section Headers */
+.home-index section {
+  padding: 40px var(--content-pad-x);
+  border-bottom: 1px solid var(--rule);
+}
+
+.home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+
+.home-section-head h3 {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.4rem, 2.8vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.home-section-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color 140ms ease;
+}
+
+.home-section-more:hover {
+  color: var(--accent);
+}
+
+.home-section-more i {
+  color: var(--accent);
+}
+
+/* 01 / PROJECTS — 8px Concrete Frame + Dotted Stage Cards */
+.home-projects-frame {
+  padding: 8px;
+  background: var(--frame);
+}
 
 .home-projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
+  gap: 8px;
 }
-.home-projects article {
+
+.project-card {
   display: flex;
   flex-direction: column;
-  padding-top: 22px;
+  padding: 20px;
+  background: var(--canvas);
+  border-radius: var(--radius-lg);
 }
-.home-projects h4 { padding: 0; font-size: 17px; }
-.home-projects p { margin: 8px 0 13px; line-height: 1.8; text-wrap: pretty; }
-.home-projects footer { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; }
-.home-projects a { font-size: 14px; padding: 3px 0; border-bottom: 1px solid #b4bfba; }
-.home-projects a:hover { border-color: #17614d; }
 
-.home-index .shelf { padding: 21px 0 23px; }
-.home-index .reading-topic { padding-top: 2px; font-size: 14px; color: #17614d; }
-.home-index .reading-topic small { display: block; color: #686868; font-size: 13px; }
-.home-reading h4 { padding: 0; font-size: 17px; color: #252525; }
-.home-reading .story { padding: 0; }
-.home-reading p { margin: 6px 0 0; font-size: 14px; color: #555; text-wrap: pretty; }
+.project-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+  background-color: var(--stage);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.project-stage-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.project-stage-hint {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.project-card p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.project-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 13px;
+}
+
+.project-link-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 2px;
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent-line);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.project-link-live:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.project-link-live i {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.project-link-post {
+  color: var(--ink-soft);
+  font-weight: 500;
+  transition: color 140ms ease;
+}
+
+.project-link-post:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 02 / SELECTED WRITING — Directory Rows */
+.home-reading {
+  border-top: 1px solid var(--rule);
+}
+
+.home-reading .reading-row {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 10px 24px;
+  align-items: baseline;
+  padding: 18px 12px;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 120ms ease;
+}
+
+.home-reading .reading-row:nth-child(odd) {
+  background: var(--canvas-soft);
+}
+
+.home-reading .reading-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.home-reading .reading-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-reading h4 {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.home-reading .story {
+  padding: 0;
+  font-weight: 600;
+}
+
+.home-reading p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
 
 @media (max-width: 767px) {
-  .home-index .post-header p { font-size: 15px; }
-  .home-index section > header { padding-bottom: 8px; }
-  .home-projects { grid-template-columns: 1fr; gap: 0; }
-  .home-projects article + article { margin-top: 24px; border-top: 1px solid #e6e6e4; }
-  .home-projects h4, .home-reading h4 { font-size: 16px; }
-}
-@media (max-width: 639px) {
-  .home-index .topics { column-gap: 16px; }
-  .home-index .reading-topic { margin-bottom: 6px; font-size: 13px; padding: 0; }
-  .home-index .reading-topic small { display: inline; margin-left: 8px; }
-}
-@media (max-height: 650px) {
-  .page-home .header-inner { padding: 58px 0 32px; }
+  .home-hero {
+    padding: 32px var(--content-pad-x) 28px;
+  }
+
+  .home-hero-title span {
+    display: block;
+    margin: 4px 0 0;
+    font-size: 0.48em;
+  }
+
+  .home-hero-lead {
+    font-size: 15px;
+  }
+
+  .home-hero-links {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .home-index section {
+    padding: 28px var(--content-pad-x);
+  }
+
+  .home-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .home-reading .reading-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px 8px;
+  }
 }

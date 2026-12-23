@@ -1,19 +1,13 @@
 <!doctype html>
 {% include _blocks/title.html %}
 {% include _blocks/page_class.html %}
-{% include _blocks/sidebar.html %}
 {% include _blocks/script_extra.html %}
 
 {% if page.type == 'about' or page.layout == 'resume' or page.type == 'subscribe' %}
   {% assign page_class = page_class | append: ' profile-page' %}
 {% endif %}
 
-{% assign html_class = 'theme-next ' | append: site.scheme %}
-{% if site.use_motion %}
-  {% assign html_class = html_class | append: ' use-motion' %}
-{% endif %}
-
-<html class="{{ html_class | downcase }}" lang="{{ page.lang | default: page.language | default: site.language }}">
+<html lang="{{ page.lang | default: page.language | default: 'ko' }}">
 <head>
   {% include _partials/head.html %}
   <title>{{ title }}</title>
@@ -29,100 +23,53 @@
     gtag('config', 'G-HK032PQHK0');
   </script>
   {% endif %}
-  <!-- mathjax -->
+  {% if page.mathjax %}
   <script type="text/x-mathjax-config">
-      MathJax.Hub.Config({
-          tex2jax: {
-              inlineMath: [['$','$'], ['\\(','\\)']],
-              processEscapes: true
-          }
-      });
+    MathJax.Hub.Config({
+      tex2jax: {
+        inlineMath: [['$','$'], ['\\(','\\)']],
+        processEscapes: true,
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
   </script>
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script>
-  <!-- rainbow text -->
-  <style>
-    .rainbow {
-      background-color: white !important;
-    	animation: rainbow 3s ease-in-out infinite !important;
-    }
-    @keyframes rainbow {
-    	0% {color: #f8be00; !important text-shadow: 0 0 8px rgba(248,190,  0,0.5);}
-    	14% {color: #ff0000; !important text-shadow: 0 0 8px rgba(255,  0,  0,0.5);}
-    	28% {color: #ff009a; !important text-shadow: 0 0 8px rgba(255,  0,154,0.5);}
-    	42% {color: #0000fd; !important text-shadow: 0 0 8px rgba(  0,  0,253,0.5);}
-    	57% {color: #00e7d6; !important text-shadow: 0 0 8px rgba(  0,231,214,0.5);}
-    	71% {color: #b0e700; !important text-shadow: 0 0 8px rgba(176,231,  0,0.5);}
-    	100% {color: #f8be00; !important text-shadow: 0 0 8px rgba(248,190,  0,0.5);}
-    }
-  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+  {% endif %}
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" lang="{{ page.lang | default: page.language | default: site.language }}">
+<body itemscope itemtype="http://schema.org/WebPage" class="{{ page_class | strip }}">
+  <div class="site-shell">
+    <a class="home-skip" href="#main">본문으로 이동</a>
 
-  {% assign container_class = "container " %}
-  {% if site.sidebar.position %}
-    {% assign container_class = container_class | append: 'sidebar-position-' | append: site.sidebar.position %}
-  {% endif %}
-
-  <div class="{{ container_class }} {{ page_class }} ">
-    {% if page.layout == 'index' or page.layout == 'post' or page_class contains 'profile-page' %}<a class="home-skip" href="#main">본문으로 이동</a>{% endif %}
-    <div class="headband"></div>
-
-    <header id="header" class="header" lang="{{ site.language }}" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"> {% include _partials/header.html %} </div>
+    <header id="header" class="site-header" itemscope itemtype="http://schema.org/WPHeader">
+      {% include _partials/header.html %}
     </header>
 
-    <main id="main" class="main" tabindex="-1">
-      <div class="main-inner">
-        <div class="content-wrap">
-          <div id="content" class="content">
-            {{ content }}
-          </div>
-          {% include _third-party/duoshuo-hot-articles.html %}
+    <main id="main" class="drafting-main" tabindex="-1">
+      <div class="drafting-grid">
+        <div class="drafting-gutter drafting-gutter--left" aria-hidden="true"></div>
+        <div id="content" class="drafting-column">
+          {{ content }}
           {% include _partials/comments.html %}
         </div>
-        {% if site.sidebar.display != 'remove' %}
-          {{ sidebar }}
-        {% endif %}
+        <div class="drafting-gutter drafting-gutter--right" aria-hidden="true"></div>
       </div>
     </main>
 
-    <footer id="footer" class="footer">
-      <div class="footer-inner">
-        {% include _partials/footer.html %}
-        {% include _third-party/analytics/busuanzi-counter.html %}
-        {{ footer }}
-      </div>
+    <footer id="footer" class="site-footer">
+      {% include _partials/footer.html %}
     </footer>
 
-    {% unless site.sidebar.b2t %}
-      <div class="back-to-top">
-        <i class="fa fa-arrow-up"></i>
-        {% if site.sidebar.scrollpercent %}
-          <span id="scrollpercent"><span>0</span>%</span>
-        {% endif %}
-      </div>
-    {% endunless %}
-
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="맨 위로 이동">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5" />
+        <path d="m5 12 7-7 7 7" />
+      </svg>
+    </button>
   </div>
 
-  {% include _scripts/vendors.html %}
-  {% include _scripts/commons.html %}
-
-  {% assign scheme_script = '_scripts/schemes/' | append: site.scheme | downcase | append: '.html' %}
-  {% include {{ scheme_script }} %}
-
+  <script src="{{ '/assets/js/src/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {{ script_extra }}
-
-  {% include _scripts/boostrap.html %}
-
   {% include _third-party/comments/index.html %}
-  {% include _third-party/search/index.html %}
-  {% include _third-party/analytics/lean-analytics.html %}
-  {% include _third-party/seo/baidu-push.html %}
-  {% include _third-party/rating.html %}
-  {% include _third-party/mathjax.html %}
-  {% include _third-party/scroll-cookie.html %}
-  {% include _third-party/exturl.html %}
 </body>
 </html>

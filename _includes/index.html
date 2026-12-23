@@ -17,12 +17,19 @@
 {% endif %}
 
 <div id="posts" class="posts-expand">
-  <header class="post-header">
-    <h2 class="post-title" id="latest-title">최신 글</h2>
+  <header class="page-shell-head">
+    <span class="draft-eyebrow">ARCHIVE / LATEST</span>
+    <h1 class="post-title" id="latest-title">최신 글.</h1>
+    {% if page.description %}
+      <p class="page-lead">{{ page.description | escape }}</p>
+    {% endif %}
   </header>
+
   <div class="contents-index latest-index">
     <nav class="topics" aria-label="글 찾기와 구독">
       <span>전체 {{ total_posts }}편{% if paginator.page > 1 %} · {{ paginator.page }}페이지{% endif %}</span>
+      <a href="{{ site.menu.categories | relative_url }}"><i class="fa fa-th" aria-hidden="true"></i>주제별</a>
+      <a href="{{ site.menu.tags | relative_url }}"><i class="fa fa-tags" aria-hidden="true"></i>태그별</a>
       <a href="{{ site.menu.search | relative_url }}"><i class="fa fa-search" aria-hidden="true"></i>글 검색</a>
       <a href="{{ '/subscribe/' | relative_url }}"><i class="fa fa-rss" aria-hidden="true"></i>RSS 구독</a>
     </nav>
@@ -52,7 +59,7 @@
       </ul>
       {% include _partials/pagination.html %}
     {% else %}
-      <p>아직 공개된 글이 없습니다.</p>
+      <div class="draft-band"><p>아직 공개된 글이 없습니다.</p></div>
     {% endif %}
     <nav class="browse" aria-label="다른 방법으로 찾아보기">
       <a href="{{ site.menu.categories | relative_url }}">주제별 글</a>

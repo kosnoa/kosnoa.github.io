@@ -2,22 +2,22 @@
 {% assign paginate = site[page.layout].paginate | default: site.paginate  %}
 
 {% if paginate > 0 %}
-  <script type="text/javascript" src="{{ site.js | relative_url }}/src/paginator.js"></script>
+  <script src="{{ site.js | relative_url }}/src/paginator.js"></script>
   <script>
-    (function() {
-      // Url route
+    (function () {
       var hash = window.location.hash.substring(1);
-      $(window).on('hashchange', function() {
+      window.addEventListener('hashchange', function () {
         location.reload();
-        $(this).scrollTop(0);
+        window.scrollTo(0, 0);
       });
 
-      if (!hash)
-        hash = "/";
-      $('[route][route!="' + hash + '"]').remove();
-      $('#posts').show();
+      if (!hash) hash = '/';
+      document.querySelectorAll('[route]').forEach(function (el) {
+        if (el.getAttribute('route') !== hash) el.remove();
+      });
+      var postsEl = document.getElementById('posts');
+      if (postsEl) postsEl.hidden = false;
 
-      // Pagination
       {% if page.layout == 'category' %}
         {% assign collections = site.categories %}
         {% assign redirect = '/categories/' | relative_url %}
@@ -29,8 +29,8 @@
       {% endif %}
 
       {% if collections %}
-        if (hash == "/")  {
-          window.location = "{{ redirect }}";
+        if (hash === '/') {
+          window.location = '{{ redirect }}';
           return;
         }
 
@@ -42,61 +42,53 @@
         {% assign maps = maps | normalize_whitespace %}
 
         var maps = { {{ maps }} };
-        var dirs = hash.split("/");
-        var collection = decodeURIComponent(dirs[1]);
+        var dirs = hash.split('/');
+        var collection = decodeURIComponent(dirs[1] || '');
         dirs.splice(0, 2);
-        hash = "/" + dirs.join("/");
+        hash = '/' + dirs.join('/');
 
         if (!collection) {
-          window.location = "{{ redirect }}";
+          window.location = '{{ redirect }}';
           return;
         }
 
-        $('.collection-title')[0].childNodes[1].childNodes[0].nodeValue = collection;
-        document.title = "{{ __.title[page.layout] }}: " + collection + " | {{ site.title }}";
+        var heading = document.querySelector('.collection-title h1, .collection-title h2');
+        if (heading && heading.firstChild) {
+          heading.firstChild.nodeValue = collection + ' ';
+        }
+        document.title = {{ __.title[page.layout] | jsonify }} + ': ' + collection + ' | ' + {{ site.title | jsonify }};
 
-        var sizes = maps[encodeURIComponent(collection)];
-        var base = "#" + "/" + collection;
+        var sizes = maps[encodeURIComponent(collection)] || 0;
+        var base = '#/' + collection;
       {% else %}
-        var sizes = {{ site.posts.size }}
-        var base = "#";
+        var sizes = {{ site.posts.size }};
+        var base = '#';
       {% endif %}
 
-      var current = 0;
-
-      if (hash != '/') {
+      var current = 1;
+      if (hash !== '/') {
         {% capture regex %}/(?:{{ paginate_path | replace: ':num', '(\d+)' | replace: '/', '\\/' }})/{% endcapture %}
-
         var reg = {{ regex }};
         var res = reg.exec(hash);
-
-        if (res && res[1])
-          current = parseInt(res[1]);
-      }
-      else {
-        current = 1;
+        if (res && res[1]) current = parseInt(res[1], 10);
       }
 
-      var total = Math.floor(sizes / {{ paginate }});
-      if (sizes % {{ paginate }} > 0) {
-        total = total + 1;
-      }
-
+      var total = Math.ceil(sizes / {{ paginate }});
+      var nav = document.querySelector('nav.pagination');
+      if (!nav) return;
       if (total <= 1) {
-        $('nav.pagination').remove();
-      }
-      else {
-        var content = paginator({
-                          prev_text: '<i class="fa fa-angle-left"></i>',
-                          next_text: '<i class="fa fa-angle-right"></i>',
-                          current: current,
-                          total: total,
-                          base: base,
-                          format: "{{ paginate_path | replace: ':num', '%d' }}",
-                          mid_size: 1,
-                          end_size: 1
-                        });
-          $('nav.pagination').html(content);
+        nav.remove();
+      } else {
+        nav.innerHTML = paginator({
+          prev_text: '<i class="fa fa-angle-left" aria-hidden="true"></i>',
+          next_text: '<i class="fa fa-angle-right" aria-hidden="true"></i>',
+          current: current,
+          total: total,
+          base: base,
+          format: '{{ paginate_path | replace: ":num", "%d" }}',
+          mid_size: 1,
+          end_size: 1
+        });
       }
     })();
   </script>

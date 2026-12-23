@@ -4,7 +4,8 @@ layout: layout
 <div id="posts" class="posts-expand">
   <div class="contents-index resume-page">
     <header class="post-header">
-      <h2 class="post-title">{{ page.title | escape }}</h2>
+      <span class="draft-eyebrow">RESUME / PDF</span>
+      <h1 class="post-title">{{ page.title | escape }}</h1>
       <p>{{ page.description | escape }}</p>
     </header>
     <nav class="topics" aria-label="이력서 선택">
@@ -28,9 +29,11 @@ layout: layout
       </div>
       <p id="resume-viewer-help" class="resume-viewer-help" hidden></p>
       <p id="resume-viewer-status" class="resume-viewer-status" role="status" hidden>PDF를 불러오는 중입니다.</p>
-      <div id="resume-viewer" class="resume-viewer" data-title="{{ page.title | escape }}" role="region"
-           aria-label="{{ page.title | escape }} 문서" aria-describedby="resume-viewer-help" tabindex="0" hidden>
-        <div id="resume-pages" class="resume-pages"></div>
+      <div class="resume-viewer-frame">
+        <div id="resume-viewer" class="resume-viewer" data-title="{{ page.title | escape }}" role="region"
+             aria-label="{{ page.title | escape }} 문서" aria-describedby="resume-viewer-help" tabindex="0" hidden>
+          <div id="resume-pages" class="resume-pages"></div>
+        </div>
       </div>
       <noscript><p class="resume-viewer-status">‘원본 열기’를 눌러 PDF를 확인해 주세요.</p></noscript>
     </section>
