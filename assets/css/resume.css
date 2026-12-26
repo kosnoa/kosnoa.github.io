@@ -87,8 +87,9 @@
   border-color: var(--btn-bg);
 }
 .resume-actions a:hover,
-.resume-page button:hover:not(:disabled) { border-color: var(--accent); }
-.resume-page button:disabled { opacity: .4; cursor: default; }
+.resume-page button:hover:not([aria-disabled="true"]) { border-color: var(--accent); }
+.resume-page button[aria-disabled="true"] { opacity: .4; cursor: default; }
+.resume-page button[aria-disabled="true"]:focus-visible { opacity: 1; color: var(--ink-faint); }
 .resume-zoom output {
   min-width: 5ch;
   font: 13px var(--font-mono);

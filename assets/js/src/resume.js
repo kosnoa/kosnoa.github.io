@@ -12,14 +12,21 @@ const fit = document.getElementById('resume-zoom-fit');
 const maxZoom = 4;
 let zoom = 1;
 
+// Native disabled drops keyboard focus when the current button reaches its limit.
+function setZoomLimit(button, atLimit) {
+  button.setAttribute('aria-disabled', String(atLimit));
+  button.tabIndex = atLimit ? -1 : 0;
+}
+
 function setZoom(nextZoom) {
+  if (nextZoom < 1 || nextZoom > maxZoom) return;
   const center = (viewer.scrollLeft + viewer.clientWidth / 2) / zoom;
   const top = viewer.scrollTop / zoom;
-  zoom = Math.max(1, Math.min(maxZoom, nextZoom));
+  zoom = nextZoom;
   pages.style.width = (zoom * 100) + '%';
   zoomLevel.value = (zoom * 100) + '%';
-  zoomOut.disabled = zoom === 1;
-  zoomIn.disabled = zoom === maxZoom;
+  setZoomLimit(zoomOut, zoom === 1);
+  setZoomLimit(zoomIn, zoom === maxZoom);
   fit.textContent = zoom === 1 ? '크게 읽기' : '화면 맞춤';
   viewer.scrollLeft = center * zoom - viewer.clientWidth / 2;
   viewer.scrollTop = top * zoom;

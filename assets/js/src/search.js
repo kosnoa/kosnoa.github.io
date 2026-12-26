@@ -5,6 +5,7 @@
   const clear = document.getElementById('search-clear');
   const examples = controls.querySelectorAll('.topics a');
   const error = document.getElementById('search-error');
+  const retry = error.querySelector('button');
   const share = controls.querySelector('.search-share');
   const shareAddress = share.querySelector('input');
   const shareStatus = share.querySelector('[role="status"]');
@@ -26,11 +27,15 @@
   let saveTimer;
 
   // Keep the rendered titles and URLs usable even if the full-text index fails.
-  async function loadIndex() {
+  async function loadIndex(event) {
     request?.abort();
     const controller = new AbortController();
     request = controller;
     const timeout = setTimeout(() => controller.abort(), 4000);
+    // A WebKit tap can activate Retry without focusing it. Respect later focus moves.
+    let focusResult = event?.currentTarget === retry;
+    const cancelFocus = () => { focusResult = false; };
+    if (focusResult) document.addEventListener('focusin', cancelFocus);
     error.hidden = true;
     render();
     try {
@@ -55,9 +60,14 @@
       if (request === controller) error.hidden = false;
     } finally {
       clearTimeout(timeout);
+      document.removeEventListener('focusin', cancelFocus);
       if (request === controller) {
         request = null;
         render();
+        if (focusResult) {
+          if (error.hidden) focusResults();
+          else retry.focus();
+        }
       }
     }
   }
@@ -213,6 +223,12 @@
     if (heading.getBoundingClientRect().bottom + 200 > innerHeight) form.scrollIntoView();
   }
 
+  function focusResults() {
+    if (!input.value.trim()) return input.focus();
+    heading.focus({ preventScroll: true });
+    showResults();
+  }
+
   input.addEventListener('input', event => { if (!event.isComposing) update(); });
   input.addEventListener('compositionend', update);
   input.addEventListener('blur', saveQuery);
@@ -228,12 +244,9 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     saveQuery();
-    if (input.value.trim()) {
-      heading.focus({ preventScroll: true });
-      showResults();
-    } else input.focus();
+    focusResults();
   });
-  error.querySelector('button').addEventListener('click', loadIndex);
+  retry.addEventListener('click', loadIndex);
   share.querySelector('button').addEventListener('click', async () => {
     const query = input.value.trim();
     const address = location.origin + location.pathname + queryHash(query);

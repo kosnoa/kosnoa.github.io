@@ -121,6 +121,8 @@ async function test(browser) {
   }
   await page.fill('#local-search-input', '이력서');
   await page.press('#local-search-input', 'Enter');
+  assert.ok(await page.$eval('#search-heading', el =>
+    el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'));
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.pathname), profilePaths[0]);
   await page.reload();
@@ -136,10 +138,34 @@ async function test(browser) {
   assert.equal(await shortcuts.count(), 3);
   await page.fill('#local-search-input', '큐');
   assert.equal(await shortcuts.count(), 0);
+  const retrySearch = page.locator('#search-error button');
+  await retrySearch.press('Enter');
+  await retrySearch.waitFor();
+  assert.ok(await retrySearch.evaluate(button => button === document.activeElement));
   await page.unroute('**/search.xml');
-  await page.click('#search-error button');
+  await page.route('**/search.xml', async route => {
+    await page.focus('#local-search-input');
+    await route.fulfill({ status: 503, body: '' });
+  }, { times: 1 });
+  await retrySearch.press('Enter');
+  await retrySearch.waitFor();
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'local-search-input');
+  await page.focus('#main');
+  await retrySearch.evaluate(button => button.addEventListener('mousedown', event => {
+    event.preventDefault();
+  }, { once: true }));
+  await retrySearch.tap();
   await page.waitForSelector('#search-results .match-text');
   assert.equal(await page.inputValue('#local-search-input'), '큐');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'search-heading');
+
+  await page.goto('/tags/');
+  await page.press('[data-tag="C++"]', 'Enter');
+  await page.press('#tag-heading a', 'Enter');
+  await page.waitForSelector('#tag-heading a', { state: 'hidden' });
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'tag-directory');
+  await page.keyboard.press('Tab');
+  assert.ok(await page.$eval('#tag-directory a', link => link === document.activeElement));
 
   await page.goto('/tag/#/C++');
   const links = page.locator('.posts-collapse article a.post-title-link');
@@ -166,6 +192,14 @@ async function test(browser) {
     assert.notEqual(await page.evaluate(() => document.activeElement.id), 'resume-viewer');
     assert.ok(await page.$eval('#resume-viewer', el => el.scrollWidth === el.clientWidth));
     assert.ok(await page.locator('.resume-link').count() > 0);
+    for (const [direction, limit] of [['in', '400%'], ['out', '100%']]) {
+      const button = page.locator('#resume-zoom-' + direction);
+      await button.focus();
+      for (let i = 0; i < 7; i++) await page.keyboard.press('Enter');
+      assert.equal(await page.innerText('#resume-zoom-level'), limit);
+      assert.ok(await button.isDisabled());
+      assert.ok(await button.evaluate(el => el === document.activeElement));
+    }
     await page.click('#resume-zoom-fit');
     await page.setViewportSize({ width: 844, height: 390 });
     assert.equal(await page.innerText('#resume-zoom-level'), '250%');

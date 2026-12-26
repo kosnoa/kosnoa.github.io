@@ -102,10 +102,6 @@
   #profile-shortcuts { grid-template-columns: 1fr; }
 }
 
-.search-index h2:focus {
-  outline: none;
-}
-
 .search-index mark {
   padding: 0 3px;
   border-radius: 3px;

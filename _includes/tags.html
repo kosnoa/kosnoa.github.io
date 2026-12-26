@@ -5,7 +5,7 @@
 <div class="contents-index tag-index">
   {% if names.size > 0 %}
     <div class="tag-directory-band">
-      <nav class="tag-directory" aria-label="태그 선택" id="tag-directory">
+      <nav class="tag-directory" aria-label="태그 선택" id="tag-directory" tabindex="-1">
         <div class="tag-directory-inner">
           {% for group in page.tag_groups %}
             {% assign labels = group.labels | default: names %}
