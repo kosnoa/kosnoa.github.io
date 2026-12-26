@@ -73,6 +73,35 @@
   font-weight: inherit;
 }
 
+.search-index h2 {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+#profile-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+}
+
+#profile-shortcuts a {
+  min-height: 44px;
+  gap: 10px;
+}
+
+#profile-shortcuts a i {
+  width: 16px;
+  text-align: center;
+}
+
+#profile-shortcuts:not([hidden]) ~ #search-results:not(:empty) {
+  margin-top: 16px;
+}
+
+@media (max-width: 599px) {
+  #profile-shortcuts { grid-template-columns: 1fr; }
+}
+
 .search-index h2:focus {
   outline: none;
 }

@@ -10,9 +10,9 @@
     var stored = localStorage.getItem(key);
     if (stored === 'light' || stored === 'dark') pref = stored;
   } catch (e) {}
-  var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.themePref = pref;
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  // Let CSS follow system changes even when site.js never loads.
+  if (pref !== 'system') document.documentElement.dataset.theme = pref;
 }());
 </script>
 

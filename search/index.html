@@ -47,6 +47,11 @@ examples: [Exam Check, 공연, BFS, C++]
       <h2 id="search-heading" aria-live="polite" aria-atomic="true" tabindex="-1">
         <strong>전체 글</strong><span>{{ entries.size }}편</span>
       </h2>
+      <nav id="profile-shortcuts" class="topics" aria-label="이력서와 소개 바로가기" hidden>
+        <a href="{{ site.menu.resume | relative_url }}"><i class="fa fa-code" aria-hidden="true"></i>개발자용 이력서</a>
+        <a href="{{ '/resume/education/' | relative_url }}"><i class="fa fa-graduation-cap" aria-hidden="true"></i>교육용 이력서</a>
+        <a href="{{ site.menu.about | relative_url }}"><i class="fa fa-user" aria-hidden="true"></i>고승우 소개</a>
+      </nav>
       <div id="all-stories">
         {% assign days = entries | group_by_exp: 'entry', 'entry.date | date: "%Y-%m-%d"' %}
         {% for day in days %}

@@ -11,6 +11,11 @@
   const all = document.getElementById('all-stories');
   const results = document.getElementById('search-results');
   const heading = document.getElementById('search-heading');
+  const shortcuts = document.getElementById('profile-shortcuts');
+  const profileQueries = new Set([
+    '이력서', '개발자이력서', '개발자용이력서', '교육이력서', '교육용이력서', 'resume', 'résumé', 'cv',
+    '고승우', '고승우소개', '고승우이력서', '자기소개', 'kosnoa', 'seungwooko', 'koseungwoo'
+  ]);
   const posts = Array.from(all.querySelectorAll('.story'), link => ({
     link,
     title: link.textContent.trim().normalize(),
@@ -106,6 +111,9 @@
 
   function render() {
     const query = input.value.trim().normalize().toLowerCase();
+    // Profile links are independent of the article index and its result count.
+    const shortcutCount = shortcuts && profileQueries.has(query.replace(/\s+/g, '')) ? shortcuts.childElementCount : 0;
+    if (shortcuts) shortcuts.hidden = !shortcutCount;
     clear.hidden = !input.value;
     all.hidden = !!query;
     share.hidden = !query;
@@ -162,7 +170,7 @@
         shelf.append(name, groups.get(key));
         results.append(shelf);
       }
-      if (!count && !request) {
+      if (!count && !request && !shortcutCount) {
         const message = document.createElement('p');
         message.textContent = error.hidden
           ? '일치하는 글이 없습니다. 단어를 줄이거나 다른 검색어를 입력해 보세요.'
@@ -171,7 +179,10 @@
       }
     }
     heading.querySelector('strong').textContent = !query ? '전체 글' : error.hidden ? '검색 결과' : '제목·문제명 검색 결과';
-    heading.querySelector('span').textContent = query && request ? '검색 중…' : count + '편';
+    const articleCount = query && request ? '검색 중…' : count + '편';
+    heading.querySelector('span').textContent = shortcutCount
+      ? '바로가기 ' + shortcutCount + '개 · 글 ' + articleCount
+      : articleCount;
   }
 
   function restore() {

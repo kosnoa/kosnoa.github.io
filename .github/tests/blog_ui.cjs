@@ -8,6 +8,30 @@ assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname), 'Use a 
 const mobile = { width: 390, height: 844 };
 const desktop = { width: 1440, height: 1200 };
 
+async function testThemeFallback(page) {
+  const theme = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+  await page.route('**/site.js*', route => route.abort());
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  assert.equal(await page.isVisible('.theme-switch'), false);
+  assert.equal(await theme(), 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  assert.equal(await theme(), 'dark');
+  await page.reload();
+  await page.emulateMedia({ colorScheme: 'light' });
+  assert.equal(await theme(), 'light');
+
+  // A saved manual choice must still override the system before site.js runs.
+  await page.evaluate(() => localStorage.setItem('kosnoa-theme', 'dark'));
+  await page.reload();
+  assert.equal(await theme(), 'dark');
+  await page.unroute('**/site.js*');
+  await page.reload();
+  await page.click('[data-theme-option="system"]');
+  assert.equal(await theme(), 'light');
+  assert.equal(await page.evaluate(() => localStorage.getItem('kosnoa-theme')), null);
+}
+
 async function test(browser) {
   const errors = [];
   const context = await browser.newContext({
@@ -30,6 +54,7 @@ async function test(browser) {
     } });
   });
 
+  await testThemeFallback(page);
   await page.goto('/');
   await page.tap('#mobile-menu-toggle');
   await page.tap('#site-mobile-menu a[href="/#projects"]');
@@ -52,10 +77,31 @@ async function test(browser) {
   await page.fill('#local-search-input', '소수경로');
   assert.ok((await results.first().getAttribute('href')).includes('BOJ_1963'));
 
+  const shortcuts = page.locator('#profile-shortcuts a:visible');
+  const profilePaths = ['/resume/developer/', '/resume/education/', '/about/'];
+  for (const query of ['이력서', '고승우', 'Seungwoo Ko', 'kosnoa']) {
+    await page.fill('#local-search-input', query);
+    assert.deepEqual(await shortcuts.evaluateAll(links => links.map(link => link.pathname)), profilePaths);
+    assert.equal(await page.innerText('#search-heading span'), '바로가기 3개 · 글 ' + await results.count() + '편');
+    assert.equal(await page.isVisible('#search-results > p'), false);
+  }
+  await page.fill('#local-search-input', '이력서');
+  await page.press('#local-search-input', 'Enter');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.pathname), profilePaths[0]);
+  await page.reload();
+  await shortcuts.first().waitFor();
+  await page.click('#search-clear');
+  assert.equal(await shortcuts.count(), 0);
+  assert.ok(await page.isVisible('#all-stories'));
+
   await page.route('**/search.xml', route => route.fulfill({ status: 503, body: '' }));
   await page.reload();
   await page.waitForSelector('#search-error');
+  await page.fill('#local-search-input', '교육용 이력서');
+  assert.equal(await shortcuts.count(), 3);
   await page.fill('#local-search-input', '큐');
+  assert.equal(await shortcuts.count(), 0);
   await page.unroute('**/search.xml');
   await page.click('#search-error button');
   await page.waitForSelector('#search-results .match-text');
