@@ -21,11 +21,11 @@ excerpt: 고승우가 쓴 글을 연도별로 모았습니다. 연도를 고르�
     </nav>
     {% for year in years %}
       <section id="archive-year-{{ year.name }}" tabindex="-1" aria-labelledby="year-{{ year.name }}">
-        <h3 id="year-{{ year.name }}">{{ year.name }}년 <span>{{ year.items.size }}편</span></h3>
+        <h2 id="year-{{ year.name }}">{{ year.name }}년 <span>{{ year.items.size }}편</span></h2>
         {% assign days = year.items | group_by_exp: 'entry', 'entry.date | date: "%Y-%m-%d"' %}
         {% for day in days %}
           <div class="shelf">
-            <h4><time datetime="{{ day.name }}">{{ day.items.first.date | date: "%-m월 %-d일" }}</time></h4>
+            <h3><time datetime="{{ day.name }}">{{ day.items.first.date | date: "%-m월 %-d일" }}</time></h3>
             <ul>
               {% for entry in day.items %}
                 {% comment %}Keep old /archives/#/page2 bookmarks at the first post of each former page.{% endcomment %}

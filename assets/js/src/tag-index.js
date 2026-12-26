@@ -16,11 +16,13 @@
   function selectTag() {
     let name;
     try {
-      if (location.hash.startsWith('#/')) name = decodeURIComponent(location.hash.slice(2));
+      if (location.hash.startsWith('#/')) name = decodeURIComponent(location.hash.slice(2).replace(/\/+$/, ''));
     } catch {
       // A malformed bookmark should still show the full list.
     }
     const selected = links.find(link => link.dataset.tag === name);
+    const unknown = !selected && location.hash.startsWith('#/') && location.hash.length > 2;
+    document.getElementById('tag-message').hidden = !unknown;
     links.forEach(link => {
       if (link === selected) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
@@ -35,7 +37,7 @@
     });
     title.textContent = selected ? '#' + name : '전체 글';
     count.textContent = total + '편';
-    reset.hidden = !selected;
+    reset.hidden = !selected && !unknown;
     if (!selected) return;
     if (selected.matches(':focus-visible')) results.focus({preventScroll: true});
     if (heading.getBoundingClientRect().bottom + 150 > innerHeight) {
@@ -46,5 +48,6 @@
 
   links.forEach(link => { link.href = link.hash; });
   window.addEventListener('hashchange', selectTag);
+  results.classList.add('is-filterable');
   selectTag();
 }());

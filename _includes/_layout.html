@@ -7,21 +7,14 @@
   {% assign page_class = page_class | append: ' profile-page' %}
 {% endif %}
 
-<html lang="{{ page.lang | default: page.language | default: 'ko' }}">
+{% assign page_language = page.lang | default: page.language | default: site.language %}
+<html lang="{{ page_language | escape }}">
 <head>
   {% include _partials/head.html %}
   <title>{{ title }}</title>
   <meta name="naver-site-verification" content="af1596b423335cc1c74e5827ff80d4b012f2313c" />
   {% if jekyll.environment == 'production' %}
   {% include _third-party/analytics/index.html %}
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HK032PQHK0"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-HK032PQHK0');
-  </script>
   {% endif %}
   {% if page.mathjax %}
   <script type="text/x-mathjax-config">
@@ -60,7 +53,7 @@
       {% include _partials/footer.html %}
     </footer>
 
-    <button type="button" id="back-to-top" class="back-to-top" aria-label="맨 위로 이동">
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="맨 위로 이동" disabled>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 19V5" />
         <path d="m5 12 7-7 7 7" />

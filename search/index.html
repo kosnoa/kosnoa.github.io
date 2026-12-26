@@ -30,22 +30,28 @@ examples: [Exam Check, 공연, BFS, C++]
         {% if examples != '' %}
           <nav class="topics" aria-label="검색 예시"><span>예시</span>{{ examples }}</nav>
         {% endif %}
+        <div class="search-share" hidden>
+          <button type="button">검색 주소 복사</button>
+          <span role="status"></span>
+          <input type="text" readonly aria-label="검색 주소" hidden>
+        </div>
         <p id="search-error" role="status" hidden>
           본문을 불러오지 못해 제목과 문제명만 검색합니다.
-          <button type="button">다시 시도</button>
+          <button type="button">본문 검색 다시 시도</button>
+          <a href="{{ site.menu.archives | relative_url }}">전체 글 보기</a>
         </p>
       </div>
-      <noscript><p>브라우저의 ‘페이지에서 찾기’로 글 제목을 검색할 수 있습니다.</p></noscript>
+      <p id="search-help">아래 전체 글 목록에서 브라우저의 ‘페이지에서 찾기’로 글 제목과 문제명을 찾을 수 있습니다.</p>
     </div>
     <section aria-labelledby="search-heading">
-      <h3 id="search-heading" aria-live="polite" aria-atomic="true" tabindex="-1">
+      <h2 id="search-heading" aria-live="polite" aria-atomic="true" tabindex="-1">
         <strong>전체 글</strong><span>{{ entries.size }}편</span>
-      </h3>
+      </h2>
       <div id="all-stories">
         {% assign days = entries | group_by_exp: 'entry', 'entry.date | date: "%Y-%m-%d"' %}
         {% for day in days %}
           <div class="shelf">
-            <h4><time datetime="{{ day.name }}">{{ day.name | replace: '-', '.' }}</time></h4>
+            <h3><time datetime="{{ day.name }}">{{ day.name | replace: '-', '.' }}</time></h3>
             <ul>
               {% for entry in day.items %}
                 <li>{% include _partials/story-link.html entry=entry %}</li>
@@ -56,11 +62,12 @@ examples: [Exam Check, 공연, BFS, C++]
       </div>
       <div id="search-results" hidden></div>
     </section>
-    <script src="{{ '/assets/js/src/search.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/src/search.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% else %}
     <div class="draft-band"><p>아직 공개된 글이 없습니다.</p></div>
   {% endif %}
   <nav class="browse" aria-label="다른 방법으로 찾아보기">
+    <a href="{{ '/blog/' | relative_url }}">최신 글</a>
     <a href="{{ site.menu.categories | relative_url }}">주제별 글</a>
     <a href="{{ site.menu.tags | relative_url }}">태그별 글</a>
     <a href="{{ site.menu.archives | relative_url }}">연도별 글</a>

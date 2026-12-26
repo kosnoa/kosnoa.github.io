@@ -1,14 +1,16 @@
-{% comment %} list_categories(paginator, prev_text, next_text) {% endcomment %}
+{% assign category_count = 0 %}
 {% capture list_categories %}
   <ul class="category-list">
     {% for cat_posts in site.categories %}
-    <li class="category-list-item">
+      {% assign posts = cat_posts[1] | where_exp: "entry", "entry.hidden != true" %}
+      {% if posts.size == 0 %}{% continue %}{% endif %}
+      {% assign category_count = category_count | plus: 1 %}
       {% assign cat = cat_posts[0] %}
-      {% assign posts = cat_posts[1] %}
       {% assign cat_url_encode = cat | url_encode | replace: '+', '%20' %}
-      <a class="category-list-link" href="{{ '/category/#/' | relative_url | append: cat_url_encode }}">{{ cat }}</a>
-      <span class="category-list-count">{{ posts.size }}</span>
-    </li>
+      <li class="category-list-item">
+        <a class="category-list-link" href="{{ '/category/#/' | relative_url | append: cat_url_encode }}">{{ cat | escape }}{% if cat == 'BOJ' %} (이전 분류){% endif %}</a>
+        <span class="category-list-count">{{ posts.size }}편</span>
+      </li>
     {% endfor %}
   </ul>
 {% endcapture %}

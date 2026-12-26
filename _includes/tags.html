@@ -23,7 +23,7 @@
             {% assign links = links | strip %}
             {% if links != '' %}
               <div class="shelf">
-                <h3>{{ group.name | escape }}</h3>
+                <h2>{{ group.name | escape }}</h2>
                 <div class="tag-links">{{ links }}</div>
               </div>
             {% endif %}
@@ -33,28 +33,28 @@
     </div>
 
     <section id="tag-results" aria-labelledby="tag-heading" tabindex="-1">
-      <h3 id="tag-heading" aria-live="polite" aria-atomic="true">
+      <h2 id="tag-heading" aria-live="polite" aria-atomic="true">
         <strong>전체 글</strong>
         <a href="#tag-directory" hidden>전체 보기</a>
         <span>{{ entries.size }}편</span>
-      </h3>
+      </h2>
+      <p id="tag-message" role="status" hidden>해당 태그를 찾을 수 없어 전체 글을 표시합니다.</p>
       {% assign days = entries | group_by_exp: 'entry', 'entry.date | date: "%Y-%m-%d"' %}
       {% for day in days %}
         <div class="shelf">
-          <h4><time datetime="{{ day.name }}">{{ day.name | replace: '-', '.' }}</time></h4>
+          <h3><time datetime="{{ day.name }}">{{ day.name | replace: '-', '.' }}</time></h3>
           <ul>
             {% for entry in day.items %}
               <li data-tags="{{ entry.tags | jsonify | escape }}">
                 {% include _partials/story-link.html entry=entry %}
-                <noscript><small>{{ entry.tags | join: ' · ' | escape }}</small></noscript>
+                <small class="tag-fallback">{{ entry.tags | join: ' · ' | escape }}</small>
               </li>
             {% endfor %}
           </ul>
         </div>
       {% endfor %}
     </section>
-    <noscript><style>.tag-index .tag-directory-band { display: none; }</style></noscript>
-    <script src="{{ '/assets/js/src/tag-index.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/src/tag-index.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% else %}
     <div class="draft-band"><p>아직 태그가 달린 글이 없습니다.</p></div>
   {% endif %}

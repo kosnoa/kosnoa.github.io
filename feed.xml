@@ -1,17 +1,19 @@
 ---
 layout: null
+sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
+{% assign public_posts = site.posts | where_exp: "entry", "entry.hidden != true" %}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{{ site.title | xml_escape }}</title>
     <description>{{ site.description | xml_escape }}</description>
     <link>{{ '/' | absolute_url | xml_escape }}</link>
     <atom:link href="{{ site.rss | absolute_url | xml_escape }}" rel="self" type="application/rss+xml"/>
-    <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
+    {% if public_posts.size > 0 %}<pubDate>{{ public_posts.first.date | date_to_rfc822 }}</pubDate>{% endif %}
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
     <generator>Jekyll v{{ jekyll.version }}</generator>
-    {% for post in site.posts limit:30 %}
+    {% for post in public_posts limit:30 %}
       <item>
         <title>{{ post.title | xml_escape }}</title>
         <description>{{ post.content | xml_escape }}</description>

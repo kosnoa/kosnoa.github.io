@@ -4,8 +4,13 @@ language: ko
 sitemap: true
 title: "개발자용 이력서"
 updated: 2026-12-25
-description: 시험지 점검 도구, 공연 지도, 일본 아티스트 맞히기 게임, 공연 예매 가이드를 기획하고 테스트한 경험과 C++ 알고리즘 풀이를 담았습니다.
+description: 수학을 가르치며 시험지 점검 도구와 공연 기록 서비스 등 웹 앱 네 개를 기획하고 검증했습니다. C++로 알고리즘 문제를 풉니다.
+summary_title: 대표 작업
 resume_type: developer
 pdf_url: /resume/developer/Seungwoo_Ko_Developer_Resume.pdf
 pdf_file: Seungwoo_Ko_Developer_Resume.pdf
 ---
+
+- [Exam Check · 시험지 점검]({% post_url 2026-12-07-exam-check-development-experience %})
+- [Encore · 공연 지도와 결산]({% post_url 2026-12-19-encore %})
+- [C++ 알고리즘 풀이]({{ '/navigator/#problems' | relative_url }})

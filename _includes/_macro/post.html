@@ -6,9 +6,17 @@
 {% assign plain_chars = post.content | strip_html | strip_newlines | size %}
 {% assign read_minutes = plain_chars | divided_by: 480 | plus: 1 %}
 
+{% comment %}Older notes start with level-three sections. Keep their existing IDs and visual size.{% endcomment %}
+{% assign article_content = post.content %}
+{% assign heading_style = '' %}
+{% unless article_content contains '<h2' %}
+  {% assign article_content = article_content | replace: '<h3', '<h2' | replace: '</h3>', '</h2>' %}
+  {% assign heading_style = ' compact-headings' %}
+{% endunless %}
+
 {% assign has_toc = false %}
 {% if site.toc.enable and page.layout == 'post' %}
-  {% assign source = post.content %}
+  {% assign source = article_content %}
   {% assign class = 'outline' %}
   {% assign list_number = false %}
   {% include _helper/toc.html %}
@@ -37,11 +45,8 @@
       {% if post.categories.size > 0 and site.post_meta.categories %}
         <span class="post-category">
           {% for cat in post.categories %}
-            {% assign cat_url_encode = cat | url_encode | replace: '+', '%20' %}
             <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-              <a href="{{ '/category/#/' | relative_url | append: cat_url_encode }}" itemprop="url" rel="index">
-                <span itemprop="name">{{ cat | escape }}</span>
-              </a>
+              {% include _partials/category-link.html name=cat metadata=true %}
             </span>{% unless forloop.last %}<span class="article-meta-sep" aria-hidden="true"> / </span>{% endunless %}
           {% endfor %}
         </span>
@@ -80,15 +85,15 @@
 
   <div class="article-layout {% if has_toc %}article-layout--with-toc{% else %}article-layout--single{% endif %}">
     <div class="article-main">
-      <div class="post-body" itemprop="articleBody"{% if page.layout == 'post' and site.scroll_to_more %} id="{{ __.post.more }}"{% endif %}>
-        {% include _macro/post-content.html %}
+      <div class="post-body{{ heading_style }}" itemprop="articleBody"{% if page.layout == 'post' and site.scroll_to_more %} id="{{ __.post.more }}"{% endif %}>
+        {% include _macro/post-content.html content=article_content %}
       </div>
 
       {% if post.tags and post.tags.size != 0 %}
-        <div class="post-tags" aria-label="태그">
+        <div class="post-tags" role="group" aria-label="태그">
           {% for tag in post.tags %}
             {% assign tag_url_encode = tag | url_encode | replace: '+', '%20' %}
-            <a href="{{ '/tag/#/' | relative_url | append: tag_url_encode }}" rel="tag">#{{ tag | escape }}</a>
+            <a href="{{ site.menu.tags | relative_url }}#/{{ tag_url_encode }}" rel="tag">#{{ tag | escape }}</a>
           {% endfor %}
         </div>
       {% endif %}

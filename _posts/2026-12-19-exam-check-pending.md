@@ -1,6 +1,7 @@
 ---
 title: "답안지를 첨부하지 않았는데 전 문항이 누락됐다고 뜬다면"
 date: "2026-12-19 00:56:27 +0900"
+permalink: /개발/2026/12/18/exam-check-pending/
 project: Exam Check
 reading_order: 3
 categories:

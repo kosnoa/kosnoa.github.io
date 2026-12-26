@@ -41,7 +41,7 @@
   background: var(--canvas-soft);
 }
 
-.about-index section.shelf h3 {
+.about-index section.shelf h2 {
   display: block;
   margin: 0;
   padding: 2px 0 0;

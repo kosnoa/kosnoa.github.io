@@ -30,6 +30,8 @@
   document.querySelectorAll('[data-theme-option]').forEach((btn) => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.themeOption, true));
   });
+  const themeSwitch = document.querySelector('.theme-switch');
+  if (themeSwitch) themeSwitch.hidden = false;
 
   media.addEventListener('change', () => {
     if ((root.dataset.themePref || 'system') === 'system') {
@@ -47,48 +49,91 @@
   const menuBtn = document.getElementById('mobile-menu-toggle');
   const mobileMenu = document.getElementById('site-mobile-menu');
   if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!open));
-      mobileMenu.hidden = open;
+    const drawer = menuBtn.closest('details');
+    const mobileWidth = window.matchMedia('(max-width: 767px)');
+    function syncMenu() {
+      menuBtn.setAttribute('aria-expanded', String(drawer.open));
+      menuBtn.setAttribute('aria-label', drawer.open ? '메뉴 닫기' : '메뉴 열기');
+    }
+
+    function closeMenu() {
+      mobileMenu.scrollTop = 0;
+      drawer.open = false;
+    }
+
+    drawer.addEventListener('toggle', syncMenu);
+    drawer.classList.add('is-enhanced');
+    syncMenu();
+    mobileMenu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) closeMenu();
     });
+    function closeOutside(event) {
+      if (drawer.open && !drawer.contains(event.target)) closeMenu();
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    mobileWidth.addEventListener('change', closeMenu);
+    window.addEventListener('pageshow', closeMenu);
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
-        menuBtn.setAttribute('aria-expanded', 'false');
-        mobileMenu.hidden = true;
+      if (event.key === 'Escape' && drawer.open) {
+        closeMenu();
         menuBtn.focus();
       }
     });
   }
 
-  // Cmd/Ctrl + K search shortcut
-  document.addEventListener('keydown', (event) => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      const searchInput = document.getElementById('local-search-input');
-      if (searchInput) {
-        event.preventDefault();
-        searchInput.focus();
-        searchInput.select();
-        return;
-      }
-      const searchLink = document.querySelector('[data-search-shortcut]');
-      if (searchLink) {
-        event.preventDefault();
-        window.location.href = searchLink.href;
-      }
+  // Search and taxonomy pages store their state in the fragment.
+  const skip = document.querySelector('.home-skip');
+  const main = document.getElementById('main');
+  if (skip && main) {
+    skip.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      main.focus({ preventScroll: true });
+      main.scrollIntoView({ block: 'start' });
+    });
+  }
+
+  // Preserve native editing and IME shortcuts inside input fields.
+  const searchLinks = document.querySelectorAll('[data-search-shortcut]');
+  const apple = /mac|iphone|ipad|ipod/i.test(navigator.userAgentData?.platform || navigator.platform);
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+        event.altKey || event.shiftKey || !(event.metaKey || event.ctrlKey) ||
+        event.key.toLowerCase() !== 'k' || event.target.isContentEditable ||
+        event.target.matches?.('input, textarea, select')) return;
+    const input = document.getElementById('local-search-input');
+    if (input && input.getClientRects().length) {
+      event.preventDefault();
+      input.focus();
+      input.select();
+    } else if (!input && searchLinks.length) {
+      event.preventDefault();
+      window.location.href = searchLinks[0].href;
     }
+  });
+  searchLinks.forEach(link => {
+    const key = link.querySelector('kbd');
+    key.textContent = apple ? '⌘K' : 'Ctrl+K';
+    key.hidden = false;
+    link.setAttribute('aria-keyshortcuts', 'Meta+K Control+K');
   });
 
   // Back to top button
   const b2t = document.getElementById('back-to-top');
   if (b2t) {
     const toggleB2T = () => {
-      b2t.classList.toggle('is-visible', window.scrollY > 360);
+      const visible = window.scrollY > 360;
+      b2t.classList.toggle('is-visible', visible);
+      b2t.disabled = !visible;
     };
     window.addEventListener('scroll', toggleB2T, { passive: true });
     toggleB2T();
     b2t.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const brand = document.querySelector('.site-brand');
+      if (brand) brand.focus({ preventScroll: true });
+      // CSS scroll-behavior respects prefers-reduced-motion.
+      window.scrollTo({ top: 0, behavior: 'auto' });
     });
   }
 
@@ -118,32 +163,46 @@
       }
     }
 
-    const codeCell = wrapper.querySelector('td.code pre, pre.highlight, pre');
-    if (!codeCell) return;
+    // The line-number gutter precedes the code in document order.
+    const codeCell = wrapper.querySelector('td.code pre') ||
+      wrapper.querySelector('pre.highlight') || wrapper.querySelector('pre');
+    if (!codeCell || codeCell.closest('.gutter')) return;
 
     const bar = document.createElement('div');
     bar.className = 'code-window-bar';
     bar.innerHTML =
       '<div class="code-window-meta">' +
         '<span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
-        '<span class="code-lang">' + (lang || 'CODE') + '</span>' +
+        '<span class="code-lang"></span>' +
       '</div>' +
+      '<span class="code-copy-status" role="status"></span>' +
       '<button type="button" class="code-copy-btn" aria-label="코드 복사">복사</button>';
 
+    bar.querySelector('.code-lang').textContent = lang || 'CODE';
     const copyBtn = bar.querySelector('.code-copy-btn');
+    const copyStatus = bar.querySelector('.code-copy-status');
+    let clearStatus;
     copyBtn.addEventListener('click', async () => {
-      const text = codeCell.innerText.replace(/\n$/, '');
+      clearTimeout(clearStatus);
+      copyStatus.textContent = '';
+      copyBtn.classList.remove('is-copied');
       try {
-        await navigator.clipboard.writeText(text);
-        copyBtn.textContent = '복사됨 ✓';
+        await navigator.clipboard.writeText(codeCell.textContent.replace(/\n$/, ''));
+        copyStatus.textContent = '복사됨 ✓';
         copyBtn.classList.add('is-copied');
-        setTimeout(() => {
-          copyBtn.textContent = '복사';
+        clearStatus = setTimeout(() => {
+          copyStatus.textContent = '';
           copyBtn.classList.remove('is-copied');
-        }, 1500);
+        }, 2500);
       } catch {
-        copyBtn.textContent = '복사 실패';
-        setTimeout(() => { copyBtn.textContent = '복사'; }, 1500);
+        const range = document.createRange();
+        range.selectNodeContents(codeCell);
+        const last = document.createTreeWalker(codeCell, NodeFilter.SHOW_TEXT).lastChild();
+        if (last?.data.endsWith('\n')) range.setEnd(last, last.length - 1);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyStatus.textContent = '선택한 코드를 직접 복사해 주세요.';
       }
     });
 
@@ -180,10 +239,23 @@
             break;
           }
         }
+        const scroller = document.scrollingElement;
+        if (scroller && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1) {
+          // Several anchors can share the same final scroll position on tall screens.
+          const target = headings.find((item) => item.el.matches(':target'));
+          const inset = target ? parseFloat(getComputedStyle(target.el).scrollMarginTop) || 0 : 0;
+          if (target && target.el.getBoundingClientRect().top >= inset - 1) {
+            current = target.link;
+          } else if (scroller.scrollTop > 0) {
+            current = headings[headings.length - 1].link;
+          }
+        }
         setActive(current);
       };
 
       window.addEventListener('scroll', updateToc, { passive: true });
+      window.addEventListener('resize', updateToc);
+      window.addEventListener('hashchange', updateToc);
       updateToc();
     }
   }

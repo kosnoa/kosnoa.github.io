@@ -1,0 +1,7 @@
+{% if include.name == 'BOJ' %}
+  {% assign destination = site.menu.categories | relative_url | append: '#problems' %}
+{% else %}
+  {% assign slug = include.name | url_encode | replace: '+', '%20' %}
+  {% assign destination = '/category/#/' | relative_url | append: slug %}
+{% endif %}
+<a href="{{ destination }}"{% if include.metadata %} itemprop="url" rel="index"{% endif %}><span{% if include.metadata %} itemprop="name"{% endif %}>{{ include.name | escape }}</span></a>

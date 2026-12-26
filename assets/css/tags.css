@@ -34,7 +34,7 @@
   border-bottom: 0;
 }
 
-.tag-directory h3 {
+.tag-directory h2 {
   display: block;
   margin: 0;
   padding: 0;
@@ -99,7 +99,8 @@
   clip-path: inset(50%);
 }
 
-.tag-index [hidden] {
+.tag-index [hidden],
+.is-filterable .tag-fallback {
   display: none;
 }
 

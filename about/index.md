@@ -24,7 +24,7 @@ excerpt: 이음학교에서 미적분과 물리를 가르치고 있어요. 일�
 
 <section class="shelf" aria-labelledby="projects" markdown="1">
 
-### 요즘 만드는 것들 {#projects}
+## 요즘 만드는 것들 {#projects}
 
 [DARE?](https://dare-jpop.vercel.app/)는 한국에서 공연한 일본 아티스트를 다섯 번 안에 맞히는 게임이에요. 만들면서 [후보를 어디까지 줄일지]({% post_url 2026-12-19-dare-jpop %}) 꽤 고민했어요. 힌트를 보고 직접 한 팀씩 지워 가는 재미는 남겨 두고 싶었거든요.
 
@@ -34,7 +34,7 @@ excerpt: 이음학교에서 미적분과 물리를 가르치고 있어요. 일�
 
 <section class="shelf" aria-labelledby="teaching" markdown="1">
 
-### 컴퓨터 수업 {#teaching}
+## 컴퓨터 수업 {#teaching}
 
 지금 학교에 오기 전에는 컴퓨터를 가르쳤어요. 초등학생들과는 스크래치로 블록을 맞추고, 중고등학생들과는 파이썬으로 코드를 짰고요.
 
@@ -42,7 +42,7 @@ excerpt: 이음학교에서 미적분과 물리를 가르치고 있어요. 일�
 
 <section class="shelf" aria-labelledby="baekjoon" markdown="1">
 
-### 백준 풀이 {#baekjoon}
+## 백준 풀이 {#baekjoon}
 
 제가 백준 문제를 풀 때는 주로 C++을 써요. 정수론 문제도 꽤 좋아하는데, [예전 글]({{ site.menu.archives | relative_url }})을 쭉 보니 온통 DFS랑 BFS 얘기네요. 블로그에 안 올린 풀이도 [깃허브](https://github.com/kosnoa/Baekjoon){:aria-label="깃허브 백준 풀이 저장소"}에 모아 뒀어요.
 

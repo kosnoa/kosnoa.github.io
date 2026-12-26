@@ -54,7 +54,7 @@
   text-underline-offset: 4px;
 }
 
-.latest-index h3 {
+.latest-index h2 {
   display: block;
   margin: 0;
   padding: 0;
@@ -106,7 +106,7 @@
     margin-left: auto;
   }
 
-  .latest-index h3 {
+  .latest-index h2 {
     font-size: 16px;
   }
 }

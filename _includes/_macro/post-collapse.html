@@ -1,29 +1,30 @@
 {% comment %} post-collapse(post) {% endcomment %}
-  <article class="post post-type-{{ post.type | default: 'normal' }}" itemscope itemtype="http://schema.org/Article" {% if route %}route="{{ route }}"{% endif %}>
+  <article class="post post-type-{{ post.type | default: 'normal' }}" itemscope itemtype="http://schema.org/Article"
+           {% if include.field %}data-groups="{{ post[include.field] | jsonify | escape }}"{% endif %}>
     <header class="post-header">
 
-      <{% if site.seo %}h3{% else %}h2{% endif %} class="post-title">
+      <h2 class="post-title">
         {% if post.link %}{% comment %} Link posts {% endcomment %}
-          <a class="post-title-link post-title-link-external" target="_blank" href="{{ post.link }}" itemprop="url">
-            {{ post.title | default: post.link }}
-            <i class="fa fa-external-link"></i>
+          <a class="post-title-link post-title-link-external" target="_blank" rel="noopener" href="{{ post.link | escape }}" itemprop="url">
+            {{ post.title | default: post.link | escape }}
+            <i class="fa fa-external-link" aria-hidden="true"></i>
           </a>
         {% else %}
             <a class="post-title-link" href="{{ post.url | relative_url }}" itemprop="url">
               {% if post.type == 'picture' %}
                 {{ post.content }}
               {% else %}
-                <span itemprop="name">{{ post.title | default: __.post.untitled }}</span>
+                <span itemprop="name">{% if post.problem %}{{ post.problem | escape }} · {% endif %}{{ post.title | default: __.post.untitled | escape }}</span>
               {% endif %}
             </a>
         {% endif %}
-      </{% if site.seo %}h3{% else %}h2{% endif %}>
+      </h2>
 
       <div class="post-meta">
         <time class="post-time" itemprop="dateCreated"
               datetime="{{ post.date | date_to_xmlschema }}"
               content="{{ post.date | date: site.date_format }}" >
-          {{ post.date | date: '%m-%d' }}
+          {{ post.date | date: '%Y.%m.%d' }}
         </time>
       </div>
 

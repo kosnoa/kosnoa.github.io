@@ -19,9 +19,6 @@
     <link rel="stylesheet" href="{{ '/assets/css/subscribe.css' | relative_url }}?v={{ asset_v }}">
   {% endif %}
 {% endif %}
-<noscript>
-  <style>
-    .site-mobile-menu[hidden] { display: block; }
-    #mobile-menu-toggle, .theme-switch, .back-to-top { display: none; }
-  </style>
-</noscript>
+{% if page.layout == 'resume' %}
+  <noscript><style>#resume-preview { display: none; }</style></noscript>
+{% endif %}

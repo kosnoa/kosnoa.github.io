@@ -91,7 +91,7 @@
   margin-bottom: 20px;
 }
 
-.home-section-head h3 {
+.home-section-head h2 {
   display: block;
   margin: 0;
   padding: 0;
@@ -167,7 +167,7 @@
   margin-top: 3px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .project-card p {
@@ -256,7 +256,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.home-reading h4 {
+.home-reading h3 {
   margin: 0;
   padding: 0;
   font-family: var(--font-sans);

@@ -1,7 +1,7 @@
 {% if site.highlight.line_number %}
-  {% assign source = post.content %}
+  {% assign source = include.content %}
   {% include _helper/lineno.html %}
   {{ lineno }}
 {% else %}
-  {{ post.content }}
+  {{ include.content }}
 {% endif %}

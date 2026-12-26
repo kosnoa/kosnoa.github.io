@@ -13,29 +13,42 @@ layout: layout
       <a href="{{ '/resume/education/' | relative_url }}"{% if page.resume_type == 'education' %} aria-current="page"{% endif %}><i class="fa fa-graduation-cap" aria-hidden="true"></i>교육용</a>
     </nav>
 
+    <section class="resume-summary" aria-labelledby="resume-summary-heading">
+      <h2 id="resume-summary-heading">{{ page.summary_title | escape }}</h2>
+      {{ content }}
+    </section>
+
     <section aria-label="{{ page.title | escape }} 미리보기">
       <div class="resume-meta">
-        <strong>영문 PDF</strong>
+        <h2>영문 PDF</h2>
         <time datetime="{{ page.updated | date: '%F' }}">{{ page.updated | date: '%Y. %m. %d.' }} 수정</time>
-        <a id="resume-pdf" href="{{ page.pdf_url | relative_url }}" target="_blank" rel="noopener"
-           aria-label="{{ page.title | escape }} 영문 PDF 원본 열기 (새 창)">원본 열기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
-        <a href="{{ page.pdf_url | relative_url }}" download="{{ page.pdf_file | escape }}">PDF 다운로드</a>
-      </div>
-      <div id="resume-zoom" class="resume-zoom" role="group" aria-label="이력서 확대 및 축소" hidden>
-        <button id="resume-zoom-out" type="button" aria-label="이력서 축소" aria-controls="resume-viewer">−</button>
-        <output id="resume-zoom-level" aria-live="polite" aria-atomic="true">100%</output>
-        <button id="resume-zoom-in" type="button" aria-label="이력서 확대" aria-controls="resume-viewer">+</button>
-        <button id="resume-zoom-fit" type="button" aria-controls="resume-viewer">화면 맞춤</button>
-      </div>
-      <p id="resume-viewer-help" class="resume-viewer-help" hidden></p>
-      <p id="resume-viewer-status" class="resume-viewer-status" role="status" hidden>PDF를 불러오는 중입니다.</p>
-      <div class="resume-viewer-frame">
-        <div id="resume-viewer" class="resume-viewer" data-title="{{ page.title | escape }}" role="region"
-             aria-label="{{ page.title | escape }} 문서" aria-describedby="resume-viewer-help" tabindex="0" hidden>
-          <div id="resume-pages" class="resume-pages"></div>
+        <div class="resume-actions">
+          <a id="resume-pdf" href="{{ page.pdf_url | relative_url }}" target="_blank" rel="noopener"
+             aria-label="원본 열기 · {{ page.title | escape }} 영문 PDF (새 창)">원본 열기 <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          <a href="{{ page.pdf_url | relative_url }}" download="{{ page.pdf_file | escape }}">PDF 다운로드 <i class="fa fa-download" aria-hidden="true"></i></a>
         </div>
       </div>
-      <noscript><p class="resume-viewer-status">‘원본 열기’를 눌러 PDF를 확인해 주세요.</p></noscript>
+      <div id="resume-preview">
+        <div id="resume-zoom" class="resume-zoom" role="group" aria-label="이력서 확대 및 축소">
+          <button id="resume-zoom-out" type="button" aria-label="이력서 축소" aria-controls="resume-viewer">−</button>
+          <output id="resume-zoom-level" aria-live="polite" aria-atomic="true">100%</output>
+          <button id="resume-zoom-in" type="button" aria-label="이력서 확대" aria-controls="resume-viewer">+</button>
+          <button id="resume-zoom-fit" type="button" aria-controls="resume-viewer">크게 읽기</button>
+        </div>
+        <p id="resume-viewer-help" class="resume-viewer-help">확대한 문서는 좌우로 밀어 볼 수 있습니다.</p>
+        <div class="resume-viewer-frame">
+          <div id="resume-viewer" class="resume-viewer" role="region" tabindex="0"
+               aria-label="{{ page.title | escape }} 문서" aria-describedby="resume-viewer-help" hidden>
+            <div id="resume-pages" class="resume-pages" lang="en"></div>
+          </div>
+          <div class="resume-feedback">
+            <p id="resume-viewer-status" role="status">미리보기가 나타나지 않으면 위의 ‘원본 열기’를 이용해 주세요.</p>
+            <button id="resume-retry" type="button" hidden>다시 시도</button>
+            <a id="resume-alternative" href="{{ site.menu.about | relative_url }}" hidden>자기소개 보기</a>
+          </div>
+        </div>
+      </div>
+      <noscript><p>‘원본 열기’를 눌러 PDF를 확인해 주세요.</p></noscript>
     </section>
 
     <nav class="browse" aria-label="관련 페이지">

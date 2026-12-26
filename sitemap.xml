@@ -1,32 +1,21 @@
 ---
-sitemap:
-    priority: 1.0
-    changefreq: weekly
+layout: null
+sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {% for post in site.posts %}
-  <url>
-    <loc>{{ site.url }}{{ post.url }}</loc>
-    {% if post.lastmod == null %}
-      <lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod>
-    {% else %}
-      <lastmod>{{ post.lastmod | date: "%Y-%m-%d" }}</lastmod>
-    {% endif %}
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  {% endfor %}
-
-  {% for page in site.pages %}
-    {% if page.sitemap != null and page.sitemap != empty %}
+    {% if post.hidden or post.sitemap == false %}{% continue %}{% endif %}
     <url>
-      <loc>{{ site.url }}{{ page.url }}</loc>
-      <changefreq>daily</changefreq>
-      <priority>1.0</priority>
+      <loc>{{ post.url | absolute_url | xml_escape }}</loc>
+      <lastmod>{{ post.lastmod | default: post.date | date: '%Y-%m-%d' }}</lastmod>
     </url>
+  {% endfor %}
+  {% for entry in site.pages %}
+    {% if entry.hidden or entry.sitemap == false or entry.redirect_to %}{% continue %}{% endif %}
+    {% comment %}Only canonical HTML layouts. Hash routers, data and redirects are not destinations.{% endcomment %}
+    {% if entry.layout == 'index' or entry.sitemap == true or entry.layout == 'page' and entry.type %}
+      <url><loc>{{ entry.url | absolute_url | xml_escape }}</loc></url>
     {% endif %}
   {% endfor %}
-
 </urlset>

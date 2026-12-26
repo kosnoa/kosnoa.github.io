@@ -3,11 +3,12 @@
   {% assign mid_size = 1 %}
   {% assign current = paginator.page | default: 1 %}
   {% assign first_path = '/blog/' | relative_url %}
+  {% assign page_pattern = site.paginate_path | append: '/' | replace: '//', '/' | relative_url %}
   {% capture current_page %}
     <span class="page-number current" aria-current="page">{{ current }}</span>
   {% endcapture %}
   {% if paginator.previous_page %}
-    {% assign prev_path = paginator.previous_page_path | relative_url %}
+    {% assign prev_path = page_pattern | replace: ':num', paginator.previous_page %}
     {% if paginator.previous_page == 1 %}{% assign prev_path = first_path %}{% endif %}
     <a class="extend prev" rel="prev" aria-label="이전 페이지" href="{{ prev_path }}">{{ prev_text }}</a>
   {% endif %}
@@ -32,11 +33,11 @@
   {% assign space_html = '<span class="space">&hellip;</span>' %}
 
   {% for i in (1..left_end) %}
-    {% assign href = site.paginate_path | relative_url | replace: '//', '/' | replace: ':num', i %}
+    {% assign href = page_pattern | replace: ':num', i %}
     {% if i == 1 %}
       {% assign href = first_path %}
     {% endif %}
-    <a class="page-number" href="{{ href }}">{{ i }}</a>
+    <a class="page-number" aria-label="{{ i }} 페이지로 이동" href="{{ href }}">{{ i }}</a>
   {% endfor %}
 
   {% assign current_minus_end_size_minus_mid_size = current | minus: end_size | minus: mid_size %}
@@ -47,14 +48,14 @@
   {% assign current_minus_one = current | minus: 1 %}
   {% if left_mid > left_end %}
     {% for i in (left_mid..current_minus_one) %}
-      <a class="page-number" href="{{ site.paginate_path | relative_url | replace: '//', '/' | replace: ':num', i }}">{{ i }}</a>
+      <a class="page-number" aria-label="{{ i }} 페이지로 이동" href="{{ page_pattern | replace: ':num', i }}">{{ i }}</a>
     {% endfor %}
   {% endif %}
   {{ current_page }}
 
   {% if right_mid < right_end %}
     {% for i in (current_plus_one..right_mid) %}
-      <a class="page-number" href="{{ site.paginate_path | relative_url | replace: '//', '/' | replace: ':num', i }}">{{ i }}</a>
+      <a class="page-number" aria-label="{{ i }} 페이지로 이동" href="{{ page_pattern | replace: ':num', i }}">{{ i }}</a>
     {% endfor %}
   {% endif %}
 
@@ -64,12 +65,12 @@
   {% endif %}
 
   {% for i in (right_end..total) %}
-    <a class="page-number" href="{{ site.paginate_path | relative_url | replace: '//', '/' | replace: ':num', i }}">{{ i }}</a>
+    <a class="page-number" aria-label="{{ i }} 페이지로 이동" href="{{ page_pattern | replace: ':num', i }}">{{ i }}</a>
   {% endfor %}
 
   {% if current < total %}
-    {% assign next_path = site.paginate_path | replace: ':num', '2' %}
-    <a class="extend next" rel="next" aria-label="다음 페이지" href="{{ paginator.next_page_path | default: next_path | relative_url }}">{{ next_text }}</a>
+    {% assign next_number = current | plus: 1 %}
+    <a class="extend next" rel="next" aria-label="다음 페이지" href="{{ page_pattern | replace: ':num', next_number }}">{{ next_text }}</a>
   {% endif %}
 {% endcapture %}
 {% assign pagination_links = pagination_links | normalize_whitespace %}

@@ -14,7 +14,7 @@
     {% assign type = 'website' %}
   {% endif %}
 
-  {% assign url = page.url | absolute_url %}
+  {% assign url = page.canonical_path | default: page.url | replace: 'index.html', '' | absolute_url %}
   {% assign og_title = page.title | default: site.title %}
   {% if page.layout == 'index' and paginator.page > 1 %}
     {% comment %}Later pages inherit the home front matter from jekyll-paginate.{% endcomment %}
@@ -23,30 +23,31 @@
     {% assign description = blog.description %}
   {% endif %}
   {% assign site_name = site.title %}
-  {% assign language = page.language | default: site.language %}
+  {% assign language = page_language | replace: '-', '_' %}
+  {% if language == 'ko' %}{% assign language = 'ko_KR' %}{% endif %}
   {% assign updated = page.updated %}
   {% assign twitter_card = 'summary' %}
 
   {% if description %}
-    {% assign description = description | strip_html | strip |
-                            replace: '<', '&lt;' |
-                            replace: '>', '&gt;' |
-                            replace: '&', '&amp;' |
-                            replace: '"', '&quot;' |
-                            replace: "'", '&apos;' |
-                            replace: '\n', ' ' %}
+    {% assign description = description | strip_html | normalize_whitespace | escape_once %}
   {% endif %}
 
-  {% if images.size == 0 and page_content %}
+  {% if images.size == 0 and page.image %}
+    {% assign images = images | push: page.image %}
+  {% elsif images.size == 0 and page_content %}
     {% assign imgs = page_content | strip | split: '<img' | shift %}
     {% for img in imgs %}
-      {% assign tmp = img | strip | split: 'src=' | shfit %}
-      {% assign tmp = tmp | strip | split: '\"' | shift %}
-      {% assign image = tmp[0] | strip %}
-      {% if image %}
-        {% assign images = images | push: image %}
-      {% endif %}
+      {% assign image_tag = img | split: '>' | first %}
+      {% if image_tag contains 'class="emoji"' %}{% continue %}{% endif %}
+      {% unless image_tag contains 'src="' %}{% continue %}{% endunless %}
+      {% assign image = image_tag | split: 'src="' | last | split: '"' | first %}
+      {% assign images = images | push: image %}
+      {% break %}
     {% endfor %}
+  {% endif %}
+
+  {% if images.size == 0 and site.avatar %}
+    {% assign images = images | push: site.avatar %}
   {% endif %}
 
   {% if description %}
@@ -61,7 +62,7 @@
 
   <meta property="og:type" content="{{ type | xml_escape }}"><!--newline-->
   <meta property="og:title" content="{{ og_title | xml_escape }}"><!--newline-->
-  <meta property="og:url" content="{{ url }}"><!--newline-->
+  <meta property="og:url" content="{{ url | xml_escape }}"><!--newline-->
   <meta property="og:site_name" content="{{ site_name | xml_escape }}"><!--newline-->
 
   {% if description %}
@@ -70,12 +71,12 @@
   {% endif %}
 
   {% if language %}
-    <meta property="og:locale" content="{{ language }}">
+    <meta property="og:locale" content="{{ language | xml_escape }}">
     <!--newline-->
   {% endif %}
 
   {% for image in images %}
-    <meta property="og:image" content="{{ image }}">
+    <meta property="og:image" content="{{ image | absolute_url | xml_escape }}">
     <!--newline-->
   {% endfor %}
 
@@ -93,7 +94,7 @@
   {% endif %}
 
   {% if images.size != 0 %}
-    <meta name="twitter:image" content="{{ images[0] }}">
+    <meta name="twitter:image" content="{{ images[0] | absolute_url | xml_escape }}">
     <!--newline-->
   {% endif %}
 

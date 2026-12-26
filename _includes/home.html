@@ -6,10 +6,10 @@
       <p class="home-hero-lead">{{ page.description | escape }}</p>
       <div class="home-hero-actions">
         <a href="#projects" class="draft-pill-primary">프로젝트 보기</a>
-        <a href="{{ site.menu.search | relative_url }}" class="draft-pill-secondary">
+        <a href="{{ site.menu.search | relative_url }}" class="draft-pill-secondary" data-search-shortcut>
           <i class="fa fa-search" aria-hidden="true"></i>
           <span>글 검색</span>
-          <span class="font-mono" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);">⌘K</span>
+          <kbd aria-hidden="true" hidden></kbd>
         </a>
         <nav class="home-hero-links" aria-label="바로가기">
           <a href="{{ '/blog/' | relative_url }}"><i class="fa fa-book" aria-hidden="true"></i>글 둘러보기</a>
@@ -22,7 +22,7 @@
     <section id="projects" aria-labelledby="projects-title" tabindex="-1">
       <span class="draft-eyebrow">01 / PROJECTS</span>
       <div class="home-section-head">
-        <h3 id="projects-title">프로젝트.</h3>
+        <h2 id="projects-title">프로젝트.</h2>
         <a class="home-section-more" href="{{ site.menu.categories | relative_url }}#projects">개발기 모아보기 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
       </div>
       <div class="home-projects-frame">
@@ -30,7 +30,7 @@
           <article class="project-card">
             <div class="project-stage">
               <div>
-                <h4 class="project-stage-title" lang="en">DARE?</h4>
+                <h3 class="project-stage-title" lang="en">DARE?</h3>
                 <div class="project-stage-hint">3명 ↑ · 6명 ↓ → 4–5인조</div>
               </div>
               <span class="draft-badge draft-badge--accent" lang="en">Game</span>
@@ -46,7 +46,7 @@
           <article class="project-card">
             <div class="project-stage">
               <div>
-                <h4 class="project-stage-title" lang="en">Encore</h4>
+                <h3 class="project-stage-title" lang="en">Encore</h3>
                 <div class="project-stage-hint">공연장 지도 · 연도별 결산</div>
               </div>
               <span class="draft-badge draft-badge--secondary" lang="en">Map</span>
@@ -79,12 +79,12 @@
               {% endif %}
             </div>
             <div>
-              <h4>
+              <h3>
                 <a class="story" href="{{ entry.url | relative_url | escape }}" lang="{{ item.lang | default: 'ko' }}">
                   <span class="story-name">{{ entry.title | escape }}</span>
                   {% if item.source %}<i class="fa fa-external-link" aria-hidden="true"></i>{% endif %}
                 </a>
-              </h4>
+              </h3>
               <p>{{ item.reason | escape }}</p>
             </div>
           </li>
@@ -96,7 +96,7 @@
       <section id="writing" aria-labelledby="writing-title" tabindex="-1">
         <span class="draft-eyebrow draft-eyebrow--secondary">02 / SELECTED WRITING</span>
         <div class="home-section-head">
-          <h3 id="writing-title">추천 글.</h3>
+          <h2 id="writing-title">추천 글.</h2>
           <a class="home-section-more" href="{{ '/blog/' | relative_url }}">최신 글 전체 <i class="fa fa-angle-right" aria-hidden="true"></i></a>
         </div>
         <ul class="home-reading">{{ recommendations }}</ul>

@@ -13,7 +13,10 @@ excerpt: 새 글을 RSS 리더에서 받아보세요.
           <i class="fa fa-rss" aria-hidden="true"></i>
           <textarea id="feed-address" rows="1" aria-label="RSS 피드 주소" readonly spellcheck="false">{{ site.rss | absolute_url | escape }}</textarea>
         </label>
-        <button id="copy-feed" type="button" hidden><i class="fa fa-copy" aria-hidden="true"></i>주소 복사</button>
+        <div class="feed-actions">
+          <button id="copy-feed" type="button" hidden><i class="fa fa-copy" aria-hidden="true"></i>주소 복사</button>
+          <a href="{{ site.rss | relative_url }}">피드 열기 <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
         <p role="status" id="copy-status">리더에서 ‘구독 추가’를 누르고 위 주소를 붙여 넣으세요.</p>
       </div>
     </div>
@@ -22,11 +25,11 @@ excerpt: 새 글을 RSS 리더에서 받아보세요.
   {% assign recent = site.posts | where_exp: 'entry', 'entry.hidden != true' | slice: 0, 3 %}
   {% if recent.size > 0 %}
     <section aria-labelledby="feed-preview">
-      <h3 id="feed-preview">피드 미리보기 <span>최근 {{ recent.size }}편</span></h3>
+      <h2 id="feed-preview">피드 미리보기 <span>최근 {{ recent.size }}편</span></h2>
       {% assign days = recent | group_by_exp: 'entry', 'entry.date | date: "%Y-%m-%d"' %}
       {% for day in days %}
         <div class="shelf">
-          <h4><time datetime="{{ day.name }}">{{ day.name | replace: '-', '.' }}</time></h4>
+          <h3><time datetime="{{ day.name }}">{{ day.name | replace: '-', '.' }}</time></h3>
           <ul>
             {% for entry in day.items %}
               <li>{% include _partials/story-link.html entry=entry %}</li>
@@ -53,7 +56,6 @@ excerpt: 새 글을 RSS 리더에서 받아보세요.
   address.addEventListener('click', () => requestAnimationFrame(() => {
     if (document.activeElement === address) address.select();
   }));
-  button.hidden = false;
   button.addEventListener('click', async function () {
     try {
       await navigator.clipboard.writeText(address.value);
@@ -66,5 +68,6 @@ excerpt: 새 글을 RSS 리더에서 받아보세요.
       status.classList.remove('copied');
     }
   });
+  button.hidden = false;
 }());
 </script>

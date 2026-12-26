@@ -51,11 +51,27 @@
   overflow-wrap: anywhere;
 }
 
+.feed-actions {
+  display: flex;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+}
+
+.feed-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .feed-controls button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border: 0;
   border-radius: var(--radius-pill);
@@ -94,9 +110,5 @@
 @media (max-width: 639px) {
   .feed-controls {
     grid-template-columns: 1fr;
-  }
-
-  .feed-controls button {
-    justify-self: start;
   }
 }

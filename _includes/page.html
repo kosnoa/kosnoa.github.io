@@ -1,23 +1,30 @@
+{% comment %}Pages renders bare Markdown (including READMEs) with its own heading intact.{% endcomment %}
+{% if page.type == nil and content contains '<h1' %}
+  {% assign heading = content | split: '</h1>' | first | append: '</h1>' %}
+  <article id="posts" class="draft-band repository-document">
+    {{ heading }}
+    {{ content | remove_first: heading | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' }}
+  </article>
+{% else %}
 <div id="posts" class="posts-expand">
-{% include _partials/page-header.html %}
+  {% include _partials/page-header.html %}
   {% comment %}The legacy category list is separate from the topic index at /navigator/.{% endcomment %}
   {% if page.type == 'categories' %}
+    {% include _helper/list_categories.html %}
     <div class="category-all-page">
       <div class="category-all-title">
-          {% if site.categories.size == 0 %}
-            {{ __.counter.categories.zero }}
-          {% elsif site.categories.size == 1 %}
-            {{ __.counter.categories.one }}
-          {% else %}
-            {{ __.counter.categories.other | replace: '%d', site.categories.size }}
-          {% endif %}
+        카테고리 {{ category_count }}개
       </div>
       <div class="category-all">
-        {% include _helper/list_categories.html %}
         {{ list_categories }}
       </div>
+      <nav class="collection-links" aria-label="다른 분류 방법">
+        <a href="{{ site.menu.categories | relative_url }}">주제별 글</a>
+        <a href="{{ site.menu.tags | relative_url }}">태그별 글</a>
+      </nav>
     </div>
   {% else %}
     {{ content }}
   {% endif %}
 </div>
+{% endif %}

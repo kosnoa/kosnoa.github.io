@@ -49,7 +49,7 @@
       <a href="#{{ key }}" id="jump-{{ key }}"><i class="fa fa-{{ topic.icon | default: 'folder-open-o' }}" aria-hidden="true"></i>{{ topic.name | escape }}</a>
     {% endcapture %}
     <section id="{{ key }}" tabindex="-1" aria-labelledby="title-{{ key }}">
-      <h3 id="title-{{ key }}">{{ topic.name | escape }} <span>{{ entries.size }}편</span></h3>
+      <h2 id="title-{{ key }}">{{ topic.name | escape }} <span>{{ entries.size }}편</span></h2>
       {% for shelf in shelves %}
         <div class="shelf">
           {% assign label = shelf.name %}
@@ -57,7 +57,7 @@
             {% assign label = page.algorithms[shelf.name] | default: shelf.name %}
           {% endif %}
           {% if label and label != '' %}
-            <h4>{{ label | escape }}</h4>
+            <h3>{{ label | escape }}</h3>
           {% endif %}
           <ul>
             {% for entry in shelf.items %}

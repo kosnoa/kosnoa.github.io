@@ -1,0 +1,120 @@
+// Run against a local Jekyll server. The Playwright module and Chrome are test-only.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { chromium } = require('playwright');
+
+const origin = new URL(process.argv[2] || 'http://127.0.0.1:4000');
+assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(origin.hostname), 'Use a local build');
+const mobile = { width: 390, height: 844 };
+const desktop = { width: 1440, height: 1200 };
+
+async function test(browser) {
+  const errors = [];
+  const context = await browser.newContext({
+    baseURL: origin.origin, viewport: mobile, reducedMotion: 'reduce', hasTouch: true
+  });
+  await context.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.hostname === 'www.googletagmanager.com') errors.push('Analytics on a local host');
+    return url.origin === origin.origin ? route.continue() : route.abort();
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(8000);
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: {
+      writeText: async text => {
+        if (window.denyCopy) throw new Error('Denied');
+        window.copied = text;
+      }
+    } });
+  });
+
+  await page.goto('/');
+  await page.tap('#mobile-menu-toggle');
+  await page.tap('#site-mobile-menu a[href="/#projects"]');
+  await page.waitForSelector('#projects:target');
+  assert.equal(await page.isVisible('#site-mobile-menu'), false);
+  assert.ok(await page.evaluate(() =>
+    document.querySelector('#projects-title').getBoundingClientRect().top >=
+    document.querySelector('#header').getBoundingClientRect().bottom));
+
+  await page.goto('/search/#q=C++');
+  await page.waitForFunction(() => document.querySelector('#search-heading span').textContent.endsWith('편'));
+  assert.equal(await page.inputValue('#local-search-input'), 'C++');
+  const results = page.locator('#search-results a.story');
+  const before = [page.url(), await results.count()];
+  assert.ok(before[1] > 0);
+  await page.focus('.home-skip');
+  await page.keyboard.press('Enter');
+  assert.deepEqual([page.url(), await results.count()], before);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
+  await page.fill('#local-search-input', '소수경로');
+  assert.ok((await results.first().getAttribute('href')).includes('BOJ_1963'));
+
+  await page.route('**/search.xml', route => route.fulfill({ status: 503, body: '' }));
+  await page.reload();
+  await page.waitForSelector('#search-error');
+  await page.fill('#local-search-input', '큐');
+  await page.unroute('**/search.xml');
+  await page.click('#search-error button');
+  await page.waitForSelector('#search-results .match-text');
+  assert.equal(await page.inputValue('#local-search-input'), '큐');
+
+  await page.goto('/tag/#/C++');
+  const links = page.locator('.posts-collapse article a.post-title-link');
+  const raw = await links.allTextContents();
+  assert.ok(raw.length > 0);
+  await page.goto('/tag/#/C%2B%2B');
+  assert.deepEqual(await links.allTextContents(), raw);
+  await page.goto('/tag/#/%E0%A4%A');
+  await page.waitForSelector('#collection-message:not(:empty)');
+  assert.ok(await page.isVisible('#collection-directory'));
+
+  await page.goto('/algorithm/c++/2023/01/08/BFS_(Breadth-First-Search)/');
+  const source = fs.readFileSync('_posts/2023-01-08-BFS_(Breadth-First-Search).md', 'utf8');
+  const expected = source.replace(/\r\n/g, '\n').match(/\x60{3}cpp\n([\s\S]*?)\n\x60{3}/)[1];
+  await page.click('.code-copy-btn');
+  assert.equal(await page.evaluate(() => window.copied), expected);
+  await page.evaluate(() => { window.denyCopy = true; });
+  await page.click('.code-copy-btn');
+  assert.equal(await page.evaluate(() => getSelection().toString()), expected);
+
+  for (const version of ['developer', 'education']) {
+    await page.goto('/resume/' + version + '/');
+    await page.waitForSelector('#resume-preview.is-ready');
+    assert.ok(await page.$eval('#resume-viewer', el => el.scrollWidth === el.clientWidth));
+    assert.ok(await page.locator('.resume-link').count() > 0);
+    await page.click('#resume-zoom-fit');
+    await page.setViewportSize({ width: 844, height: 390 });
+    assert.equal(await page.innerText('#resume-zoom-level'), '250%');
+    await page.setViewportSize(mobile);
+  }
+
+  await page.setViewportSize(desktop);
+  await page.goto('/개발/2026/12/06/exam-check-rules/');
+  const last = page.locator('.article-toc-rail a').last();
+  await last.click();
+  await page.waitForFunction(() => {
+    const link = document.querySelector('.article-toc-rail a[aria-current="true"]');
+    return link && link.hash === location.hash && !!document.querySelector('h2:target');
+  });
+  assert.equal(await last.getAttribute('aria-current'), 'true');
+  await page.click('#back-to-top');
+  await page.waitForSelector('#back-to-top:disabled', { state: 'attached' });
+  assert.equal(await page.evaluate(() => document.activeElement.classList.contains('site-brand')), true);
+  assert.deepEqual(errors, []);
+}
+
+(async () => {
+  const browser = await chromium.launch({ channel: 'chrome' });
+  try {
+    await test(browser);
+    console.log('Blog UI checks passed');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

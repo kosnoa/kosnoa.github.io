@@ -5,28 +5,37 @@
   const clear = document.getElementById('search-clear');
   const examples = controls.querySelectorAll('.topics a');
   const error = document.getElementById('search-error');
+  const share = controls.querySelector('.search-share');
+  const shareAddress = share.querySelector('input');
+  const shareStatus = share.querySelector('[role="status"]');
   const all = document.getElementById('all-stories');
   const results = document.getElementById('search-results');
   const heading = document.getElementById('search-heading');
   const posts = Array.from(all.querySelectorAll('.story'), link => ({
     link,
-    title: link.textContent.trim().normalize()
+    title: link.textContent.trim().normalize(),
+    problem: link.querySelector('.problem')?.textContent.normalize()
   }));
   const labels = { title: '제목', project: '프로젝트', tag: '태그', category: '카테고리', content: '본문' };
-  let loading = false;
+  let request;
   let saveTimer;
 
   // Keep the rendered titles and URLs usable even if the full-text index fails.
   async function loadIndex() {
-    loading = true;
+    request?.abort();
+    const controller = new AbortController();
+    request = controller;
+    const timeout = setTimeout(() => controller.abort(), 4000);
     error.hidden = true;
     render();
     try {
-      const response = await fetch(form.dataset.index, { cache: 'no-cache' });
+      const response = await fetch(form.dataset.index, { cache: 'no-cache', signal: controller.signal });
       if (!response.ok) throw new Error('Search index unavailable');
       const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+      if (request !== controller) return;
       const index = new Map();
       for (const entry of xml.querySelectorAll('search > entry')) {
+        if (!entry.querySelector('content')) throw new Error('Missing post content');
         const fields = {};
         for (const name of ['project', 'tag', 'category', 'content']) {
           fields[name] = Array.from(entry.querySelectorAll(name), el => el.textContent.trim()).join(' · ').normalize();
@@ -38,10 +47,13 @@
       }
       for (const post of posts) Object.assign(post, index.get(post.link.getAttribute('href')));
     } catch {
-      error.hidden = false;
+      if (request === controller) error.hidden = false;
     } finally {
-      loading = false;
-      render();
+      clearTimeout(timeout);
+      if (request === controller) {
+        request = null;
+        render();
+      }
     }
   }
 
@@ -55,6 +67,19 @@
       if (!missing.length) return { key, position: text.indexOf(remaining[0]) };
       remaining = missing;
     }
+  }
+
+  // Prefer literal matches. Only expand known variants, never strip punctuation from code.
+  function alternativeQuery(query) {
+    const problem = posts.find(post => post.problem?.toLowerCase().replace(/\s+/g, '') === query);
+    if (problem) return problem.problem;
+    return query.replace(/(^|\s)(boj|백준)(\d+)(?=$|\s)/gi, '$1$2 $3')
+      .replace(/(^|\s)j-pop(?=$|\s)/gi, '$1JPOP');
+  }
+
+  function find(query) {
+    const words = query.toLowerCase().split(/\s+/);
+    return posts.map(post => ({ post, found: match(post, words) })).filter(item => item.found);
   }
 
   function excerpt(text, position) {
@@ -83,6 +108,9 @@
     const query = input.value.trim().normalize().toLowerCase();
     clear.hidden = !input.value;
     all.hidden = !!query;
+    share.hidden = !query;
+    shareStatus.textContent = '';
+    shareAddress.hidden = true;
     results.hidden = !query;
     results.replaceChildren();
     for (const example of examples) {
@@ -93,12 +121,24 @@
     const groups = new Map();
     let count = query ? 0 : posts.length;
     if (query) {
-      const words = query.split(/\s+/);
+      let term = query;
+      let matches = find(term);
+      if (!matches.length) {
+        term = alternativeQuery(query);
+        if (term !== query) matches = find(term);
+        if (matches.length) {
+          const note = document.createElement('p');
+          const suggestion = document.createElement('a');
+          suggestion.href = queryHash(term);
+          suggestion.textContent = term;
+          note.append('‘', suggestion, '’ 검색 결과를 보여 드립니다.');
+          results.append(note);
+        }
+      }
+      const words = term.split(/\s+/);
       const literal = words.map(word => word.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&'));
       const pattern = new RegExp('(' + literal.join('|') + ')', 'iu');
-      for (const post of posts) {
-        const found = match(post, words);
-        if (!found) continue;
+      for (const { post, found } of matches) {
         const item = document.createElement('li');
         const link = post.link.cloneNode(true);
         for (const part of link.children) highlight(part, part.textContent.normalize(), pattern);
@@ -117,30 +157,37 @@
         if (!groups.has(key)) continue;
         const shelf = document.createElement('div');
         shelf.className = 'shelf';
-        const name = document.createElement('h4');
+        const name = document.createElement('h3');
         name.textContent = labels[key];
         shelf.append(name, groups.get(key));
         results.append(shelf);
       }
-      if (!count && !loading) {
+      if (!count && !request) {
         const message = document.createElement('p');
-        message.textContent = '일치하는 글이 없습니다. 단어를 줄이거나 다른 검색어를 입력해 보세요.';
+        message.textContent = error.hidden
+          ? '일치하는 글이 없습니다. 단어를 줄이거나 다른 검색어를 입력해 보세요.'
+          : '제목과 문제명에서 찾지 못했습니다. 위에서 본문 검색을 다시 시도해 주세요.';
         results.append(message);
       }
     }
-    heading.querySelector('strong').textContent = query ? '검색 결과' : '전체 글';
-    heading.querySelector('span').textContent = query && loading ? '검색 중…' : count + '편';
+    heading.querySelector('strong').textContent = !query ? '전체 글' : error.hidden ? '검색 결과' : '제목·문제명 검색 결과';
+    heading.querySelector('span').textContent = query && request ? '검색 중…' : count + '편';
   }
 
   function restore() {
     clearTimeout(saveTimer);
-    input.value = (new URLSearchParams(location.hash.slice(1)).get('q') || '').slice(0, input.maxLength);
+    // Treat raw C++ as a token. Older links still use a single + for a space.
+    const params = location.hash.slice(1).replace(/(^q=|&q=|\+|%20)(c)\+\+(?=$|[+&]|%20)/gi, '$1$2%2B%2B');
+    input.value = (new URLSearchParams(params).get('q') || '').slice(0, input.maxLength);
+  }
+
+  function queryHash(query) {
+    return query ? '#' + new URLSearchParams({ q: query }).toString().replace(/\+/g, '%20') : '';
   }
 
   function saveQuery() {
     clearTimeout(saveTimer);
-    const query = input.value.trim();
-    const hash = query ? '#' + new URLSearchParams({ q: query }).toString().replace(/\+/g, '%20') : '';
+    const hash = queryHash(input.value.trim());
     if (hash !== location.hash) history.replaceState(history.state, '', location.pathname + location.search + hash);
   }
 
@@ -176,11 +223,26 @@
     } else input.focus();
   });
   error.querySelector('button').addEventListener('click', loadIndex);
+  share.querySelector('button').addEventListener('click', async () => {
+    const query = input.value.trim();
+    const address = location.origin + location.pathname + queryHash(query);
+    try {
+      await navigator.clipboard.writeText(address);
+      if (input.value.trim() === query) shareStatus.textContent = '검색 주소를 복사했어요.';
+    } catch {
+      if (input.value.trim() !== query) return;
+      shareAddress.value = address;
+      shareAddress.hidden = false;
+      shareAddress.select();
+      shareStatus.textContent = '선택한 주소를 직접 복사해 주세요.';
+    }
+  });
   window.addEventListener('hashchange', () => {
     restore();
     render();
     if (input.value) showResults();
   });
+  document.getElementById('search-help').hidden = true;
   controls.hidden = false;
   restore();
   if (!input.value && window.matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });

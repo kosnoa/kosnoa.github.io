@@ -9,6 +9,7 @@ sitemap: false
     <entry>
       <title>{{ post.title | strip_html | xml_escape }}</title>
       <url>{{ post.url | relative_url | xml_escape }}</url>
+      <date>{{ post.date | date_to_xmlschema }}</date>
       {% if post.project %}<project>{{ post.project | xml_escape }}</project>{% endif %}
       {% assign text = post.content | strip_html | strip %}
       <content type="text">{{ text | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' | xml_escape }}</content>

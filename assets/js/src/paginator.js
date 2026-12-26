@@ -1,109 +1,112 @@
-'use strict';
+// Bookmarks use #/name[/pageN]. Split the path before decoding the name once.
+(function () {
+  const posts = document.getElementById('posts');
+  const list = document.getElementById('collection-list');
+  const heading = document.getElementById('collection-name');
+  const count = document.getElementById('collection-count');
+  const message = document.getElementById('collection-message');
+  const directory = document.getElementById('collection-directory');
+  const first = document.getElementById('collection-first');
+  const problems = document.getElementById('collection-problems');
+  const nav = document.querySelector('nav.pagination');
+  const label = heading.textContent;
+  const title = document.title;
+  const entries = Array.from(list.children, post => ({
+    post, groups: JSON.parse(post.dataset.groups || '[]')
+  }));
+  const size = Number(posts.dataset.pageSize) || entries.length || 1;
+  const pattern = posts.dataset.pagePattern || '/page:num/';
+  const escapeRegex = text => text.replace(/[.*+?^{}$()|[\]\\]/g, '\\$&');
+  const pagePath = pattern.replace(/^\/|\/$/g, '').split(':num').map(escapeRegex);
+  const pageNumber = new RegExp('^' + pagePath.join('(\\d+)') + '$');
 
-function paginatorHelper(options) {
-  options = options || {};
+  function renderPagination(base, current, total) {
+    nav.replaceChildren();
+    nav.hidden = total <= 1;
+    if (nav.hidden) return;
 
-  var current = options.current || 0;
-  var total = options.total || 1;
-  var endSize = options.hasOwnProperty('end_size') ? +options.end_size : 1;
-  var midSize = options.hasOwnProperty('mid_size') ? +options.mid_size : 2;
-  var space = options.hasOwnProperty('space') ? options.space : '&hellip;';
-  var base = options.base || '';
-  var format = options.format || '/%d/';
-  var prevText = options.prev_text || 'Prev';
-  var nextText = options.next_text || 'Next';
-  var prevNext = options.hasOwnProperty('prev_next') ? options.prev_next : true;
-  var transform = options.transform;
-  var self = this;
-  var result = '';
-  var i;
-
-  if (!current) return '';
-
-  var currentPage = '<span class="page-number current">' +
-    (transform ? transform(current) : current) +
-    '</span>';
-
-  function link(i) {
-    return i === 1 ? base : base + format.replace('%d', i);
-  }
-
-  function pageLink(i) {
-    return '<a class="page-number" href="' + link(i) + '">' +
-      (transform ? transform(i) : i) +
-      '</a>';
-  }
-
-  // Display the link to the previous page
-  if (prevNext && current > 1) {
-    result += '<a class="extend prev" rel="prev" href="' + link(current - 1) + '">' + prevText + '</a>';
-  }
-
-  if (options.show_all) {
-    // Display pages on the left side of the current page
-    for (i = 1; i < current; i++) {
-      result += pageLink(i);
+    function link(page, direction) {
+      const anchor = document.createElement('a');
+      anchor.href = base + (page === 1 ? '' : pattern.replace(':num', page));
+      if (direction) {
+        anchor.className = 'extend ' + direction;
+        anchor.rel = direction;
+        anchor.setAttribute('aria-label', direction === 'prev' ? '이전 페이지' : '다음 페이지');
+        const icon = document.createElement('i');
+        icon.className = 'fa fa-angle-' + (direction === 'prev' ? 'left' : 'right');
+        icon.setAttribute('aria-hidden', 'true');
+        anchor.append(icon);
+      } else {
+        anchor.className = 'page-number';
+        anchor.textContent = page;
+        anchor.setAttribute('aria-label', page + ' 페이지로 이동');
+      }
+      nav.append(anchor);
     }
 
-    // Display the current page
-    result += currentPage;
-
-    // Display pages on the right side of the current page
-    for (i = current + 1; i <= total; i++) {
-      result += pageLink(i);
-    }
-  } else {
-    // It's too complicated. May need refactor.
-    var leftEnd = current <= endSize ? current - 1 : endSize;
-    var rightEnd = total - current <= endSize ? current + 1 : total - endSize + 1;
-    var leftMid = current - midSize <= endSize ? current - midSize + endSize : current - midSize;
-    var rightMid = current + midSize + endSize > total ? current + midSize - endSize : current + midSize;
-    var spaceHtml = '<span class="space">' + space + '</span>';
-
-    // Display pages on the left edge
-    for (i = 1; i <= leftEnd; i++) {
-      result += pageLink(i);
-    }
-
-    // Display spaces between edges and middle pages
-    if (space && current - endSize - midSize > 1) {
-      result += spaceHtml;
-    }
-
-    // Display left middle pages
-    if (leftMid > leftEnd) {
-      for (i = leftMid; i < current; i++) {
-        result += pageLink(i);
+    if (current > 1) link(current - 1, 'prev');
+    for (let n = 1; n <= total; n++) {
+      if (n === current) {
+        const item = document.createElement('span');
+        item.className = 'page-number current';
+        item.setAttribute('aria-current', 'page');
+        item.textContent = n;
+        nav.append(item);
+      } else if (n === 1 || n === total || Math.abs(n - current) === 1) {
+        link(n);
+      } else if (n === 2 || n === current + 2) {
+        const gap = document.createElement('span');
+        gap.className = 'space';
+        gap.textContent = '…';
+        nav.append(gap);
       }
     }
+    if (current < total) link(current + 1, 'next');
+  }
 
-    // Display the current page
-    result += currentPage;
-
-    // Display right middle pages
-    if (rightMid < rightEnd) {
-      for (i = current + 1; i <= rightMid; i++) {
-        result += pageLink(i);
-      }
+  function showPage(event) {
+    if (location.hash === '#main') return;
+    const path = location.hash.replace(/^#\/?/, '').replace(/\/+$/, '');
+    if (directory && !path) {
+      location.replace(directory.href);
+      return;
     }
-
-    // Display spaces between edges and middle pages
-    if (space && total - endSize - midSize > current) {
-      result += spaceHtml;
+    const parts = path.split('/');
+    const raw = directory ? parts.shift() : '';
+    let name;
+    try {
+      name = decodeURIComponent(raw);
+    } catch {
+      name = raw;
     }
+    const matches = entries.filter(entry => !directory || entry.groups.includes(name));
+    const suffix = parts.join('/');
+    const current = suffix ? Number(pageNumber.exec(suffix)?.[1]) : 1;
+    const total = Math.ceil(matches.length / size);
+    const valid = current >= 1 && current <= total;
+    const base = directory ? '#/' + encodeURIComponent(name) : '#';
+    const start = (current - 1) * size;
 
-    // Dispaly pages on the right edge
-    for (i = rightEnd; i <= total; i++) {
-      result += pageLink(i);
+    heading.textContent = name || label;
+    count.textContent = (name ? label + ' · ' : '') + matches.length + '편';
+    document.title = (name ? name + ' · ' : '') + title;
+    first.href = base;
+    first.hidden = valid || !matches.length;
+    if (problems) problems.hidden = name !== 'BOJ';
+    if (!matches.length) message.textContent = '해당하는 글이 없습니다. 전체 목록에서 다시 선택해 주세요.';
+    else if (!valid) message.textContent = '해당 페이지가 없습니다. 첫 페이지에서 다시 시작해 주세요.';
+    else if (problems && name === 'BOJ') message.textContent = '예전 카테고리로 분류한 글입니다. 모든 풀이는 주제별 글에서 볼 수 있습니다.';
+    else message.textContent = '';
+
+    const visible = valid ? matches.slice(start, start + size) : [];
+    list.replaceChildren(...visible.map(entry => entry.post));
+    renderPagination(base, current, valid ? total : 0);
+    if (event) {
+      heading.parentElement.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
     }
   }
 
-  // Display the link to the next page
-  if (prevNext && current < total) {
-    result += '<a class="extend next" rel="next" href="' + link(current + 1) + '">' + nextText + '</a>';
-  }
-
-  return result;
-}
-
-window.paginator = paginatorHelper;
+  window.addEventListener('hashchange', showPage);
+  showPage();
+}());

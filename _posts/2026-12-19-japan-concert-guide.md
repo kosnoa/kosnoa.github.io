@@ -1,6 +1,7 @@
 ---
 title: "일본 공연 예매 가이드 17편을 5편으로 줄인 이유"
 date: "2026-12-19 00:56:30 +0900"
+permalink: /개발/2026/12/18/japan-concert-guide/
 project: Japan Concert Guide
 categories:
   - 개발

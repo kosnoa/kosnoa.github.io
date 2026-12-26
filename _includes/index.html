@@ -20,14 +20,15 @@
   <header class="page-shell-head">
     <span class="draft-eyebrow">ARCHIVE / LATEST</span>
     <h1 class="post-title" id="latest-title">최신 글.</h1>
-    {% if page.description %}
-      <p class="page-lead">{{ page.description | escape }}</p>
+    {% assign blog = site.pages | where: 'url', '/blog/' | first %}
+    {% if blog.description %}
+      <p class="page-lead">{{ blog.description | escape }}</p>
     {% endif %}
   </header>
 
   <div class="contents-index latest-index">
     <nav class="topics" aria-label="글 찾기와 구독">
-      <span>전체 {{ total_posts }}편{% if paginator.page > 1 %} · {{ paginator.page }}페이지{% endif %}</span>
+      <span>전체 {{ total_posts }}편{% if total_pages > 1 %} · {{ paginator.page | default: 1 }}페이지{% endif %}</span>
       <a href="{{ site.menu.categories | relative_url }}"><i class="fa fa-th" aria-hidden="true"></i>주제별</a>
       <a href="{{ site.menu.tags | relative_url }}"><i class="fa fa-tags" aria-hidden="true"></i>태그별</a>
       <a href="{{ site.menu.search | relative_url }}"><i class="fa fa-search" aria-hidden="true"></i>글 검색</a>
@@ -43,15 +44,14 @@
               {% if entry.categories.size > 0 %}
                 <span class="latest-categories">
                   {% for category in entry.categories %}
-                    {% assign slug = category | url_encode | replace: '+', '%20' %}
-                    <a href="{{ '/category/#/' | relative_url }}{{ slug }}">{{ category | escape }}</a>
+                    {% include _partials/category-link.html name=category %}
                   {% endfor %}
                 </span>
               {% endif %}
               <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y.%m.%d" }}</time>
             </div>
             <div>
-              <h3>{% include _partials/story-link.html entry=entry %}</h3>
+              <h2>{% include _partials/story-link.html entry=entry %}</h2>
               {% include _partials/story-summary.html entry=entry %}
             </div>
           </li>

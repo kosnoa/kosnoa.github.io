@@ -4,7 +4,7 @@
   {% assign is_blog = true %}
 {% endif %}
 {% assign is_topics = false %}
-{% if current_url == '/navigator/' or current_url == '/categories/' or page.layout == 'category' %}
+{% if current_url == '/navigator/' %}
   {% assign is_topics = true %}
 {% endif %}
 {% assign is_about = false %}
@@ -32,12 +32,13 @@
     <a href="{{ '/about/' | relative_url }}"{% if is_about %} aria-current="page"{% endif %}>소개</a>
     <a href="{{ '/resume/developer/' | relative_url }}"{% if is_resume %} aria-current="page"{% endif %}>이력서</a>
     <a href="{{ '/#projects' | relative_url }}" class="nav-projects-chip">프로젝트</a>
-    <a href="{{ '/search/' | relative_url }}" class="nav-search-pill" data-search-shortcut aria-label="글 검색 (단축키 Command+K)"{% if is_search %} aria-current="page"{% endif %}>
+    <a href="{{ '/search/' | relative_url }}" class="nav-search-pill" data-search-shortcut{% if is_search %} aria-current="page"{% endif %}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8" />
         <path d="m21 21-4.3-4.3" />
       </svg>
-      <span>⌘K</span>
+      <span>글 검색</span>
+      <kbd aria-hidden="true" hidden></kbd>
     </a>
   </nav>
 
@@ -48,26 +49,28 @@
         <path d="m21 21-4.3-4.3" />
       </svg>
     </a>
-    <button type="button" id="mobile-menu-toggle" class="mobile-icon-btn" aria-controls="site-mobile-menu" aria-expanded="false" aria-label="메뉴 열기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="4" y1="7" x2="20" y2="7" />
-        <line x1="4" y1="12" x2="20" y2="12" />
-        <line x1="4" y1="17" x2="20" y2="17" />
-      </svg>
-    </button>
   </div>
 </div>
 
-<nav id="site-mobile-menu" class="site-mobile-menu" aria-label="모바일 메뉴" hidden>
-  <ul class="site-mobile-menu-list">
-    <li><a href="{{ '/' | relative_url }}"{% if current_url == '/' %} aria-current="page"{% endif %}><span>홈</span><span class="mobile-meta">/</span></a></li>
-    <li><a href="{{ '/#projects' | relative_url }}"><span>프로젝트</span><span class="mobile-meta">DARE? · Encore</span></a></li>
-    <li><a href="{{ '/blog/' | relative_url }}"{% if is_blog %} aria-current="page"{% endif %}><span>글</span><span class="mobile-meta">최신순</span></a></li>
-    <li><a href="{{ '/navigator/' | relative_url }}"{% if is_topics %} aria-current="page"{% endif %}><span>주제</span><span class="mobile-meta">개발기 · 알고리즘</span></a></li>
-    <li><a href="{{ '/about/' | relative_url }}"{% if is_about %} aria-current="page"{% endif %}><span>소개</span><span class="mobile-meta">고승우</span></a></li>
-    <li><a href="{{ '/resume/developer/' | relative_url }}"{% if is_resume %} aria-current="page"{% endif %}><span>이력서</span><span class="mobile-meta">개발자 · 교육</span></a></li>
-    <li><a href="{{ '/archives/' | relative_url }}"{% if current_url == '/archives/' %} aria-current="page"{% endif %}><span>아카이브</span><span class="mobile-meta">연도별</span></a></li>
-    <li><a href="{{ '/tags/' | relative_url }}"{% if page.type == 'tags' %} aria-current="page"{% endif %}><span>태그</span><span class="mobile-meta">#</span></a></li>
-    <li><a href="{{ '/subscribe/' | relative_url }}"{% if page.type == 'subscribe' %} aria-current="page"{% endif %}><span>RSS 구독</span><span class="mobile-meta">feed.xml</span></a></li>
-  </ul>
-</nav>
+<details class="mobile-drawer">
+  <summary id="mobile-menu-toggle" class="mobile-icon-btn" aria-controls="site-mobile-menu" aria-label="메뉴">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="7" x2="20" y2="7" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <line x1="4" y1="17" x2="20" y2="17" />
+    </svg>
+  </summary>
+  <nav id="site-mobile-menu" class="site-mobile-menu" aria-label="모바일 메뉴">
+    <ul class="site-mobile-menu-list">
+      <li><a href="{{ '/' | relative_url }}"{% if current_url == '/' %} aria-current="page"{% endif %}><span>홈</span><span class="mobile-meta">/</span></a></li>
+      <li><a href="{{ '/#projects' | relative_url }}"><span>프로젝트</span><span class="mobile-meta">DARE? · Encore</span></a></li>
+      <li><a href="{{ '/blog/' | relative_url }}"{% if is_blog %} aria-current="page"{% endif %}><span>글</span><span class="mobile-meta">최신순</span></a></li>
+      <li><a href="{{ '/navigator/' | relative_url }}"{% if is_topics %} aria-current="page"{% endif %}><span>주제</span><span class="mobile-meta">개발기 · 알고리즘</span></a></li>
+      <li><a href="{{ '/about/' | relative_url }}"{% if is_about %} aria-current="page"{% endif %}><span>소개</span><span class="mobile-meta">고승우</span></a></li>
+      <li><a href="{{ '/resume/developer/' | relative_url }}"{% if is_resume %} aria-current="page"{% endif %}><span>이력서</span><span class="mobile-meta">개발자 · 교육</span></a></li>
+      <li><a href="{{ '/archives/' | relative_url }}"{% if current_url == '/archives/' %} aria-current="page"{% endif %}><span>아카이브</span><span class="mobile-meta">연도별</span></a></li>
+      <li><a href="{{ site.menu.tags | relative_url }}"{% if page.type == 'tags' %} aria-current="page"{% endif %}><span>태그</span><span class="mobile-meta">#</span></a></li>
+      <li><a href="{{ '/subscribe/' | relative_url }}"{% if page.type == 'subscribe' %} aria-current="page"{% endif %}><span>RSS 구독</span><span class="mobile-meta">feed.xml</span></a></li>
+    </ul>
+  </nav>
+</details>

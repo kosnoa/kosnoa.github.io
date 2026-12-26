@@ -1,0 +1,19 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSS 구독 주소 변경</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ site.rss | absolute_url }}">
+  <link rel="alternate" type="application/rss+xml" href="{{ site.rss | absolute_url }}" title="{{ site.title | escape }}">
+  <meta http-equiv="refresh" content="0;url={{ site.rss | relative_url }}">
+</head>
+<body>
+  <p>RSS 구독 주소가 변경되었습니다. 리더에 <a href="{{ site.rss | relative_url }}">{{ site.rss | absolute_url }}</a>을 등록해 주세요.</p>
+</body>
+</html>
