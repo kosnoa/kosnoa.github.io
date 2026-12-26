@@ -32,6 +32,40 @@ async function testThemeFallback(page) {
   assert.equal(await page.evaluate(() => localStorage.getItem('kosnoa-theme')), null);
 }
 
+async function testResumeRetry(page) {
+  const retry = page.locator('#resume-retry');
+  const failOnce = () => page.route('**/*.pdf', route =>
+    route.fulfill({ status: 503, body: '' }), { times: 1 });
+
+  await failOnce();
+  await page.goto('/resume/developer/');
+  await retry.waitFor();
+  // Reproduce a WebKit tap in Chrome: activate the button without focusing it.
+  await page.focus('#main');
+  await retry.evaluate(button => button.addEventListener('mousedown', event => {
+    event.preventDefault();
+  }, { once: true }));
+  await retry.tap();
+  await page.waitForSelector('#resume-preview.is-ready');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'resume-viewer');
+
+  for (const missing of [false, true]) {
+    await failOnce();
+    await page.goto('/resume/education/');
+    await retry.waitFor();
+    // Respect a focus move during the fetch, unless that very link is replaced.
+    await page.route('**/*.pdf', async route => {
+      await page.focus('#resume-pdf');
+      if (missing) await route.fulfill({ status: 404, body: '' });
+      else await route.continue();
+    }, { times: 1 });
+    await retry.press('Enter');
+    await page.waitForSelector(missing ? '#resume-alternative' : '#resume-preview.is-ready');
+    assert.equal(await page.evaluate(() => document.activeElement.id),
+      missing ? 'resume-alternative' : 'resume-pdf');
+  }
+}
+
 async function test(browser) {
   const errors = [];
   const context = await browser.newContext({
@@ -129,6 +163,7 @@ async function test(browser) {
   for (const version of ['developer', 'education']) {
     await page.goto('/resume/' + version + '/');
     await page.waitForSelector('#resume-preview.is-ready');
+    assert.notEqual(await page.evaluate(() => document.activeElement.id), 'resume-viewer');
     assert.ok(await page.$eval('#resume-viewer', el => el.scrollWidth === el.clientWidth));
     assert.ok(await page.locator('.resume-link').count() > 0);
     await page.click('#resume-zoom-fit');
@@ -137,6 +172,7 @@ async function test(browser) {
     await page.setViewportSize(mobile);
   }
 
+  await testResumeRetry(page);
   await page.setViewportSize(desktop);
   await page.goto('/개발/2026/12/06/exam-check-rules/');
   const last = page.locator('.article-toc-rail a').last();

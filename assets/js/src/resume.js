@@ -102,8 +102,11 @@ async function renderPage(page, TextLayer, total) {
   return sheet;
 }
 
-async function showResume() {
-  const retrying = document.activeElement === retry;
+async function showResume(event) {
+  // WebKit can activate Retry without focusing it. Respect any later focus move.
+  let focusResult = event?.currentTarget === retry;
+  const cancelFocus = () => { focusResult = false; };
+  if (focusResult) document.addEventListener('focusin', cancelFocus);
   status.textContent = 'PDF를 불러오는 중입니다.';
   retry.hidden = alternative.hidden = true;
   preview.setAttribute('aria-busy', 'true');
@@ -116,9 +119,11 @@ async function showResume() {
       document.querySelector('.resume-meta h2').textContent = '영문 PDF 없음';
       const other = document.querySelector('.resume-page .topics a:not([aria-current])').cloneNode(true);
       other.append(' 이력서');
+      const actions = pdf.parentElement;
+      const replacingFocus = actions.contains(document.activeElement);
       alternative.hidden = false;
-      pdf.parentElement.replaceChildren(alternative, other);
-      if (retrying) alternative.focus();
+      actions.replaceChildren(alternative, other);
+      if (focusResult || replacingFocus) alternative.focus();
       return;
     }
     if (!response.ok) throw new Error('PDF ' + response.status);
@@ -140,17 +145,19 @@ async function showResume() {
     setZoom(1);
     preview.classList.add('is-ready');
     status.textContent = '';
-    if (retrying) viewer.focus({ preventScroll: true });
+    if (focusResult) viewer.focus({ preventScroll: true });
   } catch (error) {
     console.warn('Unable to load resume preview.', error);
     if (phase === 'file') {
       status.textContent = 'PDF를 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.';
       retry.hidden = false;
-      if (retrying) retry.focus({ preventScroll: true });
+      if (focusResult) retry.focus({ preventScroll: true });
     } else {
       status.textContent = '미리보기를 표시할 수 없습니다. 위의 ‘원본 열기’로 PDF를 확인해 주세요.';
+      if (focusResult) pdf.focus();
     }
   } finally {
+    document.removeEventListener('focusin', cancelFocus);
     preview.removeAttribute('aria-busy');
     if (task) await task.destroy();
   }
