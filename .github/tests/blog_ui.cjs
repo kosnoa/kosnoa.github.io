@@ -40,6 +40,7 @@ async function testResumeRetry(page) {
   await failOnce();
   await page.goto('/resume/developer/');
   await retry.waitFor();
+  assert.equal(await page.isVisible('.resume-links'), false);
   // Reproduce a WebKit tap in Chrome: activate the button without focusing it.
   await page.focus('#main');
   await retry.evaluate(button => button.addEventListener('mousedown', event => {
@@ -48,6 +49,7 @@ async function testResumeRetry(page) {
   await retry.tap();
   await page.waitForSelector('#resume-preview.is-ready');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'resume-viewer');
+  assert.ok(await page.isVisible('.resume-links summary'));
 
   for (const missing of [false, true]) {
     await failOnce();
@@ -192,6 +194,18 @@ async function test(browser) {
     assert.notEqual(await page.evaluate(() => document.activeElement.id), 'resume-viewer');
     assert.ok(await page.$eval('#resume-viewer', el => el.scrollWidth === el.clientWidth));
     assert.ok(await page.locator('.resume-link').count() > 0);
+    const linkMenu = page.locator('.resume-links summary');
+    await linkMenu.press('Enter');
+    const targets = page.locator('.resume-links a');
+    const destinations = links => [...new Set(links.map(a => a.href))];
+    assert.deepEqual(await targets.evaluateAll(destinations),
+      await page.locator('.resume-link').evaluateAll(destinations));
+    assert.ok(await targets.evaluateAll(links => links.every(a =>
+      a.getBoundingClientRect().height >= 44 && a.textContent && !/%[a-f0-9]{2}/i.test(a.textContent))));
+    await page.keyboard.press('Tab');
+    assert.ok(await targets.first().evaluate(a => a === document.activeElement));
+    await linkMenu.tap();
+    assert.equal(await targets.first().isVisible(), false);
     for (const [direction, limit] of [['in', '400%'], ['out', '100%']]) {
       const button = page.locator('#resume-zoom-' + direction);
       await button.focus();

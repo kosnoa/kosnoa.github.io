@@ -52,6 +52,19 @@ const resizeText = new ResizeObserver(entries => {
   }
 });
 
+function linkLabel(url) {
+  if (url.protocol === 'mailto:') return '이메일 보내기';
+  let path = url.pathname;
+  try {
+    path = decodeURIComponent(path).replace(/\s+/g, ' ');
+  } catch {
+    // Keep the original path if a PDF contains an invalid escape sequence.
+  }
+  const problem = path.match(/\/백준\/[^/]+\/([^/]+)\//);
+  if (url.hostname === 'github.com' && problem) return 'GitHub · 백준 ' + problem[1];
+  return url.hostname + path.replace(/\/$/, '');
+}
+
 function addLinks(sheet, viewport, annotations) {
   for (const annotation of annotations) {
     if (annotation.subtype !== 'Link' || !annotation.url || !annotation.rect) continue;
@@ -63,19 +76,39 @@ function addLinks(sheet, viewport, annotations) {
     const link = document.createElement('a');
     link.href = url.href;
     link.className = 'resume-link';
-    if (url.protocol === 'mailto:') {
-      link.setAttribute('aria-label', 'Email ' + url.pathname);
-    } else {
+    link.lang = 'ko';
+    if (url.protocol !== 'mailto:') {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', (url.hostname + url.pathname).replace(/\/$/, '') + ' (new tab)');
     }
+    link.setAttribute('aria-label', linkLabel(url) + (link.target ? ' (새 창)' : ''));
     link.style.left = (100 * Math.min(x1, x2) / viewport.width) + '%';
     link.style.top = (100 * Math.min(y1, y2) / viewport.height) + '%';
     link.style.width = (100 * Math.abs(x2 - x1) / viewport.width) + '%';
     link.style.height = (100 * Math.abs(y2 - y1) / viewport.height) + '%';
     sheet.append(link);
   }
+}
+
+// Offer the same destinations at a usable size without moving the PDF annotations.
+function showLinkList() {
+  const details = preview.querySelector('.resume-links');
+  const list = details.querySelector('ul');
+  const seen = new Set();
+  list.replaceChildren();
+  for (const link of pages.querySelectorAll('.resume-link')) {
+    if (seen.has(link.href)) continue;
+    seen.add(link.href);
+    const item = document.createElement('li');
+    const copy = link.cloneNode(false);
+    copy.removeAttribute('class');
+    copy.removeAttribute('style');
+    copy.textContent = linkLabel(link);
+    item.append(copy);
+    list.append(item);
+  }
+  details.querySelector('span').textContent = seen.size + '개';
+  details.hidden = !seen.size;
 }
 
 async function renderPage(page, TextLayer, total) {
@@ -147,6 +180,7 @@ async function showResume(event) {
       page.cleanup();
     }
     pages.replaceChildren(fragment);
+    showLinkList();
     for (const sheet of pages.children) resizeText.observe(sheet);
     viewer.hidden = false;
     setZoom(1);

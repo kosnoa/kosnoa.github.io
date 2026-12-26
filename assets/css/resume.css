@@ -98,7 +98,29 @@
   color: var(--ink-muted);
 }
 #resume-zoom-fit { margin-left: auto; font-size: 13px; }
-.resume-viewer-help { margin: 8px 0 12px; font-size: 13px; color: var(--ink-soft); }
+.resume-viewer-help { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
+.resume-links { font-size: 14px; }
+.resume-links summary {
+  width: fit-content;
+  padding-block: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.resume-links summary span { color: var(--ink-soft); }
+.resume-links ul { margin: 0 0 12px; padding: 0; list-style: none; }
+.resume-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 4px;
+  border-top: 1px solid var(--rule-soft);
+  overflow-wrap: anywhere;
+  color: var(--ink-body);
+}
+.resume-links a[target="_blank"]::after { content: '↗'; margin-left: auto; color: var(--ink-soft); }
+.resume-links :is(summary, a):hover { color: var(--accent); }
 
 /* Reserve controls and a letter-size page while the module and document load. */
 #resume-preview:not(.is-ready) :is(.resume-zoom, .resume-viewer-help) { visibility: hidden; }

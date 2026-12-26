@@ -36,6 +36,10 @@ layout: layout
           <button id="resume-zoom-fit" type="button" aria-controls="resume-viewer">크게 읽기</button>
         </div>
         <p id="resume-viewer-help" class="resume-viewer-help">확대한 문서는 좌우로 밀어 볼 수 있습니다.</p>
+        <details class="resume-links" hidden>
+          <summary>PDF 링크 <span></span></summary>
+          <ul></ul>
+        </details>
         <div class="resume-viewer-frame">
           <div id="resume-viewer" class="resume-viewer" role="region" tabindex="0"
                aria-label="{{ page.title | escape }} 문서" aria-describedby="resume-viewer-help" hidden>
