@@ -3,7 +3,7 @@ layout: resume
 language: ko
 sitemap: true
 title: "개발자용 이력서"
-updated: 2026-12-27
+updated: 2026-12-30
 description: 시험지 점검 도구와 공연 기록 서비스 등 웹 앱 네 개를 기획했습니다. AI가 작성한 코드를 검토하고 오류를 수정한 뒤 기능을 테스트했습니다. C++로 알고리즘 문제를 풉니다.
 summary_title: 대표 작업
 resume_type: developer
